@@ -127,38 +127,33 @@ export function opzioniViaggio(rete, live, par, i, j, q) {
     voce('Mezzi pubblici fino al porto', P, null, 'Dipende dal porto e dall\'orario', 'mezzi'), voce('Traghetto o aliscafo, andata e ritorno', P, null, 'Nessun listino pubblico unico: cambia per data e compagnia', 'nave')] });
   const da = aeroportiVicini(rete, i), ad = aeroportiVicini(rete, j);
   if (da.length && ad.length && !da.some(x => ad.some(y => x.iata === y.iata)) && (mare || km > 400)) {
-    const f = par.volo;
     out.push({ mezzo: 'aereo', km: null, min: null, da, ad, righe: [
-      voce('Volo, andata e ritorno', P * 2, f.tariffa, 'Tariffa media Ryanair 2025-26, non di questa rotta', 'volo'),
-      ...(q.bagaglio ? [voce('Bagaglio e servizi del volo', P * 2, f.accessori, 'Spesa media accessoria Ryanair 2025-26', 'volo')] : []),
+      voce('Volo, andata e ritorno', P * 2, null, 'Cambia per rotta, data e bagaglio: guarda il prezzo delle tue date', 'volo'),
       voce('Collegamenti con gli aeroporti', 1, null, `Più vicini: ${da[0].nome} e ${ad[0].nome}`, 'mezzi')] });
   }
   return out;
 }
-export function massimali(par, paese) { return par.missioni.valori[paese] ?? par.missioniExtraUE.valori[paese]; }
-export function soggiorno(par, l, q) {
-  const notti = giorniTra(q.da, q.a), [camera, giorno] = massimali(par, l.paese), P = persone(q), ue = l.paese in par.missioni.valori;
-  const fonte = ue ? 'Massimale UE 2025/693' : 'Massimale Commissione UE, importo datato', righe = [], camere = q.tipo === 'lavoro' ? P : Math.ceil(P / 2);
-  if (notti) righe.push(voce(`Alloggio, ${camere} ${camere === 1 ? 'camera' : 'camere'} per ${notti} ${notti === 1 ? 'notte' : 'notti'}`, camere * notti, q.camera || camera, q.camera ? 'Il tuo prezzo a notte' : fonte, 'alloggio'));
+// Alloggio e pasti: nessuna fonte pubblica dà il prezzo per categoria e data, quindi contano solo le cifre della persona.
+export function soggiorno(l, q) {
+  const notti = giorniTra(q.da, q.a), P = persone(q), righe = [], camere = q.tipo === 'lavoro' ? P : Math.ceil(P / 2);
+  if (notti) righe.push(voce(`Alloggio, ${camere} ${camere === 1 ? 'camera' : 'camere'} per ${notti} ${notti === 1 ? 'notte' : 'notti'}`, camere * notti, q.camera || null, q.camera ? 'Il tuo prezzo a notte' : 'Dipende da struttura, categoria e date: il prezzo vero lo dà la struttura', 'alloggio'));
   if (q.temi.includes('s') && l.temi.includes('s')) righe.push(voce('Skipass e noleggio sci', 1, null, 'Cambia per comprensorio, giorni ed età', 'neve'));
-  righe.push(voce('Pasti, mezzi locali e piccole spese', P * Math.max(1, notti), q.giorno || giorno, q.giorno ? 'La tua spesa al giorno a persona' : `${fonte}, una quota ogni 24 ore`, ''));
+  righe.push(voce('Pasti, mezzi locali e piccole spese', P * Math.max(1, notti), q.giorno || null, q.giorno ? 'La tua spesa al giorno a persona' : 'Dipende da te: puoi scrivere la tua spesa al giorno', ''));
   return righe;
 }
 export function valuta(rete, live, par, i, j, q) {
-  const l = rete.mete[j], S = soggiorno(par, l, q);
+  const l = rete.mete[j], S = soggiorno(l, q);
   const opz = opzioniViaggio(rete, live, par, i, j, q).filter(o => q.mezzi.includes(o.mezzo === 'nave' ? 'treno' : o.mezzo));
-  for (const o of opz) { o.righe = [...o.righe, ...S]; o.totale = somma(o.righe, r => r.prezzo === null ? 0 : r.qta * r.prezzo); o.mancano = o.righe.filter(r => r.prezzo === null).map(r => r.voce); }
+  for (const o of opz) { o.righe = [...o.righe, ...S]; o.totale = somma(o.righe, r => r.prezzo === null ? 0 : r.qta * r.prezzo); o.mancano = o.righe.filter(r => r.prezzo === null).map(r => r.voce); o.noto = o.mancano.length < o.righe.length; }
   // Regola di scelta: auto se si arriva in 6 ore senza traghetti, altrimenti aereo, poi treno, poi auto.
   const di = m => opz.find(o => o.mezzo === m), auto = di('auto');
   const scelta = auto && auto.min <= 360 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? di('nave') ?? null;
   return { i: j, luogo: l, zona: zona(l), opzioni: opz, scelta };
 }
-const DATATI = ['CH', 'NO'];
 export function proponi(rete, live, par, q, quante = 15) {
   const notti = giorniTra(q.da, q.a), tutti = [];
   rete.mete.slice(0, rete.n).forEach((l, j) => {
     if (j === q.origine || !q.zone.includes(zona(l)) || (q.temi.length && !q.temi.some(t => l.temi.includes(t)))) return;
-    if (DATATI.includes(l.paese) && !(q.camera && q.giorno)) return;                // il massimale vecchio le farebbe sembrare economiche
     const km = rete.km(q.origine, j); if (!mareInMezzo(rete.mete[q.origine], l) && km !== null && km < 40) return;
     const v = valuta(rete, live, par, q.origine, j, q); if (!v.scelta) return;
     if (v.scelta.mezzo === 'auto' && v.scelta.min > Math.min(720, 180 + notti * 120)) return;   // 3 ore di guida, più 2 per ogni notte
@@ -175,7 +170,7 @@ export function proponi(rete, live, par, q, quante = 15) {
   const fascia = v => v.scelta.mezzo !== 'auto' || v.scelta.min > 240 ? 2 : v.scelta.min > 120 ? 1 : 0;
   const file = [0, 1, 2].map(f => ok.filter(v => !garantite.has(v) && fascia(v) === f));
   while (garantite.size < quante && file.some(f => f.length)) for (const f of file) if (f.length && garantite.size < quante) garantite.add(f.shift());
-  return { proposte: [...garantite].slice(0, quante).sort((a, b) => a.scelta.totale - b.scelta.totale), dentroBudget: dentro.length > 0, trovate: dentro.length };
+  return { proposte: [...garantite].slice(0, quante).sort((a, b) => b.scelta.noto - a.scelta.noto || a.scelta.totale - b.scelta.totale), dentroBudget: dentro.length > 0, trovate: dentro.length };
 }
 
 // ---- preventivo

@@ -79,6 +79,8 @@ button:disabled { opacity: .6; cursor: default; }
 .freccia.isole { --c: var(--blu); } .freccia.europa { --c: var(--verde); }
 .freccia b { font-size: 23px; line-height: 1.1; font-weight: 800; overflow-wrap: anywhere; }
 .freccia .euro { font-size: 23px; font-weight: 800; white-space: nowrap; text-align: right; }
+.freccia .euro i { display: block; font-style: normal; font-size: 15px; font-weight: 600; line-height: 1.2; }
+#trovati .alloggi { margin-bottom: 12px; }
 .freccia small { font-size: 15px; line-height: 1.3; }
 .freccia small:last-child { text-align: right; white-space: nowrap; }
 .freccia:focus-visible { outline: 3px solid #fff; outline-offset: -7px; box-shadow: none; }

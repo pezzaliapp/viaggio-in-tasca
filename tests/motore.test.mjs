@@ -17,23 +17,21 @@ assert.deepEqual(o.slice(0, 2), [{ nome: 'Capodanno', da: '2026-12-31', a: '2027
   for (const x of o) assert.ok(x.da > '2026-12-30' && x.a > x.da);
 });
 test('ogni cifra fissa ha una fonte con indirizzo', () => {
-  for (const k of ['missioni', 'missioniExtraUE', 'pedaggio', 'volo', 'consumi', 'trasferta']) { assert.match(par[k].url, /^https:\/\//, k); assert.ok(par[k].nome, k); }
-  for (const m of rete.mete) assert.equal(M.massimali(par, m.paese)?.length, 2, m.nome);
-  assert.equal(par.volo.tariffa, +(10556 / 208.4).toFixed(2)); assert.equal(par.volo.accessori, +(4988 / 208.4).toFixed(2));
+  for (const k of ['pedaggio', 'consumi', 'trasferta']) { assert.match(par[k].url, /^https:\/\//, k); assert.ok(par[k].nome, k); }
 });
 test('ogni voce ha un prezzo documentato oppure resta da verificare', () => {
   let n = 0;
   for (const da of ['Milano', 'Roma', 'Palermo', 'Cagliari', 'Lampedusa']) rete.mete.slice(0, rete.n).forEach((l, j) => {
     if (j === id(da)) return;
     const v = M.valuta(rete, live, par, id(da), j, Q()); 
-    for (const o of v.opzioni) for (const r of o.righe) { n++; assert.ok(r.base, r.voce); assert.ok(r.prezzo === null || r.prezzo > 0, `${da} ${l.nome} ${r.voce}`); if (/^(Treno|Traghetto|Collegamenti)/.test(r.voce)) assert.equal(r.prezzo, null); }
+    for (const o of v.opzioni) for (const r of o.righe) { n++; assert.ok(r.base, r.voce); assert.ok(r.prezzo === null || r.prezzo > 0, `${da} ${l.nome} ${r.voce}`); if (/^(Treno|Traghetto|Collegamenti|Volo|Alloggio|Pasti)/.test(r.voce)) assert.equal(r.prezzo, null); }
   });
   assert.ok(n > 3000);
 });
 test('conti a mano: Milano-Verona in auto', () => {
   const o = val('Milano', 'Verona').opzioni.find(x => x.mezzo === 'auto'), km = rete.km(id('Milano'), id('Verona')) * 2;
-  const atteso = km / 100 * 7.89 * live.carburanti.benzina + Math.round(km * .07869 * 10) / 10 + 3 * 178 + 2 * 3 * 116;
-  assert.ok(Math.abs(o.totale - atteso) < .01); assert.deepEqual(o.mancano, []);
+  const atteso = km / 100 * 7.89 * live.carburanti.benzina + Math.round(km * .07869 * 10) / 10;
+  assert.ok(Math.abs(o.totale - atteso) < .01); assert.equal(o.mancano.length, 2); assert.ok(o.noto);
 });
 test('i prezzi scritti dalla persona sostituiscono i massimali', () => {
   const o = val('Milano', 'Verona', { camera: 80, giorno: 40 }).opzioni[0];
@@ -49,7 +47,7 @@ test('le proposte rispettano budget, zone e interessi', () => {
   assert.equal(r.proposte.length, 15);
   for (const p of r.proposte) { assert.ok(p.scelta.totale <= 1500 && p.luogo.temi.includes('m')); }
   for (const z of ['italia', 'isole', 'europa']) assert.ok(r.proposte.some(p => p.zona === z), z);
-  const b = M.proponi(rete, live, par, Q({ budget: 50 })); assert.equal(b.dentroBudget, false); assert.ok(b.proposte.length);
+  const b = M.proponi(rete, live, par, Q({ budget: 50, camera: 80, giorno: 40 })); assert.equal(b.dentroBudget, false); assert.ok(b.proposte.length);
 });
 test('in giornata niente alloggio, rimborso km della persona', () => {
   const o = val('Milano', 'Bologna', { a: '2027-05-07', tipo: 'lavoro', adulti: 1, rimborsoKm: .5 }).opzioni.find(x => x.mezzo === 'auto');
@@ -65,10 +63,6 @@ test('Capodanno sulla neve', () => {
   const r = M.proponi(rete, live, par, Q({ da: '2026-12-31', a: '2027-01-03', temi: ['s'] }));
   assert.ok(r.dentroBudget && r.proposte.length >= 6);
   for (const p of r.proposte) { assert.ok(p.luogo.temi.includes('s')); assert.ok(p.scelta.mancano.includes('Skipass e noleggio sci')); }
-});
-test('Svizzera e Norvegia solo con prezzi propri', () => {
-  const c = o => M.proponi(rete, live, par, Q({ budget: 5000, zone: ['europa'], ...o }), 200).proposte.some(p => ['CH', 'NO'].includes(p.luogo.paese));
-  assert.equal(c({}), false); assert.equal(c({ camera: 200, giorno: 90 }), true);
 });
 const elenco = M.leggiLocalita(fs.readFileSync(new URL('../data/localita.txt', import.meta.url), 'utf8'));
 test('la ricerca trova le località, anche con errori di battitura', () => {
