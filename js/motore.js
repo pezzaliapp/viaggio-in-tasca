@@ -110,10 +110,12 @@ export function valuta(rete, live, par, i, j, q) {
   const scelta = auto && auto.min <= 300 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? null;
   return { i: j, luogo: l, zona: zona(l), opzioni: opz, scelta };
 }
+const DATATI = ['CH', 'NO'];
 export function proponi(rete, live, par, q, quante = 10) {
   const notti = giorniTra(q.da, q.a), tutti = [];
   rete.mete.forEach((l, j) => {
     if (j === q.origine || !q.zone.includes(zona(l)) || (q.temi.length && !q.temi.some(t => l.temi.includes(t)))) return;
+    if (DATATI.includes(l.paese) && !(q.camera && q.giorno)) return;                // il massimale vecchio le farebbe sembrare economiche
     const km = rete.km(q.origine, j); if (!mareInMezzo(rete.mete[q.origine], l) && km !== null && km < 40) return;
     const v = valuta(rete, live, par, q.origine, j, q); if (!v.scelta) return;
     if (v.scelta.mezzo === 'auto' && v.scelta.min > Math.min(720, 180 + notti * 120)) return;   // 3 ore di guida, più 2 per ogni notte

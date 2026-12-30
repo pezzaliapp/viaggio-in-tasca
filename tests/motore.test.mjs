@@ -64,3 +64,7 @@ test('Capodanno sulla neve', () => {
   assert.ok(r.dentroBudget && r.proposte.length >= 6);
   for (const p of r.proposte) { assert.ok(p.luogo.temi.includes('s')); assert.ok(p.scelta.mancano.includes('Skipass e noleggio sci')); }
 });
+test('Svizzera e Norvegia solo con prezzi propri', () => {
+  const c = o => M.proponi(rete, live, par, Q({ budget: 5000, zone: ['europa'], ...o }), 200).proposte.some(p => ['CH', 'NO'].includes(p.luogo.paese));
+  assert.equal(c({}), false); assert.equal(c({ camera: 200, giorno: 90 }), true);
+});

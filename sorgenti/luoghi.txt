@@ -146,7 +146,7 @@ Sestriere|IT|Piemonte|44.958|6.879|cont|g,s,f|0|Nel comprensorio della Vialattea
 Bardonecchia|IT|Piemonte|45.078|6.704|cont|g,s,f|1|Sci in Val di Susa, con la stazione in paese
 Limone Piemonte|IT|Piemonte|44.202|7.576|cont|g,s,f|1|Alpi Marittime, nella Riserva Bianca
 Abetone|IT|Toscana|44.146|10.664|cont|g,s,n|0|Sci sull'Appennino tosco-emiliano
-Roccaraso|IT|Abruzzo|41.847|14.079|cont|g,s,f|1|Sci sull'Appennino abruzzese
+Roccaraso|IT|Abruzzo|41.847|14.079|cont|g,s,f|0|Sci sull'Appennino abruzzese
 Tarvisio|IT|Friuli-Venezia Giulia|46.505|13.578|cont|g,s,n|1|Foreste e piste al confine con Austria e Slovenia
 Chamonix|FR|Francia|45.924|6.869|cont|g,s,n|1|Ai piedi del Monte Bianco, con l'Aiguille du Midi
 Kitzbühel|AT|Austria|47.446|12.392|cont|g,s,c|1|Centro storico e la pista Streif
