@@ -1,4 +1,5 @@
 import * as M from './motore.js';
+import * as R from './richiesta.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const vista = $('#vista');
@@ -230,10 +231,53 @@ function stampaECondividi(p) {
 }
 const feste = q => /-12-(2[3-9]|3\d)$|-01-0[1-6]$/.test(q.da) || /-12-(2[4-9]|3\d)$|-01-0[1-6]$/.test(q.a);
 const inverno = q => [11, 12, 1, 2, 3, 4].includes(+q.da.slice(5, 7));
+// ---------- richiesta del prezzo vero alle strutture
+let strutture = null;
+const TIPI = { hotel: 'Hotel', guest_house: 'B&B o affittacamere', apartment: 'Appartamento', chalet: 'Chalet', hostel: 'Ostello', motel: 'Motel', alpine_hut: 'Rifugio', camp_site: 'Campeggio' };
+function struttureVicine(l) {                                // per una località libera usa la meta più vicina, entro 10 km
+  if (strutture.mete[l.nome]?.length && rete.mete.indexOf(l) < rete.n) return { elenco: strutture.mete[l.nome], vicino: '' };
+  let v = null, d = 10; for (const m of rete.mete.slice(0, rete.n)) { const k = Math.hypot((m.lat - l.lat) * 111, (m.lon - l.lon) * 111 * Math.cos(l.lat * Math.PI / 180)); if (k < d && strutture.mete[m.nome]?.length) { d = k; v = m; } }
+  return v ? { elenco: strutture.mete[v.nome], vicino: v.nome } : { elenco: [], vicino: '' };
+}
+async function richiesta(l, notti) {
+  const box = $('#chiedi'), io = memoria.leggi('richiesta', {}), camere = q.tipo === 'lavoro' ? M.persone(q) : Math.ceil(q.adulti / 2);
+  box.innerHTML = `<h2>Chiedi il prezzo vero alle strutture</h2>
+  <p>L'email è già scritta con le tue date. Si apre nella tua posta: controlli e invii tu, gratis e senza intermediari.</p>
+  <form id="ric" class="blocco" novalidate>
+    <label>Il tuo nome<input name="nome" autocomplete="name" value="${esc(io.nome ?? '')}"></label>
+    <div class="coppia"><label>Camere<input type="number" inputmode="numeric" min="1" max="12" name="camere" value="${camere}"></label><label>Trattamento<select name="trattamento">${Object.entries(R.TRATTAMENTI).map(([k, t]) => `<option value="${k}"${k === io.trattamento ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    ${q.bambini ? '<label>Età dei bambini<input name="eta" placeholder="Per esempio 4 e 9 anni"></label>' : ''}
+    <label>Richieste (facoltativo)<input name="note" placeholder="Parcheggio, animali, culla, deposito sci"></label>
+    <label>Lingua dell'email<select name="lingua">${Object.entries(R.LINGUE).map(([k, t]) => `<option value="${k}"${k === R.linguaDi(l.paese) ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    <details class="altro"><summary>Leggi l'email</summary><p class="lettera" id="lettera"></p></details>
+  </form>
+  <div id="alloggi"><p class="tenue">Carico le strutture…</p></div>
+  <form id="altra" class="blocco" novalidate><label>Hai già l'email di una struttura?<input type="email" name="email" inputmode="email" autocapitalize="off" placeholder="info@…"></label><div class="tasti"><button type="submit">Scrivi a questo indirizzo</button><button type="button" id="copia">Copia il testo</button></div></form>
+  <p class="tenue">Scrivi a poche strutture, tre o quattro: è il modo migliore per avere risposta. Quando rispondono, salva il preventivo e inserisci lì il prezzo vero.</p>`;
+  const f = $('#ric'), messaggio = () => R.scriviRichiesta({ lingua: f.lingua.value, da: q.da, a: q.a, notti, adulti: q.adulti, bambini: q.bambini, eta: f.eta?.value, camere: Math.max(1, parseInt(f.camere.value) || 1), trattamento: f.trattamento.value, note: f.note.value, nome: f.nome.value });
+  const aggiorna = () => { const m = messaggio(); $('#lettera').textContent = `${m.oggetto}\n\n${m.testo}`; $$('[data-mail]', box).forEach(a => a.href = R.mailto(a.dataset.mail, m)); };
+  f.addEventListener('input', () => { memoria.scrivi('richiesta', { nome: f.nome.value, trattamento: f.trattamento.value }); aggiorna(); });
+  f.addEventListener('submit', e => e.preventDefault());
+  $('#altra').addEventListener('submit', e => { e.preventDefault(); const m = e.target.email.value.trim(); if (!R.emailValida(m)) { avvisa('Controlla l\'indirizzo email'); e.target.email.focus(); return; } location.href = R.mailto(m, messaggio()); });
+  $('#copia').onclick = async () => { const m = messaggio(); try { await navigator.clipboard.writeText(`${m.oggetto}\n\n${m.testo}`); avvisa('Testo copiato'); } catch { avvisa('Copia non riuscita: apri "Leggi l\'email" e seleziona il testo'); } };
+  aggiorna();
+  const cerca = `<a href="https://www.google.com/search?q=${encodeURIComponent(`hotel ${l.nome.replace(/ \(.*/, '')} ${l.regione} email contatti`)}" target="_blank" rel="noopener noreferrer">Cerca altre strutture sul web</a>`;
+  try { strutture ??= await json('data/strutture.json'); } catch { strutture = null; }
+  const dove = $('#alloggi'); if (!dove?.isConnected || !box.contains(dove)) return;
+  const { elenco: S, vicino } = strutture ? struttureVicine(l) : { elenco: [], vicino: '' };
+  if (!S.length) { dove.innerHTML = `<p class="nota">Per questa località non ho indirizzi email. ${cerca}, poi incolla l'indirizzo qui sotto.</p>`; return; }
+  let quante = 8;
+  const mostra = () => {
+    dove.innerHTML = `<h3>${S.length === 1 ? '1 struttura' : `${S.length} strutture`} con email${vicino ? ` vicino a ${esc(vicino)}` : ''}</h3><ul class="alloggi">${S.slice(0, quante).map(([n, t, e, tel, web, st, km]) => `<li><div><b>${esc(n)}</b><span class="tenue">${TIPI[t] ?? 'Alloggio'}${st ? `, ${st} ${st === 1 ? 'stella' : 'stelle'}` : ''}, a ${num(km)} km${vicino ? ` da ${esc(vicino)}` : ' dal centro'}</span><span class="contatti">${tel ? `<a href="tel:${esc(tel.replace(/[^+\d]/g, ''))}" aria-label="Chiama ${esc(n)}">Chiama</a>` : ''}${/^https?:\/\//.test(web) ? `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Sito di ${esc(n)}">Sito</a>` : ''}</span></div><a class="tasto primo" data-mail="${esc(e)}" href="#" aria-label="Scrivi a ${esc(n)}">Scrivi</a></li>`).join('')}</ul>
+    <div class="tasti">${S.length > quante ? '<button type="button" id="altri">Mostra altre strutture</button>' : ''}</div><p class="tenue">Indirizzi da <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, raccolti il ${dt(strutture.scaricato, lungo)}, in ordine di distanza: non è una classifica né un consiglio. ${cerca}.</p>`;
+    $('#altri')?.addEventListener('click', () => { quante += 12; mostra(); }); aggiorna();
+  };
+  mostra();
+}
 function vistaLuogo(i) {
   const v = rete.mete[i] && i !== q.origine ? M.valuta(rete, live, parametri, q.origine, i, q) : null;
   if (!v?.scelta) { location.replace('#cerca'); return; }
-  const l = v.luogo, scelta = () => v.opzioni.find(o => o.mezzo === sceltaFatta[i]) ?? v.scelta;
+  const l = v.luogo, notti = M.giorniTra(q.da, q.a), scelta = () => v.opzioni.find(o => o.mezzo === sceltaFatta[i]) ?? v.scelta;
   const come = o => o.mezzo === 'auto' ? `${num(o.km)} km e ${ore(o.min / 60)} all'andata` : o.mezzo === 'aereo' ? `Aeroporti vicini: ${o.da.slice(0, 2).map(a => a.nome).join(' o ')}; all'arrivo ${o.ad.slice(0, 2).map(a => a.nome).join(' o ')}` : 'Durata e cambi nel collegamento';
   const disegna = () => {
     const o = scelta(), estero = l.paese !== 'IT', cambio = { CH: 'CHF', GB: 'GBP', CZ: 'CZK', HU: 'HUF', PL: 'PLN', DK: 'DKK', SE: 'SEK', NO: 'NOK', RO: 'RON' }[l.paese];
@@ -255,8 +299,9 @@ function vistaLuogo(i) {
   <section class="targa ${v.zona}"><h1>${esc(l.nome)}</h1><p>${esc(l.regione)}.${l.frase ? ` ${esc(l.frase)}.` : ''}</p></section>
   <p>${periodo(q)}, da ${esc(q.origineNome)}, ${gente(M.persone(q))}.</p>
   <section class="blocco"><h2>Soluzioni pronte</h2><div class="mezzi">${v.opzioni.map(o => `<label><input type="radio" name="soluzione" value="${o.mezzo}"${o === scelta() ? ' checked' : ''}><b>${M.NOMI_MEZZO[o.mezzo]}</b><span class="prezzo">${circa(o.totale)}</span><span class="tenue d">${esc(come(o))}${o.mancano.length ? `. Da aggiungere: ${esc(o.mancano.map(breve).join(', '))}` : ''}</span></label>`).join('')}</div></section>
-  <div id="conti"></div><section class="blocco" id="meteo"></section><article class="stampa" id="carta"></article>`;
+  <div id="conti"></div>${notti ? '<section class="blocco" id="chiedi"></section>' : ''}<section class="blocco" id="meteo"></section><article class="stampa" id="carta"></article>`;
   disegna(); $$('[name=soluzione]').forEach(r => r.onchange = () => { sceltaFatta[i] = r.value; disegna(); });
+  if (notti) richiesta(l, notti);
   meteo(l);
 }
 const CIELO = c => c === 0 ? 'sereno' : c <= 2 ? 'poco nuvoloso' : c === 3 ? 'coperto' : c <= 48 ? 'nebbia' : c <= 67 || (c >= 80 && c <= 82) ? 'pioggia' : c <= 77 || c === 85 || c === 86 ? 'neve' : 'temporali';
@@ -307,18 +352,18 @@ function vistaPreventivo(id) {
 function vistaInfo() {
   const F = parametri, fonte = (x, t) => `<li>${t}: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>.${x.nota ? ` ${esc(x.nota)}` : ''}</li>`;
   vista.innerHTML = `<div class="testo"><h1>Da dove vengono le cifre</h1>
-  <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per treni, traghetti e skipass, l'app scrive "da verificare" e ti porta al sito giusto.</p>
+  <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per treni, traghetti e skipass, l'app scrive "da verificare" e ti porta al sito giusto. Per l'alloggio puoi chiedere il prezzo vero alla struttura con un'email già pronta.</p>
   <h2>Si aggiornano ogni mattina</h2>
   <ul><li>Carburanti: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti" target="_blank" rel="noopener">open data MIMIT</a>, licenza IODL 2.0, media nazionale calcolata dall'app. Dato del ${dt(live.carburantiData, lungo)}: benzina ${num(live.carburanti.benzina)} €/l, gasolio ${num(live.carburanti.diesel)} €/l.</li>
   <li>Cambi: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">Banca centrale europea</a>, dato del ${dt(live.cambiData, lungo)}.</li></ul>
   <h2>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h2>
   <ul>${fonte(F.missioni, 'Alloggio e spese giornaliere nella UE')}${fonte(F.missioniExtraUE, 'Alloggio e spese giornaliere fuori dalla UE')}${fonte(F.volo, 'Volo')}${fonte(F.pedaggio, `Pedaggi in Italia, ${num(F.pedaggio.euroKm * 100)} € ogni 100 km dal ${dt(F.pedaggio.dal, lungo)}`)}${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
   <h2>Mappe e meteo</h2>
-  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
+  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi con email: OpenStreetMap, aggiornati ogni settimana. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
   <h2>Come sceglie le mete</h2>
   <p>Mostra quelle che stanno nel budget, mescolando Italia, isole ed Europa, vicine e lontane, scelte in base ai tuoi interessi e a quante voci restano da verificare. L'elenco va dalla meno cara. Propone l'auto se si arriva in 6 ore senza traghetti, altrimenti l'aereo. Svizzera e Norvegia hanno massimali troppo vecchi: compaiono fra le proposte solo se scrivi i tuoi prezzi, ma puoi sempre sceglierle in "Vado a". Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Puoi scrivere tu qualsiasi località di 24 paesi europei. Le ${rete.n} mete che propone da sola, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
   <h2>Costi e dati personali</h2>
-  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche e preventivi restano in questo browser. Per il meteo invia a Open-Meteo le coordinate della meta. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
+  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche, preventivi e il nome che usi nelle email restano in questo browser; le email partono dalla tua posta e l'app non le vede. Per il meteo invia a Open-Meteo le coordinate della meta. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
   <p>Un progetto <a href="https://alessandropezzali.it/">PezzaliAPP</a> di Alessandro Pezzali.</p></div>`;
 }
 
