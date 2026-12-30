@@ -203,11 +203,13 @@ async function mostraAlloggi() {
     if (!box || !v.scelta) return; const l = v.luogo;
     let tutti; try { tutti = await alloggiVicini(l, 20); } catch { if (g === giroAlloggi) box.innerHTML = '<p class="nota">Non riesco a caricare gli alloggi. Controlla la connessione e riprova.</p>'; return; }
     if (g !== giroAlloggi || !box.isConnected) return;
+    if (!online.has(chiaveOnline(l)) && !falliti.has(chiaveOnline(l))) cercaOnline(l).catch(() => falliti.add(chiaveOnline(l))).then(() => { if (esito.singola === v && box.isConnected) mostraAlloggi(); });
     f.raggio = A.raggioUtile(tutti, f); const { scelti: S, senza: N } = A.filtra(tutti, f), filtrati = q.tipi.length || q.stelle.length;
     box.innerHTML = `<h3>${S.length ? `${S.length === 1 ? '1 alloggio' : `${num(S.length)} alloggi`}${filtrati ? ' come lo cerchi' : ''} entro ${f.raggio} km` : `Nessun alloggio con questi filtri entro ${f.raggio} km`}</h3>
       ${S.length ? `<ul class="alloggi">${S.slice(0, 5).map(a => `<li><div><b>${esc(a.nome)}</b><span class="tenue">${A.descrivi(a)}, a ${A.distanza(a.km)}</span></div></li>`).join('')}</ul>` : ''}
       ${N.length ? `<h3>${N.length === 1 ? '1 hotel' : `${num(N.length)} hotel`} senza stelle indicate</h3><p class="tenue">Potrebbero essere della categoria giusta: controlla sul loro sito.</p><ul class="alloggi">${N.slice(0, 5).map(a => `<li><div><b>${esc(a.nome)}</b><span class="tenue">A ${A.distanza(a.km)}</span>${/^https?:\/\//.test(a.web) ? `<span class="contatti"><a href="${esc(a.web)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Sito di ${esc(a.nome)}">Sito</a></span>` : ''}</div></li>`).join('')}</ul>` : ''}
-      <div class="tasti"><a class="tasto primo" href="#luogo-${v.i}">Scegli e chiedi il prezzo</a><a class="tasto" href="${esc(linkBooking(l))}" target="_blank" rel="noopener noreferrer">Vedi i prezzi${nomeStelle()} su Booking</a></div>`;
+      <p class="tenue">${statoOnline(l)}</p>
+      <div class="tasti"><a class="tasto primo" href="#luogo-${v.i}">Scegli e chiedi il prezzo</a><a class="tasto" href="${esc(googleHotel(l))}" target="_blank" rel="noopener noreferrer">Cerca su Google Hotel</a><a class="tasto" href="${esc(linkBooking(l))}" target="_blank" rel="noopener noreferrer">Vedi i prezzi${nomeStelle()} su Booking</a></div>`;
     return;
   }
   $$('[data-conta]').forEach(e => e.textContent = '');
@@ -273,8 +275,31 @@ async function alloggiVicini(l, raggio) {
   indice ??= await json('data/alloggi/indice.json').then(d => ({ ...d, file: new Set(d.file) }));
   const chiavi = A.fileVicini(l.lat, l.lon, raggio).filter(k => indice.file.has(k));
   const pezzi = await Promise.all(chiavi.map(k => mazzi.get(k) ?? json(`data/alloggi/${k}.json`).then(d => (mazzi.set(k, d), d))));
-  return A.leggi(pezzi.flat(), l.lat, l.lon).filter(x => x.km <= raggio);
+  aggiunte ??= await json('data/aggiunte.json').then(d => d.righe).catch(() => []);
+  return A.leggi(A.unisci(A.unisci(pezzi.flat(), online.get(chiaveOnline(l)) ?? []), aggiunte), l.lat, l.lon).filter(x => x.km <= raggio);
 }
+// Ricerca online: la mappa com'è adesso, una sola domanda per meta. Se il servizio non risponde resta l'elenco salvato.
+let aggiunte = null; const online = new Map(), inCorso = new Map(), chiaveOnline = l => `${l.lat},${l.lon}`;
+function cercaOnline(l) {
+  const k = chiaveOnline(l); if (online.has(k)) return Promise.resolve(false); if (inCorso.has(k)) return inCorso.get(k);
+  const p = (async () => {
+    for (const s of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']) try {
+      const r = await fetch(s, { method: 'POST', body: new URLSearchParams({ data: A.domanda(l.lat, l.lon, 10) }), signal: AbortSignal.timeout(25000) }); if (!r.ok) continue;
+      const d = await r.json(); if (!Array.isArray(d.elements) || d.remark) continue;
+      online.set(k, d.elements.map(e => A.daOSM(e.tags, e.lat ?? e.center?.lat, e.lon ?? e.center?.lon)).filter(Boolean)); return true;
+    } catch { /* si prova il servizio successivo */ }
+    throw new Error('online');
+  })().finally(() => inCorso.delete(k));
+  inCorso.set(k, p); return p;
+}
+async function cercaNomeOnline(nome, l) {
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&extratags=1&limit=10&accept-language=it&viewbox=${l.lon - .3},${l.lat + .2},${l.lon + .3},${l.lat - .2}&bounded=1&q=${encodeURIComponent(nome)}`, { signal: AbortSignal.timeout(12000) });
+  if (!r.ok) throw new Error(r.status);
+  const v = (await r.json()).map(x => A.daOSM({ ...x.extratags, name: x.name, [x.category]: x.type }, +x.lat, +x.lon)).filter(Boolean), k = chiaveOnline(l);
+  online.set(k, A.unisci(online.get(k) ?? [], v)); return v.length;
+}
+const falliti = new Set(), statoOnline = l => online.has(chiaveOnline(l)) ? 'Elenco aggiornato adesso con la ricerca online, entro 10 km.' : falliti.has(chiaveOnline(l)) ? 'La ricerca online non risponde: vedi l\'elenco salvato. Riprova più tardi.' : 'Cerco anche online…';
+const googleHotel = (l, nome = '') => `https://www.google.com/travel/search?q=${encodeURIComponent(nome ? `${nome} ${l.nome}` : `hotel${nomeStelle().replace(' a ', ' ')} ${l.nome.replace(/ \(.*/, '')} ${l.paese === 'IT' ? '' : l.regione}`.trim())}`;
 async function richiesta(l, notti) {
   const box = $('#chiedi'), io = memoria.leggi('richiesta', {}), camere = q.tipo === 'lavoro' ? M.persone(q) : Math.ceil(q.adulti / 2);
   box.innerHTML = `<h2>Scegli l'alloggio e chiedi il prezzo vero</h2>
@@ -288,20 +313,21 @@ async function richiesta(l, notti) {
     <details class="altro"><summary>Leggi l'email</summary><p class="lettera" id="lettera"></p></details>
   </form>
   <div id="alloggi"><p class="tenue">Carico gli alloggi…</p></div>
-  <form id="altra" class="blocco" novalidate><label>Hai già l'email di una struttura?<input type="email" name="email" inputmode="email" autocapitalize="off" placeholder="info@…"></label><div class="tasti"><button type="submit">Scrivi a questo indirizzo</button><button type="button" id="copia">Copia il testo</button></div></form>`;
+  <form id="altra" class="blocco" novalidate><h3>Manca una struttura?</h3><p class="tenue">Se l'hai trovata online, aggiungila qui: entra nel confronto delle offerte.</p><label>Nome della struttura<input name="struttura" autocomplete="off"></label><label>La sua email<input type="email" name="email" inputmode="email" autocapitalize="off" placeholder="info@…"></label><div class="tasti"><button type="submit">Scrivi a questo indirizzo</button><button type="button" id="copia">Copia il testo</button></div></form>`;
   const f = $('#ric'), messaggio = () => R.scriviRichiesta({ lingua: f.lingua.value, da: q.da, a: q.a, notti, adulti: q.adulti, bambini: q.bambini, eta: f.eta?.value, camere: Math.max(1, parseInt(f.camere.value) || 1), trattamento: f.trattamento.value, note: f.note.value, nome: f.nome.value });
   const aggiorna = () => { const m = messaggio(); $('#lettera').textContent = `${m.oggetto}\n\n${m.testo}`; $$('[data-mail]', box).forEach(a => a.href = R.mailto(a.dataset.mail, m)); };
   f.addEventListener('input', () => { memoria.scrivi('richiesta', { nome: f.nome.value, trattamento: f.trattamento.value }); aggiorna(); });
   f.addEventListener('submit', e => e.preventDefault());
-  $('#altra').addEventListener('submit', e => { e.preventDefault(); const m = e.target.email.value.trim(); if (!R.emailValida(m)) { avvisa('Controlla l\'indirizzo email'); e.target.email.focus(); return; } annota({ nome: m, email: m }); segna(); location.href = R.mailto(m, messaggio()); });
+  $('#altra').addEventListener('submit', e => { e.preventDefault(); const m = e.target.email.value.trim(); if (!R.emailValida(m)) { avvisa('Controlla l\'indirizzo email'); e.target.email.focus(); return; } annota({ nome: e.target.struttura.value.trim() || m, email: m }); segna(); location.href = R.mailto(m, messaggio()); });
   $('#copia').onclick = async () => { const m = messaggio(); try { await navigator.clipboard.writeText(`${m.oggetto}\n\n${m.testo}`); avvisa('Testo copiato'); } catch { avvisa('Copia non riuscita: apri "Leggi l\'email" e seleziona il testo'); } };
   aggiorna();
   const dove = $('#alloggi'), cerca = `<a href="https://www.google.com/search?q=${encodeURIComponent(`hotel ${l.nome.replace(/ \(.*/, '')} ${l.regione} email contatti`)}" target="_blank" rel="noopener noreferrer">Cerca altre strutture sul web</a>`;
   const pratica = () => preventivi.find(y => y.chiave === `${stimaAttuale.titolo}|${stimaAttuale.periodo}|${stimaAttuale.persone}`);
   const segna = () => { const x = pratica(), n = x?.offerte?.length ?? 0, p = $('#raccolta'); if (p) p.innerHTML = n ? `<p class="nota">${n === 1 ? '1 struttura contattata' : `${n} strutture contattate`}. Quando rispondono, <a href="#preventivo-${esc(x.id)}">inserisci i prezzi e confronta le offerte</a>.</p>` : ''; };
-  let tutti; try { tutti = await alloggiVicini(l, 20); } catch { if (dove.isConnected) dove.innerHTML = `<p class="nota">Non riesco a caricare gli alloggi. Controlla la connessione e ricarica, oppure ${cerca.replace('Cerca', 'cerca')}.</p>`; return; }
+  let tutti; const rileggi = async () => { tutti = await alloggiVicini(l, 20); };
+  try { await rileggi(); } catch { if (dove.isConnected) dove.innerHTML = `<p class="nota">Non riesco a caricare gli alloggi. Controlla la connessione e ricarica, oppure ${cerca.replace('Cerca', 'cerca')}.</p>`; return; }
   if (!dove.isConnected) return;
-  const filtri = { tipi: [...q.tipi], stelle: [...q.stelle], testo: '', senza: false }; filtri.raggio = A.raggioUtile(tutti, filtri);
+  const filtri = { tipi: [...q.tipi], stelle: [...q.stelle], testo: '', senza: true }; filtri.raggio = A.raggioUtile(tutti, filtri);
   let quanti = 10;
   dove.innerHTML = `<form id="filtri" novalidate><h3>2. Scegli a chi scrivere</h3>
       <fieldset><legend>Tipo</legend><div class="scelte">${spunte('tipi', Object.entries(A.TIPI), filtri.tipi)}</div></fieldset>
@@ -311,26 +337,31 @@ async function richiesta(l, notti) {
     <div id="raccolta"></div><div id="elenco" aria-live="polite"></div>`;
   const ff = $('#filtri');
   const mostra = () => {
-    const { scelti, senza } = A.filtra(tutti, filtri), ok = a => !filtri.email || a.email, S = (filtri.senza ? [...scelti, ...senza].sort((a, b) => a.km - b.km) : scelti).filter(ok), N = senza.filter(ok).length;
+    const { scelti, senza } = A.filtra(tutti, filtri), ok = a => !filtri.email || a.email, N = senza.filter(ok).length, C = scelti.filter(ok).length, S = [...scelti, ...senza].filter(ok), cercato = filtri.testo.trim();
     const pochi = filtri.tipi.length && filtri.tipi.some(t => A.PICCOLI.includes(t)) && !A.PICCOLI.every(t => filtri.tipi.includes(t)) && S.length < 15;
     const contattate = new Set((pratica()?.offerte ?? []).map(o => o.nome + o.email));
-    $('#elenco').innerHTML = `<h3 class="conto">${S.length ? S.length === 1 ? '1 alloggio' : `${num(S.length)} alloggi` : 'Nessun alloggio con questi filtri'}</h3>
-    ${S.length ? `<ul class="alloggi">${S.slice(0, quanti).map((a, k) => `<li><div><b>${esc(a.nome)}</b><span class="tenue">${A.descrivi(a)}, a ${A.distanza(a.km)}</span><span class="contatti">${a.tel ? `<a href="tel:${esc(a.tel.replace(/[^+\d]/g, ''))}" aria-label="Chiama ${esc(a.nome)}">Chiama</a>` : ''}${/^https?:\/\//.test(a.web) ? `<a href="${esc(a.web)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Sito di ${esc(a.nome)}">Sito</a>` : ''}${contattate.has(a.nome + a.email) ? '<span>In elenco</span>' : ''}</span></div>${a.email ? `<a class="tasto primo" data-k="${k}" data-mail="${esc(a.email)}" href="#" aria-label="Scrivi a ${esc(a.nome)}">Scrivi</a>` : `<button type="button" data-k="${k}" aria-label="Aggiungi ${esc(a.nome)} al confronto">Aggiungi</button>`}</li>`).join('')}</ul>` : ''}
-    <div class="tasti">${S.length > quanti ? '<button type="button" id="altri">Mostra altri alloggi</button>' : ''}${N && !filtri.senza ? `<button type="button" id="senza">Aggiungi ${N === 1 ? '1 hotel' : `${num(N)} hotel`} senza categoria indicata</button>` : ''}${pochi ? '<button type="button" id="simili">Aggiungi B&B, Gasthof, pensioni e guest house</button>' : ''}</div>
+    $('#elenco').innerHTML = `<h3 class="conto">${C ? C === 1 ? '1 alloggio' : `${num(C)} alloggi` : 'Nessun alloggio con questi filtri'}${N ? `, più ${N === 1 ? '1 hotel' : `${num(N)} hotel`} senza stelle indicate` : ''}</h3><p class="tenue">${statoOnline(l)}</p>
+    ${S.length ? `<ul class="alloggi">${S.slice(0, quanti).map((a, k) => `<li><div><b>${esc(a.nome)}</b><span class="tenue">${A.descrivi(a)}${filtri.stelle.length && k >= C ? ', stelle non indicate' : ''}, a ${A.distanza(a.km)}</span><span class="contatti">${a.tel ? `<a href="tel:${esc(a.tel.replace(/[^+\d]/g, ''))}" aria-label="Chiama ${esc(a.nome)}">Chiama</a>` : ''}${/^https?:\/\//.test(a.web) ? `<a href="${esc(a.web)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Sito di ${esc(a.nome)}">Sito</a>` : ''}${a.email || a.tel || a.web ? '' : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${a.nome} ${l.nome} email`)}" target="_blank" rel="noopener noreferrer" aria-label="Cerca i contatti di ${esc(a.nome)}">Cerca i contatti</a>`}${contattate.has(a.nome + a.email) ? '<span>In elenco</span>' : ''}</span></div>${a.email ? `<a class="tasto primo" data-k="${k}" data-mail="${esc(a.email)}" href="#" aria-label="Scrivi a ${esc(a.nome)}">Scrivi</a>` : `<button type="button" data-k="${k}" aria-label="Aggiungi ${esc(a.nome)} al confronto">Aggiungi</button>`}</li>`).join('')}</ul>` : ''}
+    <div class="tasti">${S.length > quanti ? '<button type="button" id="altri">Mostra altri alloggi</button>' : ''}${cercato.length > 2 ? `<button type="button" id="nomeOnline">Cerca "${esc(cercato)}" online</button>` : ''}<a class="tasto" href="${esc(googleHotel(l, cercato))}" target="_blank" rel="noopener noreferrer">Cerca su Google Hotel</a>${pochi ? '<button type="button" id="simili">Aggiungi B&B, Gasthof, pensioni e guest house</button>' : ''}</div>
     <p class="tenue">Dati <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> del ${dt(indice.scaricato, lungo)}, in ordine di distanza: non è una classifica. Categoria e contatti possono essere cambiati, chiedi conferma alla struttura. Scrivi a tre o quattro strutture per volta. ${cerca}.</p>`;
     $('#altri')?.addEventListener('click', () => { quanti += 15; mostra(); });
     $('#simili')?.addEventListener('click', () => { $$('[name=tipi]', ff).forEach(c => { if (A.PICCOLI.includes(c.value)) c.checked = true; }); ff.dispatchEvent(new Event('input')); });
-    $('#senza')?.addEventListener('click', () => { filtri.senza = true; mostra(); });
+    $('#nomeOnline')?.addEventListener('click', async e => {
+      const b = e.currentTarget; b.disabled = true; b.textContent = 'Cerco online…';
+      try { const n = await cercaNomeOnline(cercato, l); await rileggi(); if (!dove.isConnected) return; if (n) { ff.raggio.value = '20'; filtri.raggio = 20; $$('[name=tipi],[name=stelle]', ff).forEach(c => c.checked = false); filtri.tipi = []; filtri.stelle = []; } mostra(); avvisa(n ? 'Ricerca online completata' : 'Online non risulta con questo nome: prova Google Hotel, poi aggiungila qui sotto'); }
+      catch { mostra(); avvisa('La ricerca online non risponde: prova Google Hotel'); }
+    });
     $$('#elenco [data-k]').forEach(b => b.addEventListener('click', () => { annota(S[b.dataset.k]); segna(); if (!b.dataset.mail) avvisa('Aggiunta al confronto'); setTimeout(mostra, 400); }));
     aggiorna();
   };
   ff.addEventListener('submit', e => e.preventDefault());
   ff.addEventListener('input', e => {
-    const v = new FormData(ff); Object.assign(filtri, { tipi: v.getAll('tipi'), stelle: v.getAll('stelle'), testo: v.get('testo'), email: v.has('email'), senza: false });
+    const v = new FormData(ff); Object.assign(filtri, { tipi: v.getAll('tipi'), stelle: v.getAll('stelle'), testo: v.get('testo'), email: v.has('email') });
     if (['tipi', 'stelle'].includes(e.target.name)) ff.raggio.value = String(Math.max(+ff.raggio.value, A.raggioUtile(tutti, filtri)));
     filtri.raggio = +ff.raggio.value; quanti = 10; mostra();
   });
   segna(); mostra();
+  if (!online.has(chiaveOnline(l))) cercaOnline(l).then(rileggi).catch(() => falliti.add(chiaveOnline(l))).then(() => { if (dove.isConnected) mostra(); });
 }
 function vistaLuogo(i) {
   const v = rete.mete[i] && i !== q.origine ? M.valuta(rete, live, parametri, q.origine, i, q) : null;
@@ -448,11 +479,11 @@ function vistaInfo() {
   <h2>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h2>
   <ul>${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
   <h2>Mappe e meteo</h2>
-  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi, categorie e contatti: OpenStreetMap, aggiornati ogni mese. Le stelle ufficiali vanno da 1 a 5; circa due hotel su tre non le indicano, quindi il filtro per stelle non li trova tutti. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
+  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi, categorie e contatti: OpenStreetMap, con un elenco salvato ogni mese e una ricerca online ogni volta che apri una meta, tramite Overpass. Poche strutture mancanti sono aggiunte a mano, con la fonte nel file aggiunte.json. Le stelle ufficiali vanno da 1 a 5; circa due hotel su tre non le indicano, quindi il filtro per stelle non li trova tutti. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
   <h2>Come sceglie le mete</h2>
   <p>Mostra quelle in cui le voci con un prezzo stanno nel budget, mescolando Italia, isole ed Europa, vicine e lontane, scelte in base ai tuoi interessi e a quante voci restano da verificare. Prima vengono i viaggi in auto, dal meno caro. Propone l'auto se si arriva in 6 ore senza traghetti, altrimenti l'aereo. Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Puoi scrivere tu qualsiasi località di 24 paesi europei. Le ${rete.n} mete che propone da sola, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
   <h2>Costi e dati personali</h2>
-  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche, preventivi, offerte e il nome che usi nelle email restano in questo browser; le email partono dalla tua posta e l'app non le vede. Per il meteo invia a Open-Meteo le coordinate della meta. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
+  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche, preventivi, offerte e il nome che usi nelle email restano in questo browser; le email partono dalla tua posta e l'app non le vede. Per il meteo invia a Open-Meteo le coordinate della meta, per gli alloggi le invia a Overpass; se cerchi una struttura per nome online, il nome va a OpenStreetMap. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
   <p>Un progetto <a href="https://alessandropezzali.it/">PezzaliAPP</a> di Alessandro Pezzali.</p></div>`;
 }
 

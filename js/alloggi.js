@@ -29,3 +29,33 @@ export function raggioUtile(tutti, f, minimo = 8) {          // il più piccolo 
 }
 export const RAGGI = [2, 5, 10, 20];
 export const distanza = km => km < .95 ? `${Math.max(1, Math.round(km * 10)) * 100} m` : `${String(+km.toFixed(1)).replace('.', ',')} km`;
+
+// ---- ricerca online su OpenStreetMap: stesse regole di scripts/scarica_alloggi.py
+const BASI = { hotel: 'hotel', motel: 'hotel', guest_house: 'pensione', apartment: 'appartamento', chalet: 'appartamento', hostel: 'ostello', alpine_hut: 'rifugio', camp_site: 'campeggio' };
+const NOMI = [['agriturismo', /agrituris|agriturism|bauernhof|biohof|ferienhof|masseria|turistična kmetija|agroturyst|agroturismo/], ['residence', /\bresidence\b|\bresidenz\b|apart-?hotel|apparthotel/],
+  ['bb', /(^|[^a-z])b ?(&|and|und|e|et|n) ?b([^a-z]|$)|bed ?(and|&|und|n|'n') ?breakfast|chambres? d.h[oô]te|frühstückspension/], ['gasthof', /gasth(of|aus|öf)|wirtshaus|\blocand|\bauberge\b|\blogis\b|\bposada\b|\bgostiln|\bgostišč|\bzajazd\b|\bhostinec\b|\bfogad/],
+  ['appartamento', /ferienwohn|ferienhaus|ferienhäus|\bfewo|\bappartam|\bapart?ment|\bappartement|casa vacanz|holiday home/]];
+function tipoDa(t) {
+  if (t.guest_house === 'agritourism') return 'agriturismo'; if (t.guest_house === 'bed_and_breakfast') return 'bb';
+  const b = BASI[t.tourism] ?? 'hotel', n = t.name.toLowerCase(); if (['ostello', 'rifugio', 'campeggio'].includes(b)) return b;
+  for (const [k, r] of NOMI) if (r.test(n) && (k === 'agriturismo' || k === 'residence' || (k === 'gasthof' && b !== 'appartamento') || (k === 'bb' && b !== 'hotel') || (k === 'appartamento' && b === 'pensione'))) return k;
+  return b;
+}
+export function daOSM(t, lat, lon) {                         // etichette della mappa -> riga come nei file; null se non è un alloggio
+  if (!t?.name || !Number.isFinite(lat) || !Number.isFinite(lon) || !(t.tourism in BASI || (!t.tourism && t.building === 'hotel')) || t.disused === 'yes' || t.access === 'private') return null;
+  const m = /^([1-5])(?:[.,]\d)?\s*\*?\s*(s\b|sup|\+|l\b|lux|lusso|deluxe)?/.exec((t.stars ?? '').trim().toLowerCase()), x = m?.[2] ?? '';
+  const email = (t.email ?? t['contact:email'] ?? '').split(/[;, ]+/).map(e => e.trim().toLowerCase()).find(e => /^[^\s@?&<>"']+@[^\s@?&<>"']+\.[a-z]{2,}$/.test(e)) ?? '';
+  const tel = (t.phone ?? t['contact:phone'] ?? t['contact:mobile'] ?? '').split(/[;,]/)[0].trim(); let web = (t.website ?? t['contact:website'] ?? t.url ?? '').split(';')[0].trim(); if (web.startsWith('www.')) web = `https://${web}`;
+  return [t.name.replace(/\s+/g, ' ').slice(0, 80), tipoDa(t), m ? +m[1] : 0, !x ? 0 : /^(l|deluxe)/.test(x) ? 2 : 1, email, /^\+?[\d ()/.-]{5,24}$/.test(tel) ? tel : '', /^https?:\/\/[^\s"'<>]+$/.test(web) ? web : '', Math.round(lat * 1e4), Math.round(lon * 1e4)];
+}
+export const domanda = (lat, lon, raggio) => `[out:json][timeout:20];(nwr[tourism~"^(${Object.keys(BASI).join('|')})$"][name](around:${raggio * 1000},${lat},${lon});nwr[building=hotel][name](around:${raggio * 1000},${lat},${lon}););out tags center qt;`;
+const chiaro = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+export function unisci(righe, nuove) {                       // stesso nome entro 400 m: si completano i campi vuoti; il resto si aggiunge
+  const out = righe.map(r => [...r]), per = new Map(); out.forEach(r => { const k = chiaro(r[0]); per.set(k, [...(per.get(k) ?? []), r]); });
+  for (const n of nuove) {
+    const k = chiaro(n[0]), g = (per.get(k) ?? []).find(r => Math.abs(r[7] - n[7]) < 36 && Math.abs(r[8] - n[8]) < 55);
+    if (!g) { const c = [...n]; out.push(c); per.set(k, [...(per.get(k) ?? []), c]); continue; }
+    if (!g[2]) { g[2] = n[2]; g[3] = n[3]; } for (const c of [4, 5, 6]) g[c] ||= n[c];
+  }
+  return out;
+}

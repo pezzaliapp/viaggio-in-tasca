@@ -104,3 +104,15 @@ test('filtri per tipo, stelle e Superior', () => {
   assert.deepEqual(f({ tipi: ['bb'] }), ['Casa', 0]); assert.deepEqual(f({ tipi: ['bb', 'hotel'], stelle: ['3'] }), ['Casa,Tre', 1]); assert.deepEqual(f({ stelle: ['4'], raggio: 20 }), ['Lontano,Quattro', 1]);
   assert.equal(A.descrivi(L[0]), 'Hotel, 4 stelle Superior'); assert.ok(A.fileVicini(46, 11, 20).length >= 4);
 });
+
+test('ricerca online: etichette lette come nei file e unite senza doppioni', () => {
+  const o = A.daOSM({ name: 'Hotel Prova', tourism: 'hotel', stars: '4S', 'contact:email': 'Info@Prova.de; x@y.de', phone: '+49 8821 7580', website: 'www.prova.de' }, 47.48, 11.08);
+  assert.deepEqual(o, ['Hotel Prova', 'hotel', 4, 1, 'info@prova.de', '+49 8821 7580', 'https://www.prova.de', 474800, 110800]);
+  assert.equal(A.daOSM({ name: 'Gasthof Post', tourism: 'guest_house' }, 47, 11)[1], 'gasthof'); assert.equal(A.daOSM({ name: 'B&B Rosa', tourism: 'guest_house' }, 47, 11)[1], 'bb');
+  assert.equal(A.daOSM({ name: 'Edificio', building: 'hotel' }, 47, 11)[1], 'hotel'); assert.equal(A.daOSM({ name: 'Museo', tourism: 'museum' }, 47, 11), null);
+  const u = A.unisci([['Hotel Prova', 'hotel', 0, 0, '', '1234567', '', 474805, 110803]], [o, ['Altro', 'hotel', 3, 0, '', '', '', 474805, 110803]]);
+  assert.equal(u.length, 2); assert.deepEqual(u[0].slice(2, 6), [4, 1, 'info@prova.de', '1234567']);
+});
+test('le strutture aggiunte a mano hanno posizione e fonte', () => {
+  const d = leggi('aggiunte'); for (const r of d.righe) { assert.ok(r.length === 9 && r[7] > 340000 && r[8] !== 0, r[0]); assert.match(d.fonti[r[0]]?.[0] ?? '', /^https:/); }
+});

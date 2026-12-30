@@ -1,0 +1,22 @@
+{
+ "nota": "Strutture o categorie mancanti in OpenStreetMap, inserite a mano con la fonte.",
+ "righe": [
+  [
+   "Riessersee Hotel",
+   "hotel",
+   4,
+   1,
+   "willkommen@riessersee-hotel.de",
+   "+49 8821 758-0",
+   "https://www.riessersee-hotel.de/",
+   474795,
+   110819
+  ]
+ ],
+ "fonti": {
+  "Riessersee Hotel": [
+   "https://www.riessersee-hotel.de/",
+   "https://www.snowtrex.co.uk/germany/garmisch-partenkirchen/riessersee_hotel_resort/accommodation.html"
+  ]
+ }
+}

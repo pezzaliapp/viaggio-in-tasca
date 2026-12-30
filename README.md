@@ -21,7 +21,8 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 | Aeroporti | [OurAirports](https://ourairports.com/data/) | pubblico dominio | controllo a mano |
 | Elenco delle località | [GeoNames](https://www.geonames.org/) | CC BY 4.0 | a mano |
 | Borghi non in elenco | [Nominatim](https://nominatim.org/), OpenStreetMap | ODbL | alla ricerca, su richiesta |
-| Alloggi, categorie e contatti | OpenStreetMap, estratti [Geofabrik](https://download.geofabrik.de/) | ODbL | ogni mese |
+| Alloggi, categorie e contatti | OpenStreetMap, estratti [Geofabrik](https://download.geofabrik.de/) e ricerca dal vivo con [Overpass](https://overpass-api.de/) | ODbL | ogni mese e a ogni apertura di una meta |
+| Strutture o stelle mancanti sulla mappa | `data/aggiunte.json`, con la fonte di ognuna | siti pubblici | a mano |
 | Meteo | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, uso non commerciale | alla ricerca |
 
 **Senza prezzo, da verificare:** alloggi (si chiede alla struttura), pasti, voli, treni, traghetti, skipass, pedaggi, collegamenti con gli aeroporti.
