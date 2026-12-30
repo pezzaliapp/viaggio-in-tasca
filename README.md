@@ -1,6 +1,6 @@
 # Viaggio in Tasca
 
-Propone viaggi di lavoro e di vacanza in Italia, sulle isole e in Europa in base a budget, date e interessi, e prepara il preventivo in PDF.
+Dà a chiunque preventivi di viaggio già pronti per Italia, isole ed Europa, di vacanza o di lavoro. Si indicano partenza, date e budget; l'app propone le mete, le soluzioni complete e i collegamenti per prenotare da sé, senza agenzia.
 
 **App:** https://alessandropezzali.it/viaggio-in-tasca/
 
