@@ -159,3 +159,5 @@ button:disabled { opacity: .6; cursor: default; }
   .stampa .conti .n { text-align: right; white-space: nowrap; }
   .stampa tr { break-inside: avoid; } .stampa footer { margin-top: 8mm; font-size: 9.5pt; }
 }
+.prezzo-vero { margin-bottom: 18px; }
+.prezzo-vero a { display: inline-block; padding: 10px 0; }
