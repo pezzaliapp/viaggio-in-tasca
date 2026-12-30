@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as M from '../js/motore.js';
 import * as R from '../js/richiesta.js';
+import * as A from '../js/alloggi.js';
 const leggi = f => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const par = leggi('parametri'), live = leggi('live'), rete = M.creaRete(leggi('luoghi'), leggi('strade'));
 const id = n => rete.mete.findIndex(x => x.nome === n);
@@ -100,4 +101,12 @@ test('email alle strutture in tutte le lingue', () => {
   for (const lingua of Object.keys(R.LINGUE)) { const m = R.scriviRichiesta({ ...d, lingua }); assert.ok(m.testo.includes('2026') && m.testo.includes('2027') && m.testo.includes('parcheggio & culla') && m.testo.endsWith('Anna Neri')); assert.ok(!/undefined|null/.test(m.testo + m.oggetto), lingua);
     const u = new URL(R.mailto('info@hotel.it', m)); assert.equal(u.pathname, 'info@hotel.it'); assert.equal(u.searchParams.get('subject'), m.oggetto); assert.equal(u.searchParams.get('body').replace(/\r/g, ''), m.testo); }
   assert.ok(R.emailValida('info@hotel-alpi.it')); assert.ok(!R.emailValida('a@b.it?bcc=x@y.it')); assert.ok(!R.emailValida('ciao'));
+});
+test('filtri per tipo, stelle e Superior', () => {
+  const r = (n, t, s, x, la) => [n, t, s, x, 'a@b.it', '', '', la, 110000], L = A.leggi([r('Quattro', 'hotel', 4, 0, 460100), r('QuattroS', 'hotel', 4, 1, 460000), r('Tre', 'hotel', 3, 0, 460200), r('Lusso', 'hotel', 5, 2, 460300), r('Ignoto', 'hotel', 0, 0, 460100), r('Casa', 'bb', 0, 0, 460050), r('Lontano', 'hotel', 4, 0, 461500)], 46, 11);
+  const f = o => { const x = A.filtra(L, { tipi: [], stelle: [], raggio: 10, ...o }); return [x.scelti.map(a => a.nome).sort().join(), x.senza.length]; };
+  assert.equal(L[0].nome, 'QuattroS'); assert.ok(Math.abs(L.at(-1).km - 16.7) < .1);
+  assert.deepEqual(f({ stelle: ['4'] }), ['Quattro', 1]); assert.deepEqual(f({ stelle: ['4s', '5s'] }), ['Lusso,QuattroS', 1]);
+  assert.deepEqual(f({ tipi: ['bb'] }), ['Casa', 0]); assert.deepEqual(f({ tipi: ['bb', 'hotel'], stelle: ['3'] }), ['Casa,Tre', 1]); assert.deepEqual(f({ stelle: ['4'], raggio: 20 }), ['Lontano,Quattro', 1]);
+  assert.equal(A.descrivi(L[0]), 'Hotel, 4 stelle Superior'); assert.ok(A.fileVicini(46, 11, 20).length >= 4);
 });

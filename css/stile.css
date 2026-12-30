@@ -119,7 +119,17 @@ button:disabled { opacity: .6; cursor: default; }
 .alloggi b, .alloggi .tenue { display: block; overflow-wrap: anywhere; }
 .contatti { display: flex; gap: 18px; }
 .contatti a { padding: 8px 0 6px; font-weight: 700; }
-#alloggi { margin-top: 24px; }
+#alloggi { margin-top: 30px; }
+
+.conto { margin-top: 22px; }
+.contatti span { padding: 8px 0 6px; font-weight: 700; color: var(--verde); }
+.offerte { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.offerte li { background: var(--foglio); padding: 14px; display: grid; gap: 12px; border-left: 6px solid var(--riga); }
+.offerte li:has([name=scelta]:checked) { border-color: var(--verde); }
+.offerte .tasti { margin: 0; justify-content: space-between; align-items: center; }
+.offerte .chi b, .offerte .chi .tenue { display: block; }
+.offerte [type=radio] { width: 22px; height: 22px; accent-color: var(--verde); }
+@media (min-width: 700px) { .offerte li { grid-template-columns: 1fr 1fr; } .offerte .chi, .offerte .tasti { grid-column: 1 / -1; } }
 
 /* preventivo */
 .conti td a { display: inline-block; padding: 5px 0 3px; font-weight: 700; }
