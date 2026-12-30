@@ -3,11 +3,16 @@ on:
   schedule:
     - cron: '23 3 2 * *'   # il 2 di ogni mese, di notte
   workflow_dispatch:
+    inputs:
+      paese:
+        description: Solo per una prova, sigla del paese (DE)
+      nome:
+        description: Nome della struttura da cercare
 permissions:
   contents: write
   actions: write
 concurrency:
-  group: strutture
+  group: strutture-${{ inputs.paese }}
 jobs:
   alloggi:
     runs-on: ubuntu-latest
@@ -18,8 +23,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           pip install -q osmium
-      - run: python3 -u scripts/scarica_alloggi.py
       - env:
+          PAESE: ${{ inputs.paese }}
+          NOME: ${{ inputs.nome }}
+        run: |
+          if [ -n "$PAESE" ]; then python3 -u scripts/scarica_alloggi.py "$PAESE" "$NOME"; else python3 -u scripts/scarica_alloggi.py; fi
+      - if: ${{ !inputs.paese }}
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"

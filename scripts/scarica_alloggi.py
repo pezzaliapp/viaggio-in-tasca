@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Costruisce data/alloggi/ con tutti gli alloggi di OpenStreetMap che hanno almeno un contatto, nei paesi dell'app.
+"""Costruisce data/alloggi/ con gli alloggi di OpenStreetMap nei paesi dell'app: tutti gli hotel, gli altri tipi se hanno un contatto.
 
 Fonte: OpenStreetMap contributors (ODbL), estratti per paese di Geofabrik, gratuiti e senza chiave.
-Uso: scarica_alloggi.py          (scarica e filtra un paese alla volta; servono osmium-tool e il modulo osmium)
+Uso: scarica_alloggi.py [DE nome]   (con paese e nome mostra solo i dati grezzi di quella struttura; scarica e filtra un paese alla volta; servono osmium-tool e il modulo osmium)
 Righe: [nome, tipo, stelle, superior o lusso, email, telefono, sito, lat*10000, lon*10000]
 """
 import collections, datetime as dt, json, math, pathlib, re, shutil, subprocess, sys
@@ -23,26 +23,35 @@ def localita():
     return pts + [(float(x.split("|")[3]), float(x.split("|")[4])) for x in (BASE / "sorgenti/luoghi.txt").read_text("utf-8").splitlines() if x.strip() and x[0] != "#"]
 
 
-def paese(nome):
+def paese(nome, cerca=""):
     """Scarica un estratto, tiene solo gli alloggi e restituisce le righe."""
     import osmium
     grande, piccolo = pathlib.Path("/tmp/p.osm.pbf"), pathlib.Path("/tmp/f.osm.pbf")
     subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "30", "--retry-all-errors", "-A", "viaggio-in-tasca (github.com/pezzaliapp/viaggio-in-tasca)",
                     "-o", str(grande), f"https://download.geofabrik.de/europe/{nome}-latest.osm.pbf"], check=True)
-    subprocess.run(["osmium", "tags-filter", str(grande), "nw/tourism=" + TOURISM.replace("|", ","), "-o", str(piccolo), "--overwrite"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["osmium", "tags-filter", str(grande), "nwr/tourism=" + TOURISM.replace("|", ","), "nwr/building=hotel", "-o", str(piccolo), "--overwrite"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     grande.unlink()
-    out = []
+    out, vie = [], {}                            # vie: centro di ogni contorno, per gli edifici fatti di più pezzi
     for o in osmium.FileProcessor(str(piccolo)).with_locations():
-        if o.is_relation() or o.tags.get("tourism") not in TOURISM.split("|"):
-            continue
         if o.is_node():
-            lat, lon = o.location.lat, o.location.lon
-        else:
+            p = [(o.location.lat, o.location.lon)]
+        elif o.is_way():
             p = [(n.location.lat, n.location.lon) for n in o.nodes if n.location.valid()]
-            if not p:
-                continue
-            lat, lon = sum(x[0] for x in p) / len(p), sum(x[1] for x in p) / len(p)
-        r = riga({"tags": dict(o.tags), "lat": lat, "lon": lon})
+        else:
+            p = [vie[m.ref] for m in o.members if m.type == "w" and m.ref in vie]
+        if not p:
+            continue
+        lat, lon = sum(x[0] for x in p) / len(p), sum(x[1] for x in p) / len(p)
+        if o.is_way():
+            vie[o.id] = lat, lon
+        t = dict(o.tags)
+        if cerca and cerca in t.get("name", "").lower():
+            print("TROVATO", o.type_str(), o.id, lat, lon, t, flush=True)
+        if t.get("building") == "hotel" and "tourism" not in t:
+            t["tourism"] = "hotel"
+        if t.get("tourism") not in TOURISM.split("|"):
+            continue
+        r = riga({"tags": t, "lat": lat, "lon": lon})
         if r:
             out.append(r)
     return out
@@ -106,13 +115,16 @@ def riga(e):
     web = (t.get("website") or t.get("contact:website") or t.get("url") or "").split(";")[0].strip()
     web = "https://" + web if web.startswith("www.") else web
     web = web if re.match(r"^https?://[^\s\"'<>]+$", web) and len(web) < 160 else ""
-    if not (mail or tel or web):
+    if not (mail or tel or web) and t["tourism"] not in ("hotel", "motel", "guest_house"):
         return None
     n, x = stelle(t)
     return [re.sub(r"\s+", " ", t["name"])[:80], tipo(t), n, x, mail, tel, web, round(lat * 1e4), round(lon * 1e4)]
 
 
 def main():
+    if len(sys.argv) > 2:
+        paese(PAESI[sys.argv[1]], sys.argv[2].lower())
+        return
     pts = localita()
     vicino = {(math.floor(a * 5) + i, math.floor(b * 5) + j) for a, b in pts for i in (-1, 0, 1) for j in (-1, 0, 1)}
     file, visti, falliti = collections.defaultdict(list), set(), 0
