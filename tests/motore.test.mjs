@@ -25,7 +25,7 @@ test('ogni luogo è raggiungibile da ogni parte d\'Italia', () => {
 });
 test('tempi credibili', () => {
   const ore = (a, b, m) => opz(a, b).find(o => o.mezzo === m)?.ore;
-  for (const [a, b, m, min, max] of [['Milano','Roma','treno',2.8,3.8],['Milano','Roma','auto',5.5,7],['Torino','Milano','treno',.6,1.4],['Roma','Napoli','treno',1,1.8],['Milano','Parigi','treno',6,9],['Milano','Nizza','treno',4,6],['Milano','Palermo','aereo',3.5,6],['Roma','Cagliari','aereo',3,5.5],['Bologna','Lampedusa','aereo',4,9]])
+  for (const [a, b, m, min, max] of [['Milano','Roma','treno',2.8,3.8],['Milano','Roma','auto',5.5,7],['Torino','Milano','treno',.6,1.4],['Roma','Napoli','treno',1,1.8],['Milano','Parigi','treno',6,9],['Milano','Nizza','treno',4,6],['Milano','Zurigo','treno',2.8,4],['Venezia','Vienna','treno',5.5,8.5],['Milano','Palermo','aereo',3.5,6],['Roma','Cagliari','aereo',3,5.5],['Bologna','Lampedusa','aereo',4,9]])
     assert.ok(ore(a, b, m) >= min && ore(a, b, m) <= max, `${a}-${b} ${m}: ${ore(a, b, m)}`);
 });
 test('Capri senza auto, isole con traghetto', () => {

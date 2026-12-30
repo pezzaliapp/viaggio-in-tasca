@@ -3,6 +3,7 @@ export const NOMI_MEZZO = { auto: 'Auto', treno: 'Treno e bus', aereo: 'Aereo' }
 export const TEMI = { m: 'Mare', g: 'Montagna', c: 'Città', a: 'Arte e storia', n: 'Natura', t: 'Terme', e: 'Cibo e vino', f: 'Con bambini', r: 'Romantico', l: 'Lavoro e fiere' };
 const PEDAGGIO = { IT: .066, FR: .085, ES: .02, PT: .06, GR: .05, HR: .06, PL: .02, DE: 0, NL: 0, BE: 0, GB: 0 }; // €/km, altrove .015 (vignette)
 const LIVELLI = { economico: { camera: .65, pasti: .7 }, comodo: { camera: 1, pasti: 1 }, premium: { camera: 1.75, pasti: 1.6 } };
+const VELOCE = { CH: 85, AT: 130, DE: 140, GB: 140, BE: 100, NL: 100 };       // km/h dei treni veloci dove non corrono a 300
 export const MARGINE = .2;                                   // incertezza dichiarata delle stime
 
 // ---- date (sempre a mezzogiorno UTC: nessun salto con l'ora legale)
@@ -69,7 +70,7 @@ function trattaTerra(rete, i, j, modo, ctx) {
   if (a.staz && b.staz) {                                    // treno
     const av = a.staz === 2 && b.staz === 2 && a.paese === b.paese;
     const due = a.staz === 2 && b.staz === 2, estero = a.paese !== b.paese;
-    const v = d < 40 ? 48 : av ? 185 : estero ? (due ? 108 : 66) : a.staz === 2 || b.staz === 2 ? 105 : 78;
+    const v = d < 40 ? 48 : av ? VELOCE[a.paese] ?? 185 : estero ? (!due ? 58 : d < 600 ? 85 : 108) : a.staz === 2 || b.staz === 2 ? 95 : 72;
     return { ore: d / v, eur: Math.min(av ? 8 + .095 * d : 2 + .085 * d, 160), km: d, via: 'treno' };
   }
   if (d > 220) return null;                                  // bus e navette solo per tratte brevi
