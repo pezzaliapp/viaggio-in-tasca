@@ -60,11 +60,6 @@ def main():
     km, mn = matrice(punti)
     out = {"scaricato": dt.date.today().isoformat(), "fonte": "OSRM, dati OpenStreetMap contributors (ODbL)",
            "nomi": [n for n, *_ in mete + aer], "km": [r[:i] for i, r in enumerate(km)], "min": [r[:i] for i, r in enumerate(mn)]}
-    try:  # stesso calcolo senza traghetti: dove cambia, il percorso ne usa uno
-        km2, _ = matrice(punti, "&exclude=ferry")
-        out["nave"] = [[int(km[i][j] is not None and (km2[i][j] is None or km2[i][j] > km[i][j] + 2)) for j in range(i)] for i in range(len(punti))]
-    except RuntimeError as e:
-        print("::warning::esclusione dei traghetti non disponibile:", e)
     (BASE / "data" / "strade.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
     print("percorsi", sum(x is not None for r in out["km"] for x in r), "mancanti", sum(x is None for r in out["km"] for x in r))
 

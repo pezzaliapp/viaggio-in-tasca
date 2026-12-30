@@ -23,6 +23,8 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 | Chilometri e tempi di guida | © OpenStreetMap contributors, via [OSRM](https://project-osrm.org/) | ODbL | quando cambiano le mete |
 | Stazioni | [trainline-eu/stations](https://github.com/trainline-eu/stations) | ODbL | controllo a mano |
 | Aeroporti | [OurAirports](https://ourairports.com/data/) | pubblico dominio | controllo a mano |
+| Elenco delle località | [GeoNames](https://www.geonames.org/) | CC BY 4.0 | a mano |
+| Borghi non in elenco | [Nominatim](https://nominatim.org/), OpenStreetMap | ODbL | alla ricerca, su richiesta |
 | Meteo | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, uso non commerciale | alla ricerca |
 
 **Senza prezzo, da verificare:** treni, traghetti, skipass, pedaggi esteri, collegamenti con gli aeroporti.
@@ -31,7 +33,7 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 
 ## Costi
 
-Zero: niente chiavi, abbonamenti o server. GitHub Pages e Actions sono gratuiti per i repository pubblici. Open-Meteo e OSRM sono gratuiti per uso non commerciale: con pubblicità o vendite andrebbero riconsiderati.
+Zero: niente chiavi, abbonamenti o server. GitHub Pages e Actions sono gratuiti per i repository pubblici. Open-Meteo, OSRM e Nominatim sono gratuiti per uso non commerciale: con pubblicità o vendite andrebbero riconsiderati.
 
 ## Prima attivazione
 
@@ -43,6 +45,7 @@ Zero: niente chiavi, abbonamenti o server. GitHub Pages e Actions sono gratuiti 
 python3 -m http.server   # avvia in locale
 npm test                 # prove
 npm run costruisci       # dopo aver cambiato sorgenti/
+npm i && node scripts/genera_localita.mjs stations.csv   # rigenera l'elenco delle località
 ```
 
 Dopo aver aggiunto una meta il workflow *Scarica le distanze stradali* parte da solo e ripubblica il sito.

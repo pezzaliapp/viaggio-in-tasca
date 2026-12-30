@@ -83,3 +83,85 @@ MLA|Malta|MT|35.857|14.478|MALTA
 OTP|Bucarest|RO|44.571|26.085|cont
 SOF|Sofia|BG|42.696|23.411|cont
 TIA|Tirana|AL|41.415|19.721|cont
+IBZ|Ibiza|ES|38.873|1.373|cont
+MAH|Minorca|ES|39.863|4.219|cont
+AGP|Malaga|ES|36.678|-4.500|cont
+GRX|Granada|ES|37.189|-3.777|cont
+BIO|Bilbao|ES|43.301|-2.911|cont
+ALC|Alicante|ES|38.282|-0.558|cont
+SCQ|Santiago di Compostela|ES|42.896|-8.415|cont
+SDR|Santander|ES|43.427|-3.820|cont
+ZAZ|Saragozza|ES|41.666|-1.042|cont
+RHO|Rodi|GR|36.405|28.086|cont
+JMK|Mykonos|GR|37.435|25.348|cont
+ZTH|Zante|GR|37.751|20.884|cont
+KGS|Kos|GR|36.795|27.091|cont
+CHQ|La Canea|GR|35.531|24.151|cont
+EFL|Cefalonia|GR|38.120|20.500|cont
+SKG|Salonicco|GR|40.519|22.970|cont
+PVK|Preveza|GR|38.925|20.765|cont
+JSI|Skiathos|GR|39.177|23.504|cont
+FAO|Faro|PT|37.016|-7.971|cont
+BOD|Bordeaux|FR|44.829|-0.715|cont
+BIQ|Biarritz|FR|43.468|-1.523|cont
+PUF|Pau|FR|43.380|-0.419|cont
+MPL|Montpellier|FR|43.576|3.963|cont
+NTE|Nantes|FR|47.153|-1.611|cont
+TLS|Tolosa|FR|43.629|1.364|cont
+BVA|Parigi Beauvais|FR|49.454|2.113|cont
+CMF|Chambéry|FR|45.638|5.880|cont
+BSL|Basilea-Mulhouse|FR|47.601|7.521|cont
+LIL|Lilla|FR|50.567|3.102|cont
+FSC|Figari|FR|41.502|9.097|cont
+CLY|Calvi|FR|42.530|8.793|cont
+MAN|Manchester|GB|53.349|-2.280|cont
+BHX|Birmingham|GB|52.454|-1.748|cont
+GLA|Glasgow|GB|55.872|-4.433|cont
+LGW|Londra Gatwick|GB|51.149|-0.186|cont
+LTN|Londra Luton|GB|51.875|-0.368|cont
+BRS|Bristol|GB|51.382|-2.716|cont
+NCL|Newcastle|GB|55.038|-1.690|cont
+LPL|Liverpool|GB|53.335|-2.850|cont
+SNN|Shannon|IE|52.702|-8.925|cont
+ORK|Cork|IE|51.841|-8.491|cont
+STR|Stoccarda|DE|48.690|9.222|cont
+LEJ|Lipsia|DE|51.421|12.233|cont
+DRS|Dresda|DE|51.134|13.768|cont
+FMM|Memmingen|DE|47.988|10.238|cont
+FDH|Friedrichshafen|DE|47.671|9.511|cont
+FKB|Karlsruhe Baden-Baden|DE|48.779|8.081|cont
+HHN|Francoforte Hahn|DE|49.946|7.262|cont
+BRE|Brema|DE|53.047|8.789|cont
+GRZ|Graz|AT|46.991|15.440|cont
+KLU|Klagenfurt|AT|46.643|14.338|cont
+LNZ|Linz|AT|48.235|14.188|cont
+PUY|Pola|HR|44.894|13.922|cont
+ZAD|Zara|HR|44.097|15.354|cont
+RJK|Fiume|HR|45.216|14.571|cont
+OSI|Osijek|HR|45.462|18.811|cont
+CRL|Bruxelles Charleroi|BE|50.462|4.460|cont
+EIN|Eindhoven|NL|51.450|5.375|cont
+GOT|Göteborg|SE|57.663|12.280|cont
+BGO|Bergen|NO|60.293|5.218|cont
+TRD|Trondheim|NO|63.458|10.924|cont
+SVG|Stavanger|NO|58.877|5.638|cont
+TOS|Tromsø|NO|69.683|18.919|cont
+GDN|Danzica|PL|54.378|18.466|cont
+WRO|Breslavia|PL|51.104|16.882|cont
+KTW|Katowice|PL|50.476|19.081|cont
+POZ|Poznań|PL|52.422|16.823|cont
+CLJ|Cluj-Napoca|RO|46.786|23.686|cont
+TSR|Timișoara|RO|45.810|21.338|cont
+IAS|Iași|RO|47.180|27.621|cont
+SBZ|Sibiu|RO|45.786|24.087|cont
+VAR|Varna|BG|43.232|27.825|cont
+BOJ|Burgas|BG|42.570|27.515|cont
+BLL|Billund|DK|55.740|9.157|cont
+AAL|Aalborg|DK|57.095|9.850|cont
+CUF|Cuneo|IT|44.547|7.623|cont
+RMI|Rimini|IT|44.020|12.612|cont
+CRV|Crotone|IT|38.997|17.080|cont
+FOG|Foggia|IT|41.434|15.535|cont
+EBA|Isola d'Elba|IT|42.761|10.240|cont
+CIY|Comiso|IT|36.996|14.609|cont
+BRQ|Brno|CZ|49.151|16.694|cont

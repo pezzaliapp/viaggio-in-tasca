@@ -47,8 +47,47 @@ export function occasioni(oggi, quante = 6) {
 export function creaRete(db, strade) {
   const nomi = [...db.mete.map(m => m.nome), ...db.aeroporti.map(a => a.iata)];
   if (nomi.join() !== strade.nomi.join()) throw new Error('Distanze da riscaricare: le mete sono cambiate');
-  const leggi = t => (i, j) => i === j ? 0 : t[Math.max(i, j)][Math.min(i, j)];
-  return { ...db, km: leggi(strade.km), min: leggi(strade.min), stradeData: strade.scaricato };
+  // Le località scritte a mano stanno in fondo a rete.mete (posizione >= base) e portano con sé i propri percorsi.
+  // Posizioni: mete proposte 0..n-1, aeroporti n..base-1, località libere da base in poi.
+  const n = db.mete.length, base = nomi.length, rete = { ...db, mete: [...db.mete], n, base, stradeData: strade.scaricato };
+  const leggi = (t, k) => (i, j) => {
+    if (i === j) return 0;
+    if (i < base && j < base) return t[Math.max(i, j)][Math.min(i, j)];
+    return rete.mete[i]?.percorsi?.[j]?.[k] ?? rete.mete[j]?.percorsi?.[i]?.[k] ?? null;
+  };
+  rete.km = leggi(strade.km, 0); rete.min = leggi(strade.min, 1);
+  return rete;
+}
+export function aggiungiLocalita(rete, l) {
+  const gia = Object.keys(rete.mete).map(Number).find(i => i >= rete.base && rete.mete[i].lat === l.lat && rete.mete[i].lon === l.lon);
+  if (gia !== undefined) return gia;
+  const i = Math.max(rete.base, rete.mete.length); rete.mete[i] = { temi: [], frase: '', ...l, percorsi: l.percorsi ?? {} }; return i;
+}
+export const punto = (rete, i) => rete.mete[i] ?? rete.aeroporti[i - rete.n];
+// Quali percorsi mancano per rispondere alla ricerca
+export function mancanti(rete, i, altri) { return altri.filter(j => j !== i && rete.mete[i].percorsi[j] === undefined && rete.mete[j]?.percorsi?.[i] === undefined); }
+
+// ---- ricerca dei nomi: ignora accenti, maiuscole e doppie ("insbruck" trova Innsbruck)
+export const semplice = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').replace(/([a-z])\1+/g, '$1').trim();
+export function leggiLocalita(testo) {
+  const [reg, terre, ...righe] = testo.trimEnd().split('\n'), R = reg.split('|').map(x => { const k = x.indexOf(':'); return [x.slice(0, k), x.slice(k + 1)]; }), T = terre.split('|');
+  return righe.map(x => { const [nome, g, la, lo, t, tr] = x.split('|'); return { nome, paese: R[g][0], regione: R[g][1], lat: la / 1e3, lon: lo / 1e3, terra: T[t], treno: tr === '1', chiave: ` ${semplice(nome)}` }; });
+}
+function unaLettera(a, b) {                                  // vero se a e b differiscono al massimo per una lettera
+  if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + (a.length >= b.length)) === b.slice(i + (b.length >= a.length));
+}
+export function cercaNome(rete, elenco, testo, max = 8) {
+  const t = semplice(testo); if (t.length < 2) return [];
+  const voto = (chiave, resto = '') => chiave === ` ${t}` ? 0 : chiave.startsWith(` ${t}`) ? 1 : chiave.includes(` ${t}`) ? 2 : resto.includes(` ${t}`) ? 3 : 9, out = [];
+  for (let i = 0; i < rete.n; i++) { const m = rete.mete[i], v = Math.min(voto(` ${semplice(m.nome)}`, ` ${semplice(m.frase)}`), m.alias ? voto(` ${semplice(m.alias)}`) : 9); if (v < 9) out.push([v === 1 ? 0 : v, 0, i, { ...m, i }]); }   // le mete principali passano davanti agli omonimi
+  elenco.forEach((l, k) => { const v = voto(l.chiave); if (v < 9) out.push([v, 1, k, l]); });
+  if (!out.length && t.length >= 5) {                        // nessun risultato: ammette una lettera sbagliata, mancante o in più
+    const vicino = n => [t.length - 1, t.length, t.length + 1].some(k => k <= n.length && unaLettera(t, n.slice(0, k)));
+    for (let i = 0; i < rete.n; i++) { const m = rete.mete[i]; if (vicino(semplice(m.nome)) || (m.alias && vicino(semplice(m.alias)))) out.push([5, 0, i, { ...m, i }]); }
+    elenco.forEach((l, k) => { if (vicino(l.chiave.slice(1))) out.push([5, 1, k, l]); });
+  }
+  return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).slice(0, max).map(x => x[3]);
 }
 const somma = (a, f) => a.reduce((s, x) => s + f(x), 0);
 export const persone = q => q.adulti + q.bambini;
@@ -62,8 +101,8 @@ const stretto = (a, b) => [a.terra, b.terra].sort().join() === 'SIC,cont';   // 
 const voce = (nome, qta, prezzo, base, dove) => ({ voce: nome, qta, prezzo, base, dove });
 
 export function aeroportiVicini(rete, i, maxMin = 150) {
-  const n = rete.mete.length;
-  return rete.aeroporti.map((a, k) => ({ ...a, min: rete.min(i, n + k) })).filter(a => a.min !== null && a.min <= maxMin && a.terra !== 'x')
+  const n = rete.n;
+  return rete.aeroporti.map((a, k) => ({ ...a, min: rete.min(i, n + k) })).filter(a => a.min !== null && a.min <= maxMin)
     .sort((x, y) => x.min - y.min).slice(0, 4);
 }
 export function opzioniViaggio(rete, live, par, i, j, q) {
@@ -105,15 +144,15 @@ export function valuta(rete, live, par, i, j, q) {
   const l = rete.mete[j], S = soggiorno(par, l, q);
   const opz = opzioniViaggio(rete, live, par, i, j, q).filter(o => q.mezzi.includes(o.mezzo));
   for (const o of opz) { o.righe = [...o.righe, ...S]; o.totale = somma(o.righe, r => r.prezzo === null ? 0 : r.qta * r.prezzo); o.mancano = o.righe.filter(r => r.prezzo === null).map(r => r.voce); }
-  // Regola di scelta: auto se si arriva in 5 ore senza traghetti, altrimenti aereo, poi treno, poi auto.
+  // Regola di scelta: auto se si arriva in 6 ore senza traghetti, altrimenti aereo, poi treno, poi auto.
   const di = m => opz.find(o => o.mezzo === m), auto = di('auto');
-  const scelta = auto && auto.min <= 300 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? null;
+  const scelta = auto && auto.min <= 360 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? null;
   return { i: j, luogo: l, zona: zona(l), opzioni: opz, scelta };
 }
 const DATATI = ['CH', 'NO'];
-export function proponi(rete, live, par, q, quante = 10) {
+export function proponi(rete, live, par, q, quante = 15) {
   const notti = giorniTra(q.da, q.a), tutti = [];
-  rete.mete.forEach((l, j) => {
+  rete.mete.slice(0, rete.n).forEach((l, j) => {
     if (j === q.origine || !q.zone.includes(zona(l)) || (q.temi.length && !q.temi.some(t => l.temi.includes(t)))) return;
     if (DATATI.includes(l.paese) && !(q.camera && q.giorno)) return;                // il massimale vecchio le farebbe sembrare economiche
     const km = rete.km(q.origine, j); if (!mareInMezzo(rete.mete[q.origine], l) && km !== null && km < 40) return;
@@ -125,8 +164,8 @@ export function proponi(rete, live, par, q, quante = 10) {
   });
   const dentro = tutti.filter(v => v.dentro).sort((a, b) => b.voto - a.voto);
   const base = dentro.length ? dentro : tutti.sort((a, b) => a.scelta.totale - b.scelta.totale).slice(0, 5);
-  // al massimo due mete per regione; se possibile almeno tre per ogni zona scelta
-  const conta = {}, ok = base.filter(v => (conta[v.luogo.regione] = (conta[v.luogo.regione] ?? 0) + 1) <= 2);
+  // al massimo tre mete per regione; se possibile almeno tre per ogni zona scelta
+  const conta = {}, ok = base.filter(v => (conta[v.luogo.regione] = (conta[v.luogo.regione] ?? 0) + 1) <= 3);
   const garantite = new Set(q.zone.flatMap(z => ok.filter(v => v.zona === z).slice(0, 3)));
   for (const v of ok) if (garantite.size < quante) garantite.add(v);
   return { proposte: ok.filter(v => garantite.has(v)).slice(0, quante), dentroBudget: dentro.length > 0, trovate: dentro.length };
