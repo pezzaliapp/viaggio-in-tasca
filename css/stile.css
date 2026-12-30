@@ -1,0 +1,129 @@
+/* Segnaletica stradale italiana: verde autostrada, blu, marrone turistico, giallo cantiere */
+@font-face { font-family: Overpass; font-weight: 400; font-display: swap; src: url(../fonts/overpass-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Overpass; font-weight: 700; font-display: swap; src: url(../fonts/overpass-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Overpass; font-weight: 800; font-display: swap; src: url(../fonts/overpass-latin-800-normal.woff2) format('woff2'); }
+:root { --verde: #006B3F; --blu: #0B4EA2; --marrone: #7B4320; --giallo: #FFC72C; --fondo: #E6EAE8; --foglio: #fff; --testo: #16231D; --tenue: #52615A; --riga: #C3CCC7; --rosso: #A8201A; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--testo); font: 400 17px/1.45 Overpass, 'Helvetica Neue', Arial, sans-serif; padding-bottom: env(safe-area-inset-bottom); }
+h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 800; }
+h3 { font-size: 19px; line-height: 1.25; font-weight: 700; }
+a { color: var(--blu); }
+:focus-visible { outline: 3px solid var(--testo); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+#vista:focus { outline: none; box-shadow: none; }
+.tenue { color: var(--tenue); font-size: 15px; }
+.attesa { padding: 40px 16px; text-align: center; }
+
+.testata { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; max-width: 1080px; margin: auto; padding: calc(8px + env(safe-area-inset-top)) 16px 6px; }
+.marchio { font-weight: 800; font-size: 19px; color: var(--testo); text-decoration: none; padding: 10px 0; }
+.testata nav { display: flex; gap: 2px; margin-right: -10px; }
+.testata nav a { padding: 11px 10px; color: var(--testo); text-decoration: none; font-weight: 700; font-size: 16px; }
+.testata nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+main { max-width: 1080px; margin: auto; padding: 0 16px 48px; }
+
+/* cartello d'apertura */
+.cartello { background: var(--verde); color: #fff; border-radius: 14px; padding: 7px; }
+.cartello > div { border: 3px solid #fff; border-radius: 9px; padding: 20px 18px 16px; }
+.cartello h1 { font-size: clamp(30px, 8.4vw, 54px); line-height: 1.04; font-weight: 800; letter-spacing: -.01em; }
+.cartello p { margin-top: 10px; max-width: 46ch; }
+.due { display: grid; gap: 24px; margin-top: 20px; }
+@media (min-width: 900px) { .due { grid-template-columns: 380px 1fr; align-items: start; gap: 36px; } }
+
+/* modulo */
+form { display: grid; gap: 18px; }
+label, legend { font-weight: 700; font-size: 16px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 7px; }
+input:not([type=checkbox], [type=radio]), select, textarea { display: block; width: 100%; min-height: 48px; margin-top: 5px; padding: 10px 11px; font: 400 17px/1.4 Overpass, Arial, sans-serif; color: inherit; background: var(--foglio); border: 2px solid #7C8A83; border-radius: 6px; }
+textarea { min-height: 88px; resize: vertical; }
+.coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.coppia > * { min-width: 0; }
+.scelte { display: flex; flex-wrap: wrap; gap: 8px; }
+.scelte label { position: relative; }
+.scelte input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.scelte span { display: block; padding: 10px 13px 8px; border: 2px solid #7C8A83; border-radius: 6px; background: var(--foglio); font-size: 16px; font-weight: 700; }
+.scelte input:checked + span { background: var(--testo); border-color: var(--testo); color: #fff; }
+.scelte input:focus-visible + span { outline: 3px solid var(--testo); outline-offset: 2px; }
+.scelte .z-italia input:checked + span { background: var(--marrone); border-color: var(--marrone); }
+.scelte .z-isole input:checked + span { background: var(--blu); border-color: var(--blu); }
+.scelte .z-europa input:checked + span { background: var(--verde); border-color: var(--verde); }
+.piena label { flex: 1; } .piena span { text-align: center; }
+button, .tasto { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 16px 9px; font: 700 17px/1.2 Overpass, Arial, sans-serif; color: var(--testo); background: var(--foglio); border: 2px solid var(--testo); border-radius: 6px; cursor: pointer; text-decoration: none; text-align: center; }
+.primo { background: var(--giallo); }
+.date-rapide button { min-height: 44px; font-size: 15px; padding: 9px 11px 7px; border-color: #7C8A83; }
+details.altro summary { font-weight: 700; padding: 10px 0; cursor: pointer; }
+.date { margin-top: 12px; }
+details.altro > div { display: grid; gap: 16px; padding-top: 6px; }
+.spunta { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.spunta input { width: 22px; height: 22px; accent-color: var(--verde); }
+
+/* i risultati: un palo di frecce segnaletiche */
+.palo { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.freccia { --c: var(--marrone); display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; min-height: 84px; align-items: center; padding: 13px 40px 11px 16px; text-align: left; text-decoration: none; color: #fff; background: var(--c); border-radius: 8px 0 0 8px; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
+.freccia.isole { --c: var(--blu); } .freccia.europa { --c: var(--verde); }
+.freccia b { font-size: 23px; line-height: 1.1; font-weight: 800; overflow-wrap: anywhere; }
+.freccia .euro { font-size: 23px; font-weight: 800; white-space: nowrap; text-align: right; }
+.freccia small { font-size: 15px; line-height: 1.3; }
+.freccia small:last-child { text-align: right; white-space: nowrap; }
+.freccia:focus-visible { outline: 3px solid #fff; outline-offset: -7px; box-shadow: none; }
+.nota { background: var(--foglio); border-left: 6px solid var(--giallo); padding: 12px 14px; margin-top: 14px; }
+
+/* dettaglio */
+#vista > p:first-child { padding: 6px 0 14px; }
+.conti + .tenue { margin-top: 8px; }
+.targa { --c: var(--marrone); background: var(--c); color: #fff; border-radius: 12px; padding: 22px 20px 18px; margin-bottom: 22px; }
+.targa.isole { --c: var(--blu); } .targa.europa { --c: var(--verde); }
+.targa h1 { font-size: clamp(32px, 9vw, 52px); line-height: 1.02; font-weight: 800; overflow-wrap: anywhere; }
+.targa p { margin-top: 8px; }
+.blocco { margin-top: 28px; }
+.blocco > h2 { margin-bottom: 10px; }
+.mezzi { display: grid; gap: 8px; }
+.mezzi label { display: grid; grid-template-columns: 24px 1fr auto; gap: 2px 12px; align-items: center; padding: 13px 14px 11px; background: var(--foglio); border: 2px solid var(--riga); border-radius: 6px; cursor: pointer; }
+.mezzi label:has(:checked) { border-color: var(--testo); }
+.mezzi label:has(:focus-visible) { outline: 3px solid var(--testo); outline-offset: 2px; }
+.mezzi input { width: 20px; height: 20px; accent-color: var(--testo); margin: 0; }
+.mezzi b { font-size: 18px; } .mezzi .d { grid-column: 2 / -1; font-weight: 400; }
+.prezzo { font-weight: 800; font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conti { width: 100%; border-collapse: collapse; background: var(--foglio); font-size: 16px; }
+.conti td, .conti th { padding: 10px 12px 8px; border-bottom: 1px solid var(--riga); text-align: left; font-weight: 400; vertical-align: top; }
+.conti td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conti tfoot th, .conti tfoot td { font-weight: 800; font-size: 19px; border-bottom: 0; }
+.tasti { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.collegamenti { list-style: none; margin: 0; padding: 0; background: var(--foglio); }
+.collegamenti a { display: block; padding: 13px 14px 11px; border-bottom: 1px solid var(--riga); font-weight: 700; }
+.meteo { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 6px; }
+.meteo li { flex: 0 0 92px; background: var(--foglio); padding: 10px 8px; text-align: center; font-size: 15px; }
+.meteo b { display: block; font-size: 17px; }
+
+/* preventivo */
+.riga { display: grid; grid-template-columns: 1fr 1fr 48px; gap: 8px; padding: 14px 0; border-bottom: 1px solid #98A59E; align-items: end; }
+.riga .v { grid-column: 1 / -1; }
+.riga label { font-size: 14px; }
+.riga .via { padding: 0; font-size: 22px; }
+.stato { grid-column: 1 / -1; font-size: 15px; font-weight: 400; min-height: 40px; }
+.somma { margin-top: 18px; }
+.elenco { list-style: none; margin: 14px 0 0; padding: 0; background: var(--foglio); }
+.elenco li { display: flex; border-bottom: 1px solid var(--riga); align-items: center; }
+.elenco a { flex: 1; min-width: 0; padding: 13px 14px 11px; color: inherit; text-decoration: none; }
+.elenco button { border: 0; background: none; color: var(--rosso); }
+.testo { max-width: 66ch; display: grid; gap: 14px; }
+.testo ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+#avviso { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); max-width: 460px; margin: auto; background: var(--testo); color: #fff; padding: 14px 16px 12px; border-radius: 6px; font-weight: 700; visibility: hidden; }
+#avviso.su { visibility: visible; }
+.stampa { display: none; }
+@media (min-width: 700px) { .riga { grid-template-columns: 1fr 90px 130px 48px; } .riga .v { grid-column: auto; } }
+
+@page { size: A4; margin: 17mm 16mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; padding: 0; }
+  .testata, #vista > :not(.stampa), #avviso { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .stampa { display: block; }
+  .stampa header { display: flex; justify-content: space-between; gap: 20mm; border-bottom: 3pt solid var(--verde); padding-bottom: 5mm; margin-bottom: 7mm; }
+  .stampa h1 { font-size: 23pt; line-height: 1.1; } .stampa h2 { font-size: 14pt; margin: 6mm 0 2mm; }
+  .stampa .pre { white-space: pre-line; }
+  .stampa .conti { font-size: 10.5pt; } .stampa .conti th, .stampa .conti td { padding: 2.2mm 1.5mm; }
+  .stampa .conti .n { text-align: right; white-space: nowrap; }
+  .stampa tr { break-inside: avoid; } .stampa footer { margin-top: 8mm; font-size: 9.5pt; }
+}

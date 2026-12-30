@@ -1,0 +1,85 @@
+# codice|nome|paese|lat|lon|terra|grandezza (1 grande, 2 medio, 3 piccolo)
+MXP|Milano Malpensa|IT|45.630|8.723|cont|1
+LIN|Milano Linate|IT|45.450|9.277|cont|2
+BGY|Bergamo Orio al Serio|IT|45.670|9.704|cont|1
+TRN|Torino|IT|45.200|7.649|cont|2
+GOA|Genova|IT|44.415|8.850|cont|3
+VCE|Venezia|IT|45.505|12.352|cont|1
+TSF|Treviso|IT|45.655|12.198|cont|2
+VRN|Verona|IT|45.396|10.888|cont|2
+BLQ|Bologna|IT|44.535|11.289|cont|1
+FLR|Firenze|IT|43.810|11.205|cont|2
+PSA|Pisa|IT|43.684|10.393|cont|2
+AOI|Ancona|IT|43.616|13.362|cont|3
+PEG|Perugia|IT|43.096|12.513|cont|3
+FCO|Roma Fiumicino|IT|41.800|12.239|cont|1
+CIA|Roma Ciampino|IT|41.799|12.595|cont|2
+PSR|Pescara|IT|42.432|14.181|cont|3
+NAP|Napoli|IT|40.886|14.291|cont|1
+BRI|Bari|IT|41.139|16.761|cont|2
+BDS|Brindisi|IT|40.658|17.947|cont|2
+SUF|Lamezia Terme|IT|38.905|16.242|cont|2
+REG|Reggio Calabria|IT|38.071|15.652|cont|3
+TRS|Trieste|IT|45.827|13.472|cont|3
+PMO|Palermo|IT|38.176|13.091|SIC|2
+CTA|Catania|IT|37.467|15.066|SIC|1
+TPS|Trapani|IT|37.911|12.488|SIC|3
+CAG|Cagliari|IT|39.251|9.054|SAR|2
+OLB|Olbia|IT|40.899|9.518|SAR|2
+AHO|Alghero|IT|40.632|8.291|SAR|3
+PNL|Pantelleria|IT|36.817|11.969|PANT|3
+LMP|Lampedusa|IT|35.498|12.618|LAMP|3
+CDG|Parigi Charles de Gaulle|FR|49.010|2.548|cont|1
+ORY|Parigi Orly|FR|48.723|2.380|cont|1
+LYS|Lione|FR|45.726|5.081|cont|2
+NCE|Nizza|FR|43.665|7.215|cont|2
+MRS|Marsiglia|FR|43.436|5.215|cont|2
+SXB|Strasburgo|FR|48.538|7.628|cont|3
+AJA|Ajaccio|FR|41.924|8.803|COR|3
+BIA|Bastia|FR|42.553|9.484|COR|3
+BCN|Barcellona|ES|41.297|2.083|cont|1
+MAD|Madrid|ES|40.472|-3.561|cont|1
+SVQ|Siviglia|ES|37.418|-5.893|cont|2
+VLC|Valencia|ES|39.489|-0.482|cont|2
+PMI|Palma di Maiorca|ES|39.552|2.739|MAL|1
+TFS|Tenerife Sud|ES|28.044|-16.573|TEN|2
+LIS|Lisbona|PT|38.774|-9.134|cont|1
+OPO|Porto|PT|41.248|-8.681|cont|2
+LHR|Londra Heathrow|GB|51.470|-0.454|GB|1
+STN|Londra Stansted|GB|51.885|0.235|GB|1
+EDI|Edimburgo|GB|55.950|-3.373|GB|2
+DUB|Dublino|IE|53.421|-6.270|IRL|1
+BRU|Bruxelles|BE|50.901|4.484|cont|1
+AMS|Amsterdam|NL|52.309|4.764|cont|1
+BER|Berlino|DE|52.366|13.503|cont|1
+MUC|Monaco di Baviera|DE|48.354|11.786|cont|1
+FRA|Francoforte|DE|50.033|8.570|cont|1
+HAM|Amburgo|DE|53.630|9.988|cont|2
+CGN|Colonia|DE|50.866|7.143|cont|2
+DUS|Düsseldorf|DE|51.289|6.767|cont|1
+HAJ|Hannover|DE|52.461|9.685|cont|3
+NUE|Norimberga|DE|49.499|11.078|cont|3
+VIE|Vienna|AT|48.110|16.570|cont|1
+SZG|Salisburgo|AT|47.793|13.004|cont|3
+INN|Innsbruck|AT|47.260|11.344|cont|3
+ZRH|Zurigo|CH|47.465|8.549|cont|1
+GVA|Ginevra|CH|46.238|6.109|cont|2
+PRG|Praga|CZ|50.101|14.260|cont|1
+BUD|Budapest|HU|47.437|19.256|cont|1
+KRK|Cracovia|PL|50.078|19.785|cont|2
+WAW|Varsavia|PL|52.166|20.967|cont|1
+CPH|Copenaghen|DK|55.618|12.656|cont|1
+ARN|Stoccolma Arlanda|SE|59.652|17.919|cont|1
+OSL|Oslo|NO|60.194|11.100|cont|1
+LJU|Lubiana|SI|46.224|14.458|cont|3
+ZAG|Zagabria|HR|45.743|16.069|cont|2
+SPU|Spalato|HR|43.539|16.298|cont|2
+DBV|Dubrovnik|HR|42.561|18.268|cont|2
+ATH|Atene|GR|37.936|23.947|cont|1
+JTR|Santorini|GR|36.399|25.479|SANT|3
+HER|Heraklion|GR|35.340|25.180|CRE|2
+CFU|Corfù|GR|39.602|19.912|CORF|3
+MLA|Malta|MT|35.857|14.478|MALTA|2
+OTP|Bucarest|RO|44.571|26.085|cont|2
+SOF|Sofia|BG|42.696|23.411|cont|2
+TIA|Tirana|AL|41.415|19.721|cont|2

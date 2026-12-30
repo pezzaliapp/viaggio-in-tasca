@@ -1,0 +1,6 @@
+{
+  "verificato": "2026-12-30",
+  "nota": "Quote esenti dell'indennità di trasferta (art. 51 c. 5 TUIR) e limiti di deducibilità di vitto e alloggio (art. 95 c. 3 TUIR). Ordine: solo indennità, con vitto o alloggio rimborsato, con entrambi.",
+  "diaria": { "italia": [46.48, 30.99, 15.49], "estero": [77.47, 51.65, 25.82] },
+  "deducibilita": { "italia": 180.76, "estero": 258.23 }
+}
