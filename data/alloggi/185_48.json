@@ -28,7 +28,7 @@
 ["Hotel San Leo","hotel",0,0,"","+39 0435 482300","",464388,122112],
 ["Hotel Zoldana","hotel",3,0,"zoldana@dolomiti.it","+39 0437 794200","https://www.hotelzoldana.it/",463453,121773],
 ["Il Cardo","hotel",0,0,"info@hotelilcardo.it","+39 0436 890459","",464639,122142],
-["Locanda Montana","hotel",0,0,"","+39 0436 9320","https://www.locandamontana.it/",464706,122043],
+["Locanda Montana","gasthof",0,0,"","+39 0436 9320","https://www.locandamontana.it/",464706,122043],
 ["Malga Calleda","agriturismo",0,0,"","+39 346 693 3177","https://www.dolomiti.it/en/san-tomaso-agordino/farm-holidays/malga-calleda",463172,120961],
 ["Orso Grigio","hotel",0,0,"","+39 0437 521268","https://www.hotelorsogrigio.eu/",464376,120710],
 ["Ostello Valle Imperina","ostello",0,0,"","","http://ostellovalleimperina.it",462576,120429],

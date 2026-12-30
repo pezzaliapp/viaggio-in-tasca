@@ -280,12 +280,14 @@ async function richiesta(l, notti) {
   const ff = $('#filtri');
   const mostra = () => {
     const { scelti, senza } = A.filtra(tutti, filtri), ok = a => !filtri.email || a.email, S = (filtri.senza ? [...scelti, ...senza].sort((a, b) => a.km - b.km) : scelti).filter(ok), N = senza.filter(ok).length;
+    const pochi = filtri.tipi.length && filtri.tipi.some(t => A.PICCOLI.includes(t)) && !A.PICCOLI.every(t => filtri.tipi.includes(t)) && S.length < 15;
     const contattate = new Set((pratica()?.offerte ?? []).map(o => o.nome + o.email));
     $('#elenco').innerHTML = `<h3 class="conto">${S.length ? S.length === 1 ? '1 alloggio' : `${num(S.length)} alloggi` : 'Nessun alloggio con questi filtri'}</h3>
     ${S.length ? `<ul class="alloggi">${S.slice(0, quanti).map((a, k) => `<li><div><b>${esc(a.nome)}</b><span class="tenue">${A.descrivi(a)}, a ${A.distanza(a.km)}</span><span class="contatti">${a.tel ? `<a href="tel:${esc(a.tel.replace(/[^+\d]/g, ''))}" aria-label="Chiama ${esc(a.nome)}">Chiama</a>` : ''}${/^https?:\/\//.test(a.web) ? `<a href="${esc(a.web)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Sito di ${esc(a.nome)}">Sito</a>` : ''}${contattate.has(a.nome + a.email) ? '<span>In elenco</span>' : ''}</span></div>${a.email ? `<a class="tasto primo" data-k="${k}" data-mail="${esc(a.email)}" href="#" aria-label="Scrivi a ${esc(a.nome)}">Scrivi</a>` : `<button type="button" data-k="${k}" aria-label="Aggiungi ${esc(a.nome)} al confronto">Aggiungi</button>`}</li>`).join('')}</ul>` : ''}
-    <div class="tasti">${S.length > quanti ? '<button type="button" id="altri">Mostra altri alloggi</button>' : ''}${N && !filtri.senza ? `<button type="button" id="senza">Aggiungi ${N === 1 ? '1 hotel' : `${num(N)} hotel`} senza categoria indicata</button>` : ''}</div>
+    <div class="tasti">${S.length > quanti ? '<button type="button" id="altri">Mostra altri alloggi</button>' : ''}${N && !filtri.senza ? `<button type="button" id="senza">Aggiungi ${N === 1 ? '1 hotel' : `${num(N)} hotel`} senza categoria indicata</button>` : ''}${pochi ? '<button type="button" id="simili">Aggiungi B&B, Gasthof, pensioni e guest house</button>' : ''}</div>
     <p class="tenue">Dati <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> del ${dt(indice.scaricato, lungo)}, in ordine di distanza: non è una classifica. Categoria e contatti possono essere cambiati, chiedi conferma alla struttura. Scrivi a tre o quattro strutture per volta. ${cerca}.</p>`;
     $('#altri')?.addEventListener('click', () => { quanti += 15; mostra(); });
+    $('#simili')?.addEventListener('click', () => { $$('[name=tipi]', ff).forEach(c => { if (A.PICCOLI.includes(c.value)) c.checked = true; }); ff.dispatchEvent(new Event('input')); });
     $('#senza')?.addEventListener('click', () => { filtri.senza = true; mostra(); });
     $$('#elenco [data-k]').forEach(b => b.addEventListener('click', () => { annota(S[b.dataset.k]); segna(); if (!b.dataset.mail) avvisa('Aggiunta al confronto'); setTimeout(mostra, 400); }));
     aggiorna();

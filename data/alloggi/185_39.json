@@ -8,5 +8,5 @@
 ["Hotel Roseg","hotel",3,0,"info@hotelroseg.it","+39 0342 454085","https://www.hotelroseg.it/",462725,98442],
 ["Hotel Schweizerhof","hotel",4,0,"info@schweizerhofstmoritz.ch","+41 81 837 07 07","http://www.schweizerhofstmoritz.ch",464989,98390],
 ["Kulm Hotel","hotel",5,0,"info@kulm.com","+41 81 836 80 00","https://kulm.com",464998,98390],
-["Locanda Pian del Lupo","hotel",2,0,"","+39 0342 45 16 01","https://www.locandapiandellupo.com/",463146,97821],
+["Locanda Pian del Lupo","gasthof",2,0,"","+39 0342 45 16 01","https://www.locandapiandellupo.com/",463146,97821],
 ["Rifugio Sasso Nero","hotel",1,0,"info@rifugiosassonero.it","+39 351 8497337","https://www.rifugiosassonero.it/",463012,98388]]

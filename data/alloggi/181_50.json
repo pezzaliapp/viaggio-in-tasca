@@ -78,7 +78,7 @@
 ["La Maison","hotel",3,0,"info@lamaisonhotel.it","+39 0421 371260","https://www.lamaisonhotel.it",454863,125943],
 ["Las Vegas","hotel",3,1,"info@lasvegasjesolohotel.it","+39 0421 971515","https://www.lasvegasjesolohotel.it",454882,126019],
 ["Le Soleil","hotel",4,0,"info@hotellesoleil.it","+39 0421 972110","https://www.hotellesoleil.it",454927,126119],
-["Locandina alle Porte 1632","hotel",3,0,"","","https://locandaalleporte1632.it/",454922,125767],
+["Locandina alle Porte 1632","gasthof",3,0,"","","https://locandaalleporte1632.it/",454922,125767],
 ["Luxor & Cairo","hotel",4,1,"info@luxorcairohotel.it","+39 0421 971422","https://www.luxorcairohotel.it/",454864,125974],
 ["Madison","hotel",3,0,"info@hotelmadison.eu","+39 0421 370806","https://www.hotelmadison.eu/",454951,126144],
 ["Majestic","hotel",4,0,"info@majestic-hotel.it","+39 0421 371331","http://www.majestic-hotel.it/",454914,126088],

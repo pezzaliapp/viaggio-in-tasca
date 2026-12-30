@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Raccoglie in data/alloggi/ tutti gli alloggi di OpenStreetMap con almeno un contatto, nei paesi dell'app.
+"""Costruisce data/alloggi/ con tutti gli alloggi di OpenStreetMap che hanno almeno un contatto, nei paesi dell'app.
 
-Fonte: OpenStreetMap contributors (ODbL), tramite Overpass, gratuito e senza chiave.
-Una richiesta alla volta per riquadri di mappa, una volta al mese. Solo libreria standard.
+Fonte: OpenStreetMap contributors (ODbL), estratti per paese di Geofabrik, gratuiti e senza chiave.
+Uso: scarica_alloggi.py          (scarica e filtra un paese alla volta; servono osmium-tool e il modulo osmium)
 Righe: [nome, tipo, stelle, superior o lusso, email, telefono, sito, lat*10000, lon*10000]
 """
-import collections, datetime as dt, json, math, pathlib, re, shutil, sys, time, urllib.parse, urllib.request
+import collections, datetime as dt, json, math, pathlib, re, shutil, subprocess, sys
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 OUT = BASE / "data" / "alloggi"
-URL = "https://overpass-api.de/api/interpreter"
-LATO, Q = 3, 4                                   # riquadri da 3 gradi; file da un quarto di grado
+Q = 4                                            # file da un quarto di grado
+PAESI = {"IT": "italy", "DE": "germany", "AT": "austria", "CH": "switzerland", "FR": "france", "SI": "slovenia", "HR": "croatia", "ES": "spain", "PT": "portugal",
+         "GB": "great-britain", "IE": "ireland-and-northern-ireland", "BE": "belgium", "NL": "netherlands", "CZ": "czech-republic", "HU": "hungary", "PL": "poland",
+         "DK": "denmark", "SE": "sweden", "NO": "norway", "GR": "greece", "MT": "malta", "RO": "romania", "BG": "bulgaria", "AL": "albania"}
 TOURISM = "hotel|guest_house|apartment|chalet|hostel|motel|alpine_hut|camp_site"
 EMAIL = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}$")
 
@@ -21,37 +23,64 @@ def localita():
     return pts + [(float(x.split("|")[3]), float(x.split("|")[4])) for x in (BASE / "sorgenti/luoghi.txt").read_text("utf-8").splitlines() if x.strip() and x[0] != "#"]
 
 
-def interroga(s, w, n, e, liv=0):
-    q = f'[out:json][timeout:240][maxsize:1000000000];nwr[tourism~"^({TOURISM})$"][name]({s},{w},{n},{e});out center tags;'
-    for t in range(4):
-        time.sleep([5, 30, 75, 150][t])
-        try:
-            req = urllib.request.Request(URL, urllib.parse.urlencode({"data": q}).encode(), {"User-Agent": "viaggio-in-tasca (github.com/pezzaliapp/viaggio-in-tasca)"})
-            with urllib.request.urlopen(req, timeout=280) as r:
-                d = json.load(r)
-            if "error" in d.get("remark", ""):
-                raise RuntimeError(d["remark"][:150])
-            return d["elements"]
-        except Exception as x:
-            err = x
-            print("  riprovo", (s, w), repr(x)[:120], flush=True)
-            if liv < 2 and t >= 1 and "429" not in repr(x):
-                break
-    if liv < 2:                                  # riquadro troppo denso: si divide in quattro
-        a, b = (s + n) / 2, (w + e) / 2
-        return [x for z in ((s, w, a, b), (s, b, a, e), (a, w, n, b), (a, b, n, e)) for x in interroga(*z, liv + 1)]
-    raise err
+def paese(nome):
+    """Scarica un estratto, tiene solo gli alloggi e restituisce le righe."""
+    import osmium
+    grande, piccolo = pathlib.Path("/tmp/p.osm.pbf"), pathlib.Path("/tmp/f.osm.pbf")
+    subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "30", "--retry-all-errors", "-A", "viaggio-in-tasca (github.com/pezzaliapp/viaggio-in-tasca)",
+                    "-o", str(grande), f"https://download.geofabrik.de/europe/{nome}-latest.osm.pbf"], check=True)
+    subprocess.run(["osmium", "tags-filter", str(grande), "nw/tourism=" + TOURISM.replace("|", ","), "-o", str(piccolo), "--overwrite"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    grande.unlink()
+    out = []
+    for o in osmium.FileProcessor(str(piccolo)).with_locations():
+        if o.is_relation() or o.tags.get("tourism") not in TOURISM.split("|"):
+            continue
+        if o.is_node():
+            lat, lon = o.location.lat, o.location.lon
+        else:
+            p = [(n.location.lat, n.location.lon) for n in o.nodes if n.location.valid()]
+            if not p:
+                continue
+            lat, lon = sum(x[0] for x in p) / len(p), sum(x[1] for x in p) / len(p)
+        r = riga({"tags": dict(o.tags), "lat": lat, "lon": lon})
+        if r:
+            out.append(r)
+    return out
+
+
+# nomi usati nei vari paesi
+AGRI = re.compile(r"agrituris|agriturism|agritouris|bauernhof|biohof|ferienhof|masseria|turistična kmetija|agroturyst|agroturismo")
+RESIDENCE = re.compile(r"\bresidence\b|\bresidenz\b|apart-?hotel|apparthotel|\brta\b")
+GASTHOF = re.compile(r"gasth(of|aus|öf)|gasth\.|wirtshaus|brauereigas|landgasthof|\blocand|\bauberge\b|\blogis\b|\bposada\b|\bhoster[ií]a\b|\bgostiln|\bgostišč|\bgostion|\bzajazd\b|\bhostinec\b|\bfogad|\bherberg\b|\bkro\b|\bcoaching inn\b")
+BB = re.compile(r"\bb ?(&|and|und|e|et|n) ?b\b|bed ?(and|&|und|e|et|n|'n') ?breakfast|chambres? d.h[oô]te|frühstückspension|zimmer mit frühstück|gîte et chambre")
+CASA = re.compile(r"ferienwohn|ferienhaus|ferienhäus|\bfewo|ferienappart|\bappartam|\bapart?ment|\bappartement|\bgîtes?\b|casa vacanz|holiday home|\bapartman|\bapartmán|\bapartament")
+
+
+def riconosci(base, nome):
+    """base: tipo ricavato dai dati della mappa; il nome lo precisa solo quando è inequivocabile."""
+    n = nome.lower()
+    if base in ("ostello", "rifugio", "campeggio", "agriturismo"):
+        return base
+    if AGRI.search(n):
+        return "agriturismo"
+    if RESIDENCE.search(n):
+        return "residence"
+    if base != "hotel" and BB.search(n):
+        return "bb"
+    if base in ("hotel", "pensione") and GASTHOF.search(n):
+        return "gasthof"
+    if base == "pensione" and CASA.search(n):
+        return "appartamento"
+    return base
 
 
 def tipo(t):
-    x, g, n = t["tourism"], t.get("guest_house", ""), t["name"].lower()
-    if g == "agritourism" or re.search(r"agrituris|agriturism|agritouris|bauernhof|masseria", n):
+    x, g = t["tourism"], t.get("guest_house", "")
+    if g == "agritourism":
         return "agriturismo"
-    if x != "camp_site" and re.search(r"\bresidence\b|\bresidenz\b|aparthotel|apparthotel|\brta\b", n):
-        return "residence"
-    if x == "guest_house":
-        return "bb" if g == "bed_and_breakfast" or re.search(r"\bb ?& ?b\b|\bb ?e ?b\b|bed (and|&|e) breakfast", n) else "pensione"
-    return {"hotel": "hotel", "motel": "hotel", "apartment": "appartamento", "chalet": "appartamento", "hostel": "ostello", "alpine_hut": "rifugio", "camp_site": "campeggio"}[x]
+    if x == "guest_house" and g == "bed_and_breakfast":
+        return "bb"
+    return riconosci({"hotel": "hotel", "motel": "hotel", "guest_house": "pensione", "apartment": "appartamento", "chalet": "appartamento", "hostel": "ostello", "alpine_hut": "rifugio", "camp_site": "campeggio"}[x], t["name"])
 
 
 def stelle(t):
@@ -86,30 +115,26 @@ def riga(e):
 def main():
     pts = localita()
     vicino = {(math.floor(a * 5) + i, math.floor(b * 5) + j) for a, b in pts for i in (-1, 0, 1) for j in (-1, 0, 1)}
-    celle = sorted({(math.floor(a / LATO) * LATO, math.floor(b / LATO) * LATO) for a, b in pts})
     file, visti, falliti = collections.defaultdict(list), set(), 0
-    for i, (s, w) in enumerate(celle):
+    for cc, nome in PAESI.items():
         try:
-            el = interroga(s, w, s + LATO, w + LATO)
+            righe = paese(nome)
         except Exception as x:
             falliti += 1
-            print("::warning::riquadro saltato", (s, w), repr(x)[:120], flush=True)
-            if falliti > 6:
-                sys.exit("Servizio non disponibile: restano i dati precedenti")
+            print("::warning::paese saltato", nome, repr(x)[:200], flush=True)
             continue
-        for e in el:
-            k = (e["type"], e["id"])
-            r = None if k in visti else riga(e)
-            visti.add(k)
-            if r and (math.floor(r[7] / 1e4 * 5), math.floor(r[8] / 1e4 * 5)) in vicino:
+        for r in righe:
+            k = (r[0], r[7], r[8])
+            if k not in visti and (math.floor(r[7] / 1e4 * 5), math.floor(r[8] / 1e4 * 5)) in vicino:
+                visti.add(k)
                 file[f"{math.floor(r[7] / 1e4 * Q)}_{math.floor(r[8] / 1e4 * Q)}"].append(r)
-        print(i + 1, "/", len(celle), (s, w), len(el), flush=True)
+        print(cc, len(righe), dict(collections.Counter(r[1] for r in righe)), "con stelle", sum(bool(r[2]) for r in righe), "con email", sum(bool(r[4]) for r in righe), flush=True)
     tot = sum(map(len, file.values()))
     try:
         prima = json.loads((OUT / "indice.json").read_text("utf-8"))["totale"]
     except Exception:
         prima = 0
-    if falliti and tot < prima * .97 or tot < prima * .8 or tot < 20000:
+    if falliti or tot < prima * .8 or tot < 20000:
         sys.exit(f"Raccolta incompleta ({tot} contro {prima}): restano i dati precedenti")
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)

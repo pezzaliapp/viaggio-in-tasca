@@ -14,9 +14,9 @@
 ["Hotel Ambra","hotel",0,0,"info@hotelambraclusone.com","+39034621314","https://www.hotelambraclusone.com/",458904,99454],
 ["Hotel Libia","hotel",0,0,"info@hotellibia.it","+39 0346 73809","https://www.hotellibia.it",458906,99908],
 ["Hotel Serenella","hotel",3,0,"info@hotel-serenella.com","+39 035 738 475","https://www.hotel-serenella.com",457915,98275],
-["Il Gelso e La Vite - Bed & Breakfast","appartamento",0,0,"","+393497773240","http://www.ilgelsoelavite.com/2009/09/comunicato-stampa-il-gelso-e-la-vite.html",457882,99806],
+["Il Gelso e La Vite - Bed & Breakfast","bb",0,0,"","+393497773240","http://www.ilgelsoelavite.com/2009/09/comunicato-stampa-il-gelso-e-la-vite.html",457882,99806],
 ["K-Beach","pensione",0,0,"info@bebkbeach.it","+39 388 406 6020","http://www.bebkbeach.it/",457906,99650],
 ["La Romanella","hotel",0,0,"","+39035825028","https://www.laromanella.it/",457917,99586],
-["Locanda del Cacciatore","hotel",0,0,"","+39 034 641112","https://locandadelcacciatore.it/",459658,99267],
+["Locanda del Cacciatore","gasthof",0,0,"","+39 034 641112","https://locandadelcacciatore.it/",459658,99267],
 ["Orobie Alps Resort","hotel",3,0,"info@orobiealpsresort.com","+39 0345 84035","https://www.orobiealpsresort.com/",459555,97552],
 ["Rent-Room \"Al Motociclista\"","appartamento",0,0,"","+393334248792","https://rent-room.it/",457897,99997]]

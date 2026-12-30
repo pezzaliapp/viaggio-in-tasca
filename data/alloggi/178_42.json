@@ -12,7 +12,7 @@
 ["Hotel Boiardo","hotel",4,0,"","+390522857605","https://www.boiardohotel.com/",445941,106778],
 ["Hotel Europa","hotel",4,0,"info@hoteleuropa.re.it","+39 0522 432323","https://www.hoteleuropa.re.it/",446940,106415],
 ["Hotel Motel Galaxy","hotel",3,0,"info@hotelmotelgalaxy.it","+39 0522 950928","http://www.hotelmotelgalaxy.it/",447382,106970],
-["Locanda La Concia","hotel",0,0,"","","https://locandalaconcia.it/",446941,106307],
+["Locanda La Concia","gasthof",0,0,"","","https://locandalaconcia.it/",446941,106307],
 ["No Taxi Central Rooms","pensione",0,0,"","+39 388 189 2141","https://notaxirooms.it/",446969,106410],
 ["Ostello della Ghiara","ostello",0,0,"","","https://www.ostellocasadichiara.it/",446994,106255],
 ["Reggio Center Lovely Rooms","appartamento",0,0,"","","https://linktr.ee/ReggioCenterLovelyRooms",446998,106269],

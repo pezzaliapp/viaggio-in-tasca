@@ -23,6 +23,6 @@
 ["Hotel Ristorante Fior","hotel",4,0,"info@hotelfior.it","+39 0423 721212","http://www.hotelfior.it/",456796,119385],
 ["Hotel Trattoria Sole","hotel",0,0,"","+390423760450","https://www.locandaalsole.it/",456896,118819],
 ["Il Magicorto","hotel",0,0,"ilmagicorto@gmail.com","+39 3518546485","https://www.ilmagicorto.com/",457445,117781],
-["La Bicicletta B&B","appartamento",0,0,"","+393408719713","https://labiciclettabb.com/",456189,117975],
-["Locanda al Gallo Nero","pensione",0,0,"","","https://www.algallonero.it/",455310,119663],
+["La Bicicletta B&B","bb",0,0,"","+393408719713","https://labiciclettabb.com/",456189,117975],
+["Locanda al Gallo Nero","gasthof",0,0,"","","https://www.algallonero.it/",455310,119663],
 ["Villa Mulino dei Cigni","pensione",0,0,"","","https://villamulinodeicigni.com/",455285,119189]]

@@ -2,7 +2,7 @@
 ["Agriturismo Al Palaz","agriturismo",0,0,"","+39034320501","https://alpalaz.com/",462759,93929],
 ["Agriturismo La Campagnola","agriturismo",0,0,"agriturismo@lacampagnola.info","","https://lacampagnola.info",462771,93899],
 ["Albergo della Posta","hotel",3,0,"","+39034354234","https://www.albergopostaspluga.it/",464894,93372],
-["Albergo Locanda Rota","pensione",0,0,"","+39034340530","",463304,94890],
+["Albergo Locanda Rota","gasthof",0,0,"","+39034340530","",463304,94890],
 ["Albergo Mangusta","hotel",0,0,"","","http://www.albergomangusta.it",464429,93318],
 ["Albergo Miramonti","hotel",1,0,"miramontigualdera@gmail.com","+39 350 5359950","https://miramontigualdera.it",463921,93615],
 ["Albergo Vittoria","hotel",0,0,"","+39034354250","http://www.passospluga.it/",464897,93366],
@@ -29,6 +29,6 @@
 ["Hotel Oriental","hotel",3,0,"","+39034350014","https://www.hoteloriental.com/",463867,93546],
 ["Hotel Piuro","hotel",3,0,"","+39034332823","https://www.hotelpiuro.com/",463271,94184],
 ["Italosvizzero","pensione",0,0,"info@italosvizzero.com","+39 339 326 0123","https://www.italosvizzero.com/",463382,93700],
-["Locanda Cardinello","hotel",0,0,"martino@locandacardinello.it","+39034353058","https://locandacardinello.it/",464436,93339],
+["Locanda Cardinello","gasthof",0,0,"martino@locandacardinello.it","+39034353058","https://locandacardinello.it/",464436,93339],
 ["Ostello al Deserto","ostello",0,0,"info@ostellochiavenna.it","","https://www.ostellochiavenna.it/",463172,94048],
 ["Sport Hotel Alpina","hotel",0,0,"info@sporthotelalpina.it","+39034356120","https://www.sporthotelalpina.it/",464407,93585]]

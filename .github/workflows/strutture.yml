@@ -11,10 +11,14 @@ concurrency:
 jobs:
   alloggi:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/scarica_alloggi.py
+      - name: Strumenti per i dati OpenStreetMap
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install -q osmium
+      - run: python3 -u scripts/scarica_alloggi.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
