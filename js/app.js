@@ -123,7 +123,7 @@ const spunte = (nome, voci, attive, tipo = 'checkbox', cls = () => '') => voci.m
 function vistaCerca() {
   const c = live.carburanti;
   vista.innerHTML = `
-  <section class="cartello"><div><h1>Da dove parti, quanto vuoi spendere?</h1><p>Calcolo il viaggio in auto, trovo gli alloggi della categoria che vuoi e preparo l'email per chiedere il prezzo vero. Senza agenzia e senza commissioni.</p></div></section>
+  <section class="cartello"><div><h1>Da dove parti, quanto vuoi spendere?</h1><p>Calcolo il carburante, trovo gli alloggi della categoria che vuoi e preparo l'email per chiedere il prezzo vero. Senza agenzia e senza commissioni.</p></div></section>
   <div class="due">
   <form id="modulo" novalidate>
     <fieldset><legend>Che viaggio è</legend><div class="scelte piena">${spunte('tipo', [['vacanza', 'Vacanza'], ['lavoro', 'Lavoro']], [q.tipo], 'radio')}</div></fieldset>
@@ -191,7 +191,7 @@ const breviTutte = o => [...new Set(o.mancano.map(breve))].join(', ');
 const conAlloggio = o => o.righe.some(r => r.dove === 'alloggio' && r.prezzo !== null);
 // Una cifra grande dice sempre a che cosa si riferisce: totale solo se dentro c'è anche l'alloggio.
 const freccia = v => { const o = v.scelta, m = M.NOMI_MEZZO[o.mezzo], tot = conAlloggio(o);
-  return `<li><a class="freccia ${v.zona}" href="#luogo-${v.i}"><b>${esc(v.luogo.nome)}</b><span class="euro"><i>${tot ? 'Totale' : o.mezzo === 'nave' ? 'Bus e nave' : m}</i>${o.noto ? circa(o.totale) : ''}</span><small>${o.mancano.length ? `Da aggiungere: ${esc(breviTutte(o))}` : 'Tutto compreso'}${o.mezzo !== 'treno' && v.opzioni.some(x => x.mezzo === 'treno') ? '. Anche in treno' : ''}<span data-conta="${v.i}"></span></small><small>${o.min ? ore(o.min / 60) : ''}</small></a></li>`; };
+  return `<li><a class="freccia ${v.zona}" href="#luogo-${v.i}"><b>${esc(v.luogo.nome)}</b><span class="euro"><i>${tot ? 'Totale' : o.mezzo === 'nave' ? 'Bus e nave' : o.mezzo === 'auto' && !/^Rimborso/.test(o.righe[0].voce) ? 'Carburante' : m}</i>${o.noto ? circa(o.totale) : ''}</span><small>${o.mancano.length ? `Da aggiungere: ${esc(breviTutte(o))}` : 'Tutto compreso'}${o.mezzo !== 'treno' && v.opzioni.some(x => x.mezzo === 'treno') ? '. Anche in treno' : ''}<span data-conta="${v.i}"></span></small><small>${o.min ? ore(o.min / 60) : ''}</small></a></li>`; };
 const linkBooking = l => { const s = [...new Set(q.stelle.flatMap(x => x === '2' ? [1, 2] : [+x[0]]))].sort(), n = l.nome.replace(/ \(.*/, '');
   return `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(`${n}, ${l.paese === 'IT' ? 'Italia' : l.regione}`)}&checkin=${q.da}&checkout=${q.a}&group_adults=${q.adulti}&no_rooms=${q.tipo === 'lavoro' ? M.persone(q) : Math.ceil(M.persone(q) / 2)}&group_children=0${s.length ? `&nflt=${encodeURIComponent(s.map(x => `class=${x}`).join(';'))}` : ''}`; };
 const nomeStelle = () => { const s = [...new Set(q.stelle.flatMap(x => x === '2' ? [1, 2] : [+x[0]]))].sort(); return s.length ? ` a ${s.join(', ').replace(/, (\d)$/, ' e $1')} stelle` : ''; };
@@ -206,7 +206,7 @@ async function mostraAlloggi() {
     f.raggio = A.raggioUtile(tutti, f); const { scelti: S, senza: N } = A.filtra(tutti, f), filtrati = q.tipi.length || q.stelle.length;
     box.innerHTML = `<h3>${S.length ? `${S.length === 1 ? '1 alloggio' : `${num(S.length)} alloggi`}${filtrati ? ' come lo cerchi' : ''} entro ${f.raggio} km` : `Nessun alloggio con questi filtri entro ${f.raggio} km`}</h3>
       ${S.length ? `<ul class="alloggi">${S.slice(0, 5).map(a => `<li><div><b>${esc(a.nome)}</b><span class="tenue">${A.descrivi(a)}, a ${A.distanza(a.km)}</span></div></li>`).join('')}</ul>` : ''}
-      ${N.length ? `<p class="tenue">${N.length === 1 ? 'Un altro hotel non indica' : `Altri ${num(N.length)} hotel non indicano`} la categoria: li puoi aggiungere nella pagina della meta.</p>` : ''}
+      ${N.length ? `<p class="tenue">${N.length === 1 ? 'Un altro hotel non indica' : `Altri ${num(N.length)} hotel non indicano`} la categoria e potrebbero essere quella giusta: li puoi aggiungere nella pagina della meta.</p>` : ''}
       <div class="tasti"><a class="tasto primo" href="#luogo-${v.i}">Scegli e chiedi il prezzo</a><a class="tasto" href="${esc(linkBooking(l))}" target="_blank" rel="noopener noreferrer">Vedi i prezzi${nomeStelle()} su Booking</a></div>`;
     return;
   }
@@ -256,7 +256,7 @@ const gente = n => n === 1 ? '1 persona' : `${n} persone`;
 const lungo = { day: 'numeric', month: 'long', year: 'numeric' };
 const foglio = p => `<header><div><h1>${esc(p.titolo)}</h1><p>${esc(p.periodo)}, ${gente(p.persone)}</p><p>${esc(p.come)}</p></div><p>Viaggio in Tasca<br>${dt(p.data, lungo)}</p></header>
   <table class="conti"><tbody>${p.righe.map(r => `<tr><td>${esc(r.voce)}<br><span class="tenue">${r.reale ? esc(/^Offerta/.test(r.base) ? r.base : 'Prezzo trovato') : esc(r.base)}</span></td><td>${importo(r)}</td></tr>`).join('')}</tbody><tfoot><tr><th>${nomeTotale(p)}</th><td>${totale(p)}</td></tr></tfoot></table>
-  <footer><p>${tuttoReale(p) ? 'Prezzi inseriti da chi viaggia, da confermare al momento della prenotazione.' : 'Il totale comprende solo le voci con un prezzo: carburante e pedaggi sono calcolati, le altre vanno chieste.'} Il prezzo vale quando prenoti.</p></footer>`;
+  <footer><p>${tuttoReale(p) ? 'Prezzi inseriti da chi viaggia, da confermare al momento della prenotazione.' : 'Il totale comprende solo le voci con un prezzo: il carburante è calcolato, le altre vanno chieste.'} Il prezzo vale quando prenoti.</p></footer>`;
 const testo = p => [p.titolo, `${p.periodo}, ${gente(p.persone)}`, p.come, '', ...p.righe.map(r => `${r.voce}: ${importo(r)}`), '', `${nomeTotale(p)}: ${totale(p)}`, 'Calcolato con Viaggio in Tasca: https://alessandropezzali.it/viaggio-in-tasca/'].join('\n');
 function stampaECondividi(p) {
   $('#carta').innerHTML = foglio(p);
@@ -348,7 +348,7 @@ function vistaLuogo(i) {
     ${q.tipo === 'lavoro' ? `<section class="blocco"><h2>Trasferta: limiti fiscali</h2><table class="conti"><tbody>
       ${['Indennità esente al giorno, senza altri rimborsi', 'con vitto o alloggio rimborsato', 'con vitto e alloggio rimborsati'].map((t, k) => `<tr><td>${t}</td><td>${eur(M.diaria(parametri, estero, k), 2)}</td></tr>`).join('')}
       <tr><td>Vitto e alloggio deducibili al giorno</td><td>${eur(parametri.trasferta.deducibilita[estero ? 'estero' : 'italia'], 2)}</td></tr></tbody></table>
-      <p class="tenue">Dipendenti fuori dal comune di lavoro, artt. 51 e 95 TUIR, controllati il ${dt(parametri.verificato, lungo)}. In Italia vitto, alloggio e taxi vanno pagati con mezzi tracciabili. Chiedi conferma al commercialista.</p></section>` : ''}`;
+      <p class="tenue">Dipendenti fuori dal comune di lavoro, artt. 51 e 95 TUIR, controllati il ${dt(parametri.verificato, lungo)}. In Italia vitto, alloggio, taxi e NCC vanno pagati con mezzi tracciabili. Chiedi conferma al commercialista.</p></section>` : ''}`;
     stimaAttuale = p; stampaECondividi(p);
     $('#tieni').onclick = () => { const id = conserva(p).id; if (salva()) avvisa('Stima salvata'); location.hash = `preventivo-${id}`; };
   };
@@ -439,14 +439,14 @@ function vistaPreventivo(id) {
 function vistaInfo() {
   const F = parametri, fonte = (x, t) => `<li>${t}: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>.${x.nota ? ` ${esc(x.nota)}` : ''}</li>`;
   vista.innerHTML = `<div class="testo"><h1>Da dove vengono le cifre</h1>
-  <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per alloggi, pasti, voli, treni, traghetti e skipass, l'app scrive "da verificare" e ti porta al sito giusto. Per l'alloggio puoi chiedere il prezzo vero alla struttura con un'email già pronta.</p>
+  <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per alloggi, pasti, pedaggi, voli, treni, traghetti e skipass, l'app scrive "da verificare" e ti porta al sito giusto. Per l'alloggio puoi chiedere il prezzo vero alla struttura con un'email già pronta.</p>
   <h2>Si aggiornano ogni mattina</h2>
   <ul><li>Carburanti: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti" target="_blank" rel="noopener">open data MIMIT</a>, licenza IODL 2.0, media nazionale calcolata dall'app. Dato del ${dt(live.carburantiData, lungo)}: benzina ${num(live.carburanti.benzina)} €/l, gasolio ${num(live.carburanti.diesel)} €/l.</li>
   <li>Cambi: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">Banca centrale europea</a>, dato del ${dt(live.cambiData, lungo)}.</li></ul>
   <h2>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h2>
-  <ul>${fonte(F.pedaggio, `Pedaggi in Italia, ${num(F.pedaggio.euroKm * 100)} € ogni 100 km dal ${dt(F.pedaggio.dal, lungo)}`)}${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
+  <ul>${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
   <h2>Mappe e meteo</h2>
-  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi, categorie e contatti: OpenStreetMap, aggiornati ogni mese. Le stelle ufficiali vanno da 1 a 5; dove mancano, l'app lo dice. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
+  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi, categorie e contatti: OpenStreetMap, aggiornati ogni mese. Le stelle ufficiali vanno da 1 a 5; circa due hotel su tre non le indicano, quindi il filtro per stelle non li trova tutti. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
   <h2>Come sceglie le mete</h2>
   <p>Mostra quelle in cui le voci con un prezzo stanno nel budget, mescolando Italia, isole ed Europa, vicine e lontane, scelte in base ai tuoi interessi e a quante voci restano da verificare. Prima vengono i viaggi in auto, dal meno caro. Propone l'auto se si arriva in 6 ore senza traghetti, altrimenti l'aereo. Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Puoi scrivere tu qualsiasi località di 24 paesi europei. Le ${rete.n} mete che propone da sola, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
   <h2>Costi e dati personali</h2>

@@ -116,8 +116,7 @@ export function opzioniViaggio(rete, live, par, i, j, q) {
       const p = q.carburante === 'elettrica' ? q.prezzoKwh : live.carburanti[q.carburante];
       righe.push(voce(`${q.carburante === 'elettrica' ? 'Ricariche' : 'Carburante'}, ${ar} km`, 1, ar / 100 * q.consumo * p, `${q.carburante === 'elettrica' ? 'Il tuo prezzo' : `Prezzo medio MIMIT del ${live.carburantiData.split('-').reverse().join('/')}`} per ${String(q.consumo).replace('.', ',')} ogni 100 km`, 'strada'));
     } else righe.push(voce('Carburante', 1, null, 'I km su strada dipendono dal traghetto scelto', 'strada'));
-    if (italia && certi && ![a.terra, b.terra].every(t => t === 'SAR')) righe.push(voce('Pedaggi, al massimo', 1, Math.round(ar * par.pedaggio.euroKm * 10) / 10, 'Tariffa Autostrade 2026, come se fosse tutto a pagamento', 'strada'));
-    else if (!(a.terra === 'SAR' && b.terra === 'SAR')) righe.push(voce(italia ? 'Pedaggi' : 'Pedaggi e vignette', 1, null, italia ? 'Dipendono dal porto scelto' : 'Ogni paese ha regole proprie', 'strada'));
+    if (!(a.terra === 'SAR' && b.terra === 'SAR')) righe.push(voce(italia ? 'Pedaggi' : 'Pedaggi e vignette', 1, null, italia ? 'La tariffa cambia da un gestore all\'altro: guarda il costo del percorso' : 'Ogni paese ha regole proprie', 'strada'));
     if (mare) righe.push(voce(b.terra === 'GB' || a.terra === 'GB' ? 'Traghetto o tunnel della Manica' : 'Traghetto', 1, null, 'Nessun listino pubblico unico: cambia per data e compagnia', 'nave'));
     out.push({ mezzo: 'auto', km, min, righe });
   }

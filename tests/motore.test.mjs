@@ -17,21 +17,21 @@ assert.deepEqual(o.slice(0, 2), [{ nome: 'Capodanno', da: '2026-12-31', a: '2027
   for (const x of o) assert.ok(x.da > '2026-12-30' && x.a > x.da);
 });
 test('ogni cifra fissa ha una fonte con indirizzo', () => {
-  for (const k of ['pedaggio', 'consumi', 'trasferta']) { assert.match(par[k].url, /^https:\/\//, k); assert.ok(par[k].nome, k); }
+  for (const k of ['consumi', 'trasferta']) { assert.match(par[k].url, /^https:\/\//, k); assert.ok(par[k].nome, k); }
 });
 test('ogni voce ha un prezzo documentato oppure resta da verificare', () => {
   let n = 0;
   for (const da of ['Milano', 'Roma', 'Palermo', 'Cagliari', 'Lampedusa']) rete.mete.slice(0, rete.n).forEach((l, j) => {
     if (j === id(da)) return;
     const v = M.valuta(rete, live, par, id(da), j, Q()); 
-    for (const o of v.opzioni) for (const r of o.righe) { n++; assert.ok(r.base, r.voce); assert.ok(r.prezzo === null || r.prezzo > 0, `${da} ${l.nome} ${r.voce}`); if (/^(Treno|Traghetto|Collegamenti|Volo|Alloggio|Pasti)/.test(r.voce)) assert.equal(r.prezzo, null); }
+    for (const o of v.opzioni) for (const r of o.righe) { n++; assert.ok(r.base, r.voce); assert.ok(r.prezzo === null || r.prezzo > 0, `${da} ${l.nome} ${r.voce}`); if (/^(Treno|Traghetto|Collegamenti|Volo|Alloggio|Pasti|Pedaggi)/.test(r.voce)) assert.equal(r.prezzo, null); }
   });
   assert.ok(n > 3000);
 });
 test('conti a mano: Milano-Verona in auto', () => {
   const o = val('Milano', 'Verona').opzioni.find(x => x.mezzo === 'auto'), km = rete.km(id('Milano'), id('Verona')) * 2;
-  const atteso = km / 100 * 7.89 * live.carburanti.benzina + Math.round(km * .07869 * 10) / 10;
-  assert.ok(Math.abs(o.totale - atteso) < .01); assert.equal(o.mancano.length, 2); assert.ok(o.noto);
+  const atteso = km / 100 * 7.89 * live.carburanti.benzina;
+  assert.ok(Math.abs(o.totale - atteso) < .01); assert.equal(o.mancano.length, 3); assert.ok(o.noto);
 });
 test('i prezzi scritti dalla persona sostituiscono i massimali', () => {
   const o = val('Milano', 'Verona', { camera: 80, giorno: 40 }).opzioni[0];

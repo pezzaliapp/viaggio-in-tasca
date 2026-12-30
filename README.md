@@ -14,7 +14,6 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 |---|---|---|---|
 | Carburanti, media nazionale | [MIMIT](https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti) | IODL 2.0 | ogni mattina |
 | Cambi | [BCE](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) | dati pubblici | ogni mattina |
-| Pedaggi in Italia | [Autostrade per l'Italia](https://www.autostrade.it/it/servizi-al-cliente/pedaggio/come-si-calcola-il-pedaggio) | tariffa 2026 | a mano, ogni gennaio |
 | Consumo dell'auto | [COM(2024) 122](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024DC0122) | media reale misurata | a mano |
 | Limiti fiscali delle trasferte | TUIR, artt. 51 e 95 | legge | a mano, ogni gennaio |
 | Chilometri e tempi di guida | © OpenStreetMap contributors, via [OSRM](https://project-osrm.org/) | ODbL | quando cambiano le mete |
@@ -25,7 +24,7 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 | Alloggi, categorie e contatti | OpenStreetMap, estratti [Geofabrik](https://download.geofabrik.de/) | ODbL | ogni mese |
 | Meteo | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, uso non commerciale | alla ricerca |
 
-**Senza prezzo, da verificare:** alloggi (si chiede alla struttura), pasti, voli, treni, traghetti, skipass, pedaggi esteri, collegamenti con gli aeroporti.
+**Senza prezzo, da verificare:** alloggi (si chiede alla struttura), pasti, voli, treni, traghetti, skipass, pedaggi, collegamenti con gli aeroporti.
 
 **Scelte redazionali, non dati:** elenco delle mete, interessi, frasi di presentazione, regole di selezione.
 

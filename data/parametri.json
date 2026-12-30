@@ -1,19 +1,14 @@
 {
   "verificato": "2026-12-30",
-  "pedaggio": {
-    "nome": "Autostrade per l'Italia, tariffa unitaria classe A in pianura, IVA inclusa",
-    "url": "https://www.autostrade.it/it/servizi-al-cliente/pedaggio/come-si-calcola-il-pedaggio",
-    "dal": "2026-01-01", "euroKm": 0.07869
-  },
   "consumi": {
     "nome": "Commissione europea, COM(2024) 122",
     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024DC0122",
-    "nota": "Consumo reale medio delle auto immatricolate nel 2021, litri ogni 100 km.",
+    "nota": "Consumo reale medio di un campione di auto immatricolate nel 2021, litri ogni 100 km. La tua può consumare di più o di meno: puoi cambiarlo.",
     "benzina": 7.89, "diesel": 6.88
   },
   "trasferta": {
     "nome": "TUIR, art. 51 comma 5 e art. 95 comma 3",
-    "url": "https://www.fiscoetasse.com/approfondimenti/375-il-trattamento-fiscale-dei-rimborsi-spese-ai-dipendenti-e-collaboratori-in-trasferta.html",
+    "url": "https://ecosagile.com/ITA/guide/gestione-note-spese-trasferte",
     "diaria": { "italia": [46.48, 30.99, 15.49], "estero": [77.47, 51.65, 25.82] },
     "deducibilita": { "italia": 180.76, "estero": 258.23 }
   }
