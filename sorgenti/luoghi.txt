@@ -1,4 +1,4 @@
-# nome|paese|regione|lat|lon|terra|temi|stazione (1 se presente nell'archivio trainline-eu/stations)|frase
+# nome|paese|regione|lat|lon|terra|temi|stazione (1 se in trainline-eu/stations)|frase|altro nome cercabile
 # Coordinate confrontate con GeoNames. Temi e frasi sono scelte redazionali, non dati.
 # temi: m mare g montagna c città a arte n natura t terme e cibo f famiglie r romantico l lavoro s neve e sci
 Milano|IT|Lombardia|45.464|9.190|cont|c,a,e,l|1|Duomo, Navigli e fiere internazionali
@@ -151,3 +151,201 @@ Tarvisio|IT|Friuli-Venezia Giulia|46.505|13.578|cont|g,s,n|1|Foreste e piste al 
 Chamonix|FR|Francia|45.924|6.869|cont|g,s,n|1|Ai piedi del Monte Bianco, con l'Aiguille du Midi
 Kitzbühel|AT|Austria|47.446|12.392|cont|g,s,c|1|Centro storico e la pista Streif
 St. Moritz|CH|Svizzera|46.498|9.839|cont|g,s,n|1|Alta Engadina, fra laghi e piste
+Garmisch-Partenkirchen|DE|Germania|47.492|11.096|cont|g,s,n|1|Ai piedi della Zugspitze|
+Mittenwald|DE|Germania|47.442|11.262|cont|g,s,n|1|Sotto il Karwendel, paese di liutai|
+Oberstdorf|DE|Germania|47.407|10.279|cont|g,s,n|1|Alpi dell'Algovia|
+Berchtesgaden|DE|Germania|47.632|13.002|cont|g,s,n|1|Parco nazionale e lago Königssee|
+Füssen|DE|Germania|47.571|10.702|cont|g,a,n,f|1|Accanto ai castelli di Neuschwanstein e Hohenschwangau|
+Oberammergau|DE|Germania|47.598|11.067|cont|g,a,s|1|Case affrescate nelle Alpi bavaresi|
+Friburgo in Brisgovia|DE|Germania|47.996|7.852|cont|c,n|1|Porta della Foresta Nera|Freiburg
+Baden-Baden|DE|Germania|48.761|8.240|cont|t,r,c|0|Terme ai margini della Foresta Nera|
+Costanza|DE|Germania|47.660|9.176|cont|n,c|1|Sul Lago di Costanza|Konstanz
+Dresda|DE|Germania|51.051|13.738|cont|c,a|1|Zwinger e Frauenkirche sull'Elba|Dresden
+Lipsia|DE|Germania|51.340|12.371|cont|c,a,l|1|Città di Bach e di fiere|Leipzig
+Stoccarda|DE|Germania|48.782|9.177|cont|c,l|1|Musei dell'auto e fiere|Stuttgart
+Heidelberg|DE|Germania|49.408|8.691|cont|c,a,r|1|Castello e università sul Neckar|
+Rothenburg ob der Tauber|DE|Germania|49.379|10.187|cont|a,r|1|Borgo medievale sulla Romantische Straße|
+Seefeld in Tirol|AT|Austria|47.330|11.188|cont|g,s,n|1|Altopiano dello sci di fondo in Tirolo|
+Mayrhofen|AT|Austria|47.167|11.867|cont|g,s|1|Nella Zillertal|
+Sölden|AT|Austria|46.967|11.000|cont|g,s|0|Nella Ötztal|
+Ischgl|AT|Austria|47.013|10.292|cont|g,s|0|Nella Paznauntal|
+St. Anton am Arlberg|AT|Austria|47.128|10.267|cont|g,s|1|Nel comprensorio dell'Arlberg|Sankt Anton am Arlberg
+Lienz|AT|Austria|46.829|12.769|cont|g,s,n|1|Tirolo Orientale, sotto le Dolomiti di Lienz|
+Zell am See|AT|Austria|47.323|12.798|cont|g,s,n,f|1|Lago e montagne nel Salisburghese|
+Saalbach|AT|Austria|47.391|12.636|cont|g,s|0|Nella valle Glemmtal|
+Bad Gastein|AT|Austria|47.115|13.135|cont|g,s,t|1|Terme e piste negli Alti Tauri|
+Schladming|AT|Austria|47.393|13.687|cont|g,s|1|Nel gruppo Dachstein-Tauri|
+Hallstatt|AT|Austria|47.562|13.649|cont|n,a,r|1|Villaggio sul lago nel Salzkammergut|
+Villaco|AT|Austria|46.610|13.856|cont|c,g,t|1|In Carinzia, fra laghi e terme|Villach
+Klagenfurt|AT|Austria|46.625|14.305|cont|c,n,f|1|Sul lago Wörthersee|Klagenfurt am Wörthersee
+Graz|AT|Austria|47.067|15.450|cont|c,a|1|Centro storico sulla Mur|
+Bad Kleinkirchheim|AT|Austria|46.816|13.781|cont|g,s,t|0|Sci e terme in Carinzia|
+Zermatt|CH|Svizzera|46.020|7.749|cont|g,s,n|1|Paese senza auto ai piedi del Cervino|
+Davos|CH|Svizzera|46.804|9.837|cont|g,s,l|1|Nei Grigioni, sede di congressi|
+Interlaken|CH|Svizzera|46.684|7.866|cont|g,n|1|Fra i laghi di Thun e di Brienz|
+Lucerna|CH|Svizzera|47.050|8.306|cont|c,n,a|1|Lago, ponte di legno e battelli|Luzern
+Berna|CH|Svizzera|46.948|7.447|cont|c,a|1|Centro storico in un'ansa dell'Aare|Bern
+Basilea|CH|Svizzera|47.558|7.573|cont|c,a,l|1|Musei e fiere sul Reno|Basel
+Locarno|CH|Svizzera|46.171|8.800|cont|n,c|1|Sul Lago Maggiore svizzero|
+Megève|FR|Francia|45.857|6.618|cont|g,s,r|0|Alta Savoia|
+Morzine|FR|Francia|46.181|6.707|cont|g,s|0|Nel comprensorio Portes du Soleil|
+Val-d'Isère|FR|Francia|45.451|6.975|cont|g,s|1|Alta Tarantasia|
+Briançon|FR|Francia|44.900|6.642|cont|g,s,a|1|Fortificazioni di Vauban e Serre Chevalier|
+Annecy|FR|Francia|45.909|6.126|cont|n,r,c|1|Canali e lago in Alta Savoia|
+Avignone|FR|Francia|43.948|4.809|cont|a,c|1|Palazzo dei Papi|Avignon
+Aix-en-Provence|FR|Francia|43.528|5.450|cont|c,a|1|Città di Cézanne|
+Cannes|FR|Francia|43.551|7.013|cont|m,l|1|La Croisette e i congressi|
+Saint-Tropez|FR|Francia|43.268|6.640|cont|m|0|Sulla Costa Azzurra|
+Mentone|FR|Francia|43.776|7.504|cont|m,r|1|Giardini e mare al confine italiano|Menton
+Bordeaux|FR|Francia|44.840|-0.581|cont|c,e|1|Vino e architettura del Settecento|
+Colmar|FR|Francia|48.081|7.356|cont|a,r,e|1|Case a graticcio in Alsazia|
+Kranjska Gora|SI|Slovenia|46.457|13.778|cont|g,s,n|0|Alpi Giulie slovene|
+Bled|SI|Slovenia|46.369|14.114|cont|n,r|0|Il lago con l'isola e la chiesa|
+Portorose|SI|Slovenia|45.514|13.592|cont|m,t|0|Sul mare sloveno|Portorož
+Pola|HR|Croazia|44.868|13.848|cont|a,m|1|L'arena romana in Istria|Pula
+Rovigno|HR|Croazia|45.083|13.635|cont|m,r|0|Centro storico sul mare in Istria|Rovinj
+Zara|HR|Croazia|44.116|15.225|cont|m,a|1|Foro romano e Organo marino|Zadar
+Abbazia|HR|Croazia|45.337|14.308|cont|m,r|0|Ville e lungomare sul Quarnaro|Opatija
+Zakopane|PL|Polonia|49.299|19.949|cont|g,s,n|1|Ai piedi dei monti Tatra|
+Granada|ES|Spagna|37.188|-3.607|cont|a,c|1|L'Alhambra|
+Malaga|ES|Spagna|36.720|-4.420|cont|c,m,a|1|Museo Picasso e mare|Málaga
+Bilbao|ES|Spagna|43.263|-2.925|cont|c,a,l|1|Il Guggenheim|
+San Sebastián|ES|Spagna|43.318|-1.983|cont|m,e,c|1|La baia della Concha|
+Ibiza|ES|Spagna|38.909|1.433|i70|m|0|Dalt Vila e spiagge|
+Faro|PT|Portogallo|37.019|-7.927|cont|m,n|1|Porta dell'Algarve|
+Salonicco|GR|Grecia|40.644|22.931|cont|c,m,l|1|Torre Bianca e chiese bizantine|Thessaloníki
+Rodi|GR|Grecia|36.436|28.222|i443|m,a|0|Città medievale dei Cavalieri|Ródos
+Cles|IT|Trentino-Alto Adige|46.363|11.033|cont|g,n,e,f|1|Val di Non, meleti e lago di Santa Giustina|
+Fondo|IT|Trentino-Alto Adige|46.439|11.137|cont|g,n,f|0|Alta Val di Non, il canyon Rio Sass|
+Malè|IT|Trentino-Alto Adige|46.354|10.912|cont|g,n,s|1|Val di Sole|
+Andalo|IT|Trentino-Alto Adige|46.166|11.004|cont|g,s,f,n|0|Altopiano della Paganella|
+Folgaria|IT|Trentino-Alto Adige|45.915|11.168|cont|g,s,f|0|Alpe Cimbra|
+Cavalese|IT|Trentino-Alto Adige|46.290|11.459|cont|g,s,n|1|Val di Fiemme|
+Predazzo|IT|Trentino-Alto Adige|46.311|11.600|cont|g,s,n|1|Fra Val di Fiemme e Val di Fassa|
+Moena|IT|Trentino-Alto Adige|46.377|11.659|cont|g,s,n|0|Porta della Val di Fassa|
+Molveno|IT|Trentino-Alto Adige|46.142|10.963|cont|n,g,f|0|Lago ai piedi delle Dolomiti di Brenta|
+Levico Terme|IT|Trentino-Alto Adige|46.012|11.304|cont|t,n|1|Terme e lago in Valsugana|
+Pinzolo|IT|Trentino-Alto Adige|46.160|10.764|cont|g,s,n|0|Val Rendena|
+Rovereto|IT|Trentino-Alto Adige|45.890|11.041|cont|c,a|1|Il MART|
+Brunico|IT|Trentino-Alto Adige|46.795|11.930|cont|g,s,n,c|1|Val Pusteria, vicino a Plan de Corones|Bruneck
+San Candido|IT|Trentino-Alto Adige|46.732|12.279|cont|g,s,n|1|Alta Pusteria, le Tre Cime di Lavaredo|
+Dobbiaco|IT|Trentino-Alto Adige|46.725|12.226|cont|g,s,n|1|Alta Pusteria, sci di fondo e laghi|Toblach
+Corvara in Badia|IT|Trentino-Alto Adige|46.550|11.873|cont|g,s,n|0|Alta Badia, sotto il Sassongher|
+Selva di Val Gardena|IT|Trentino-Alto Adige|46.553|11.752|cont|g,s|1|Val Gardena, ai piedi del Sella|
+Vipiteno|IT|Trentino-Alto Adige|46.896|11.440|cont|g,s,a|1|Centro storico vicino al Brennero|Sterzing
+Bressanone|IT|Trentino-Alto Adige|46.710|11.650|cont|c,g,a|1|Duomo e chiostro in Valle Isarco|Brixen
+Castelrotto|IT|Trentino-Alto Adige|46.567|11.560|cont|g,s,n|0|Ai piedi dell'Alpe di Siusi|Kastelruth
+Malles Venosta|IT|Trentino-Alto Adige|46.684|10.549|cont|g,n,a|1|Alta Val Venosta|Mals
+Solda|IT|Trentino-Alto Adige|46.528|10.584|cont|g,s|0|Ai piedi dell'Ortles|Sulden
+Asiago|IT|Veneto|45.876|11.512|cont|g,s,e,f|0|Altopiano dei Sette Comuni|
+Auronzo di Cadore|IT|Veneto|46.559|12.425|cont|g,n|0|Lago di Santa Caterina e Misurina|Auronzo
+Falcade|IT|Veneto|46.358|11.872|cont|g,s|0|Valle del Biois|
+Alleghe|IT|Veneto|46.407|12.023|cont|g,s,n|0|Lago ai piedi del Civetta|
+Arabba|IT|Veneto|46.497|11.874|cont|g,s|0|Fra Sella e Marmolada|
+Belluno|IT|Veneto|46.143|12.216|cont|c,g,n|1|Porta delle Dolomiti bellunesi|
+Aprica|IT|Lombardia|46.152|10.149|cont|g,s|0|Fra Valtellina e Val Camonica|
+Madesimo|IT|Lombardia|46.436|9.358|cont|g,s|0|Valle Spluga|
+Chiesa in Valmalenco|IT|Lombardia|46.267|9.849|cont|g,s,n|0|Valmalenco, ai piedi del Bernina|
+Sondrio|IT|Lombardia|46.169|9.871|cont|e,g|1|Vigneti terrazzati della Valtellina|
+Clusone|IT|Lombardia|45.887|9.946|cont|g,a|0|Val Seriana, l'orologio planetario|
+Bagolino|IT|Lombardia|45.825|10.462|cont|g,s,e|0|Valle Sabbia, patria del Bagòss|
+Edolo|IT|Lombardia|46.178|10.333|cont|g,n|0|Alta Val Camonica|
+Alagna Valsesia|IT|Piemonte|45.852|7.938|cont|g,s,n|0|Ai piedi del Monte Rosa|
+Macugnaga|IT|Piemonte|45.969|7.968|cont|g,s,n|0|Sotto la parete est del Monte Rosa|
+Gressoney-Saint-Jean|IT|Valle d'Aosta|45.773|7.828|cont|g,s,n|0|Valle del Lys, ai piedi del Monte Rosa|
+Champoluc|IT|Valle d'Aosta|45.832|7.726|cont|g,s,n|0|Val d'Ayas|
+Cogne|IT|Valle d'Aosta|45.607|7.358|cont|g,n,s|0|Parco del Gran Paradiso, sci di fondo|
+Pila|IT|Valle d'Aosta|45.687|7.311|cont|g,s|0|Sopra Aosta|
+Oulx|IT|Piemonte|45.036|6.834|cont|g,s|1|Alta Val di Susa|
+Prato Nevoso|IT|Piemonte|44.255|7.786|cont|g,s,f|0|Nel Monregalese|
+Sestola|IT|Emilia-Romagna|44.230|10.773|cont|g,s,n|0|Ai piedi del Monte Cimone|
+Lizzano in Belvedere|IT|Emilia-Romagna|44.161|10.894|cont|g,s,n|0|Il comprensorio del Corno alle Scale|
+Castel di Sangro|IT|Abruzzo|41.784|14.107|cont|g,n|1|Alto Sangro|
+Campo di Giove|IT|Abruzzo|42.010|14.039|cont|g,s,n|1|Parco della Maiella|
+Rivisondoli|IT|Abruzzo|41.870|14.067|cont|g,s|1|Altopiano delle Cinque Miglia|
+Terminillo|IT|Lazio|42.463|12.978|cont|g,s|0|La montagna del Reatino|
+Campitello Matese|IT|Molise|41.462|14.393|cont|g,s,n|0|Massiccio del Matese|San Massimo
+Camigliatello Silano|IT|Calabria|39.340|16.447|cont|g,s,n|1|Parco nazionale della Sila|
+Nicolosi|IT|Sicilia|37.621|15.028|SIC|g,n,s|0|Versante sud dell'Etna|
+Desenzano del Garda|IT|Lombardia|45.471|10.536|cont|n,f|1|Sud del Lago di Garda|
+Sirmione|IT|Lombardia|45.497|10.605|cont|t,n,a,r|1|Castello, terme e Grotte di Catullo|
+Bardolino|IT|Veneto|45.541|10.733|cont|n,e|0|Sponda veronese del Garda|
+Malcesine|IT|Veneto|45.761|10.809|cont|n,g|0|Castello e funivia del Monte Baldo|
+Bellagio|IT|Lombardia|45.988|9.262|cont|n,r|1|Fra i due rami del Lago di Como|
+Lecco|IT|Lombardia|45.856|9.397|cont|n,g|1|I luoghi dei Promessi Sposi|
+Iseo|IT|Lombardia|45.659|10.050|cont|n,e|0|Lago d'Iseo e Franciacorta|
+Orta San Giulio|IT|Piemonte|45.797|8.414|cont|n,r|1|Borgo di fronte all'isola di San Giulio|
+Verbania|IT|Piemonte|45.921|8.552|cont|n|0|Lago Maggiore e giardini di Villa Taranto|
+Cremona|IT|Lombardia|45.133|10.021|cont|c,a,e|1|Torrazzo e liutai|
+Pavia|IT|Lombardia|45.192|9.159|cont|c,a|1|Ponte Coperto e la Certosa vicina|
+Brescia|IT|Lombardia|45.536|10.215|cont|c,a,l|1|Capitolium e Santa Giulia|
+Vicenza|IT|Veneto|45.547|11.547|cont|c,a,l|1|Le architetture di Palladio e la fiera dell'oro|
+Treviso|IT|Veneto|45.667|12.242|cont|c,e|1|Canali, mura e radicchio|
+Bassano del Grappa|IT|Veneto|45.767|11.727|cont|a,e|1|Il Ponte degli Alpini|
+Asolo|IT|Veneto|45.789|11.917|cont|a,r|0|Borgo sui colli trevigiani|
+Abano Terme|IT|Veneto|45.358|11.787|cont|t|1|Terme Euganee|
+Jesolo|IT|Veneto|45.536|12.643|cont|m,f|0|Lido sull'Adriatico|
+Caorle|IT|Veneto|45.597|12.876|cont|m,f|0|Centro storico sul mare|
+Chioggia|IT|Veneto|45.219|12.278|cont|m,e|1|Canali e pescherie nella laguna sud|
+Grado|IT|Friuli-Venezia Giulia|45.678|13.403|cont|m,t,f|0|Laguna e spiaggia rivolta a sud|
+Lignano Sabbiadoro|IT|Friuli-Venezia Giulia|45.676|13.117|cont|m,f|0|Spiaggia fra laguna e Tagliamento|
+Cividale del Friuli|IT|Friuli-Venezia Giulia|46.090|13.429|cont|a,e|1|Tempietto longobardo|
+Piacenza|IT|Emilia-Romagna|45.052|9.693|cont|c,e,l|1|Piazza Cavalli e i salumi DOP|
+Reggio Emilia|IT|Emilia-Romagna|44.698|10.631|cont|c,e|1|Città del Tricolore|Reggio nell'Emilia
+Riccione|IT|Emilia-Romagna|43.999|12.657|cont|m,f,t|1|Spiaggia, terme e parchi|
+Cesenatico|IT|Emilia-Romagna|44.200|12.399|cont|m,f,a|1|Il porto canale leonardesco|
+Salsomaggiore Terme|IT|Emilia-Romagna|44.816|9.986|cont|t|1|Terme Berzieri|
+San Leo|IT|Emilia-Romagna|43.896|12.345|cont|a|0|Fortezza su uno sperone di roccia|
+Portofino|IT|Liguria|44.303|9.209|cont|m,r,n|0|La piazzetta e il monte|
+Santa Margherita Ligure|IT|Liguria|44.335|9.212|cont|m,r|1|Golfo del Tigullio|
+Sestri Levante|IT|Liguria|44.273|9.397|cont|m,f|1|La Baia del Silenzio|
+Monterosso al Mare|IT|Liguria|44.147|9.655|cont|m,n,r|1|Cinque Terre|
+Finale Ligure|IT|Liguria|44.170|8.344|cont|m,n|1|Mare e arrampicata|
+Alassio|IT|Liguria|44.004|8.167|cont|m,f|1|Spiaggia di sabbia e il Muretto|
+Viareggio|IT|Toscana|43.867|10.250|cont|m,f|1|Il Carnevale e la Passeggiata|
+Forte dei Marmi|IT|Toscana|43.964|10.175|cont|m|1|Versilia|
+Montecatini Terme|IT|Toscana|43.882|10.772|cont|t,l|1|Terme storiche|
+Arezzo|IT|Toscana|43.463|11.881|cont|a,c|1|Piero della Francesca e gli antiquari|
+Cortona|IT|Toscana|43.275|11.985|cont|a,r|1|Borgo sulla Val di Chiana|
+San Gimignano|IT|Toscana|43.474|11.030|cont|a,e|1|Le torri medievali|
+Volterra|IT|Toscana|43.403|10.862|cont|a|0|Etruschi e alabastro|
+Castiglione della Pescaia|IT|Toscana|42.769|10.877|cont|m,n|0|Mare della Maremma|
+Orbetello|IT|Toscana|42.442|11.221|cont|m,n|1|Laguna davanti all'Argentario|
+Gubbio|IT|Umbria|43.350|12.573|cont|a|0|Palazzo dei Consoli|
+Orvieto|IT|Umbria|42.719|12.112|cont|a,e|1|Il Duomo sulla rupe|
+Spoleto|IT|Umbria|42.741|12.739|cont|a|1|Rocca e Ponte delle Torri|
+Norcia|IT|Umbria|42.791|13.096|cont|n,e,g|0|Porta dei Monti Sibillini|
+Ascoli Piceno|IT|Marche|42.854|13.574|cont|a,e|1|Piazza del Popolo e le olive ripiene|
+San Benedetto del Tronto|IT|Marche|42.957|13.877|cont|m,f|1|Riviera delle Palme|
+Senigallia|IT|Marche|43.716|13.209|cont|m,f,e|1|La spiaggia di velluto|
+Pesaro|IT|Marche|43.909|12.916|cont|m,a|1|Città di Rossini|
+Tivoli|IT|Lazio|41.960|12.802|cont|a|1|Villa d'Este e Villa Adriana|
+Fiuggi|IT|Lazio|41.798|13.224|cont|t|0|Acque termali in Ciociaria|
+Sperlonga|IT|Lazio|41.259|13.433|cont|m,r|0|Borgo bianco fra Roma e Napoli|
+Gaeta|IT|Lazio|41.214|13.571|cont|m,a|0|Golfo di Gaeta e Montagna Spaccata|
+Sorrento|IT|Campania|40.627|14.378|cont|m,r|1|Terrazza sul golfo di Napoli|
+Positano|IT|Campania|40.628|14.484|cont|m,r|0|Costiera Amalfitana|
+Pompei|IT|Campania|40.746|14.497|cont|a|1|Gli scavi archeologici|
+Paestum e Capaccio|IT|Campania|40.424|15.081|cont|a,m|0|I templi greci|Capaccio Paestum
+Palinuro|IT|Campania|40.037|15.288|cont|m,n|0|Capo Palinuro, nel Cilento|
+Trani|IT|Puglia|41.277|16.410|cont|a,m|1|Cattedrale sul mare|
+Ostuni|IT|Puglia|40.729|17.577|cont|a,m,r|1|La città bianca|
+Otranto|IT|Puglia|40.148|18.487|cont|m,a|0|Mosaico della Cattedrale e mare|
+Gallipoli|IT|Puglia|40.056|17.991|cont|m|0|Centro storico su un'isola collegata da un ponte|
+Taranto|IT|Puglia|40.464|17.247|cont|a,m|1|Museo archeologico MArTA|
+San Giovanni Rotondo|IT|Puglia|41.706|15.728|cont|a|0|Santuario di Padre Pio|
+Potenza|IT|Basilicata|40.642|15.808|cont|c,l|1|Capoluogo lucano|
+Scilla|IT|Calabria|38.252|15.718|cont|m,r|1|Il borgo di Chianalea|
+Cosenza|IT|Calabria|39.299|16.253|cont|c,a|1|Centro storico e porta della Sila|
+Cefalù|IT|Sicilia|38.039|14.023|SIC|m,a|1|Duomo normanno e spiaggia|
+Ragusa|IT|Sicilia|36.926|14.724|SIC|a,e|1|Il Barocco di Ibla|
+Noto|IT|Sicilia|36.892|15.070|SIC|a|1|Capitale del Barocco siciliano|
+Marsala|IT|Sicilia|37.799|12.437|SIC|e,m|1|Vino e saline|
+San Vito Lo Capo|IT|Sicilia|38.174|12.736|SIC|m,f|0|Spiaggia bianca vicino allo Zingaro|
+Sciacca|IT|Sicilia|37.507|13.084|SIC|t,m|0|Terme, ceramiche e porto|
+Nuoro|IT|Sardegna|40.320|9.326|SAR|a,n|1|Barbagia e museo etnografico|
+Orosei|IT|Sardegna|40.378|9.692|SAR|m,n|0|Golfo delle calette|
+San Teodoro|IT|Sardegna|40.774|9.669|SAR|m,f|0|Vicino a La Cinta|
+Arzachena|IT|Sardegna|41.076|9.391|SAR|m,n|0|Il comune della Costa Smeralda|
+Stintino|IT|Sardegna|40.952|8.220|SAR|m|0|Spiaggia La Pelosa|
+Oristano|IT|Sardegna|39.904|8.593|SAR|a,m|1|Penisola del Sinis e Tharros|
