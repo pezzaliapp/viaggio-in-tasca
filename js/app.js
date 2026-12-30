@@ -21,7 +21,7 @@ let timer; const avvisa = t => { const a = $('#avviso'); a.textContent = t; a.cl
 let rete, live, parametri, q, esito, sceltaFatta = {}, preventivi = memoria.leggi('preventivi', []);
 if (!Array.isArray(preventivi)) preventivi = [];
 // Le stime salvate prima usavano massimali e medie: quelle cifre tornano "da verificare".
-const ripulisci = p => { for (const r of p.righe ?? []) { const vecchia = b => /^(Massimale|Tariffa media Ryanair|Spesa media accessoria)/.test(b ?? ''), base = 'Da chiedere: la vecchia stima non era un prezzo vero'; if (vecchia(r.base0)) { r.base0 = base; r.stima = null; } if (vecchia(r.base)) { if (r.reale) r.stima = null; else { r.prezzo = null; if (r.stima !== undefined) r.stima = null; } r.base = base; } } return p; };
+const ripulisci = p => { for (const r of p.righe ?? []) { const vecchia = b => /^(Massimale|Tariffa media Ryanair|Spesa media accessoria|Tariffa Autostrade)/.test(b ?? ''), base = 'Da chiedere: la vecchia stima non era un prezzo vero'; if (vecchia(r.base0)) { r.base0 = base; r.stima = null; } if (vecchia(r.base)) { if (r.reale) r.stima = null; else { r.prezzo = null; if (r.stima !== undefined) r.stima = null; } r.base = base; } if (r.voce === 'Pedaggi, al massimo') r.voce = 'Pedaggi'; } return p; };
 preventivi.forEach(ripulisci);
 // ---------- località libere
 let elenco = null, caricaElenco = null;

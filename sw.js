@@ -1,5 +1,5 @@
 // Prima la rete, poi la copia locale: online sei sempre aggiornato, offline l'app funziona.
-const CACHE = 'viaggio-in-tasca-v11';
+const CACHE = 'viaggio-in-tasca-v12';
 const FILE = ['./', 'css/stile.css', 'js/app.js', 'js/motore.js', 'js/richiesta.js', 'js/alloggi.js', 'data/luoghi.json', 'data/strade.json', 'data/live.json', 'data/parametri.json', 'manifest.webmanifest', 'fonts/overpass-latin-400-normal.woff2', 'fonts/overpass-latin-700-normal.woff2', 'fonts/overpass-latin-800-normal.woff2', 'icone/icona-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 // il dominio è condiviso con le altre app: si cancellano solo le proprie copie
