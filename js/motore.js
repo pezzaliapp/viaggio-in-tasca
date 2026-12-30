@@ -1,5 +1,5 @@
 // Motore di calcolo: funzioni pure, nessun accesso alla pagina o alla rete.
-export const NOMI_MEZZO = { auto: 'Auto', treno: 'Treno', aereo: 'Aereo' };
+export const NOMI_MEZZO = { auto: 'Auto', treno: 'Treno', aereo: 'Aereo', nave: 'Mezzi pubblici e nave' };
 export const TEMI = { m: 'Mare', g: 'Montagna', s: 'Neve e sci', c: 'Città', a: 'Arte e storia', n: 'Natura', t: 'Terme', e: 'Cibo e vino', f: 'Con bambini', r: 'Romantico', l: 'Lavoro e fiere' };
 
 // ---- date (sempre a mezzogiorno UTC: nessun salto con l'ora legale)
@@ -93,34 +93,38 @@ const somma = (a, f) => a.reduce((s, x) => s + f(x), 0);
 export const persone = q => q.adulti + q.bambini;
 export const zona = l => l.paese !== 'IT' ? 'europa' : l.terra === 'cont' ? 'italia' : 'isole';
 // Isole dove le auto dei visitatori non sbarcano o che la strada non raggiunge
-const SENZA_AUTO = ['CAPRI', 'TREM', 'TEN'];
+const SENZA_AUTO = ['CAPRI', 'TREM', 'TEN'], PAESI_SENZA_AUTO = ['Zermatt'];
+const SENZA_TRENI_ESTERI = ['GR', 'AL'];                     // nessun treno utile dall'estero
 const mareInMezzo = (a, b) => a.terra !== b.terra;
 const stretto = (a, b) => [a.terra, b.terra].sort().join() === 'SIC,cont';   // 3 km di mare: i km restano validi
 
 // Regola: ogni voce ha una fonte. Se la fonte non c'è, prezzo è null e la voce resta "da verificare".
 const voce = (nome, qta, prezzo, base, dove) => ({ voce: nome, qta, prezzo, base, dove });
 
-export function aeroportiVicini(rete, i, maxMin = 150) {
-  const n = rete.n;
-  return rete.aeroporti.map((a, k) => ({ ...a, min: rete.min(i, n + k) })).filter(a => a.min !== null && a.min <= maxMin)
-    .sort((x, y) => x.min - y.min).slice(0, 4);
+export function aeroportiVicini(rete, i) {
+  const tutti = rete.aeroporti.map((a, k) => ({ ...a, min: rete.min(i, rete.n + k) })).filter(a => a.min !== null).sort((x, y) => x.min - y.min);
+  const vicini = tutti.filter(a => a.min <= 150).slice(0, 4);                    // entro 2 ore e mezza di strada
+  return vicini.length ? vicini : tutti.filter(a => a.min <= 300).slice(0, 1);   // valli e isole: almeno il più vicino
 }
 export function opzioniViaggio(rete, live, par, i, j, q) {
   if (i === j) return [];
   const a = rete.mete[i], b = rete.mete[j], P = persone(q), km = rete.km(i, j), min = rete.min(i, j), mare = mareInMezzo(a, b), italia = a.paese === 'IT' && b.paese === 'IT', out = [];
-  if (km !== null && ![a.terra, b.terra].some(t => SENZA_AUTO.includes(t))) {
+  if (km !== null && ![a.terra, b.terra].some(t => SENZA_AUTO.includes(t)) && ![a.nome, b.nome].some(n => PAESI_SENZA_AUTO.includes(n))) {
     const righe = [], certi = !mare || stretto(a, b), ar = km * 2;
     if (q.tipo === 'lavoro' && q.rimborsoKm > 0 && certi) righe.push(voce(`Rimborso chilometrico, ${ar} km`, ar, q.rimborsoKm, 'La tua tariffa per i km di OpenStreetMap', 'strada'));
     else if (certi) {
       const p = q.carburante === 'elettrica' ? q.prezzoKwh : live.carburanti[q.carburante];
-      righe.push(voce(`${q.carburante === 'elettrica' ? 'Ricariche' : 'Carburante'}, ${ar} km`, 1, ar / 100 * q.consumo * p, `${q.carburante === 'elettrica' ? 'Il tuo prezzo' : 'Prezzo medio MIMIT'} per ${String(q.consumo).replace('.', ',')} ogni 100 km`, 'strada'));
+      righe.push(voce(`${q.carburante === 'elettrica' ? 'Ricariche' : 'Carburante'}, ${ar} km`, 1, ar / 100 * q.consumo * p, `${q.carburante === 'elettrica' ? 'Il tuo prezzo' : `Prezzo medio MIMIT del ${live.carburantiData.split('-').reverse().join('/')}`} per ${String(q.consumo).replace('.', ',')} ogni 100 km`, 'strada'));
     } else righe.push(voce('Carburante', 1, null, 'I km su strada dipendono dal traghetto scelto', 'strada'));
     if (italia && certi && ![a.terra, b.terra].every(t => t === 'SAR')) righe.push(voce('Pedaggi, al massimo', 1, Math.round(ar * par.pedaggio.euroKm * 10) / 10, 'Tariffa Autostrade 2026, come se fosse tutto a pagamento', 'strada'));
     else if (!(a.terra === 'SAR' && b.terra === 'SAR')) righe.push(voce(italia ? 'Pedaggi' : 'Pedaggi e vignette', 1, null, italia ? 'Dipendono dal porto scelto' : 'Ogni paese ha regole proprie', 'strada'));
     if (mare) righe.push(voce(b.terra === 'GB' || a.terra === 'GB' ? 'Traghetto o tunnel della Manica' : 'Traghetto', 1, null, 'Nessun listino pubblico unico: cambia per data e compagnia', 'nave'));
     out.push({ mezzo: 'auto', km, min, righe });
   }
-  if (a.treno && b.treno && (!mare || stretto(a, b))) out.push({ mezzo: 'treno', km: null, min: null, righe: [voce('Treno, andata e ritorno', P, null, 'Prezzo variabile: guarda l\'orario che ti serve', 'treno')] });
+  const treniEsteri = a.paese === b.paese || (km !== null && km <= 1500 && ![a.paese, b.paese].some(p => SENZA_TRENI_ESTERI.includes(p)));
+  if (a.treno && b.treno && treniEsteri && (!mare || stretto(a, b))) out.push({ mezzo: 'treno', km: null, min: null, righe: [voce('Treno, andata e ritorno', P, null, 'Prezzo variabile: guarda l\'orario che ti serve', 'treno')] });
+  if (mare && italia && !stretto(a, b) && ![a.terra, b.terra].includes('TEN')) out.push({ mezzo: 'nave', km: null, min: null, righe: [
+    voce('Mezzi pubblici fino al porto', P, null, 'Dipende dal porto e dall\'orario', 'mezzi'), voce('Traghetto o aliscafo, andata e ritorno', P, null, 'Nessun listino pubblico unico: cambia per data e compagnia', 'nave')] });
   const da = aeroportiVicini(rete, i), ad = aeroportiVicini(rete, j);
   if (da.length && ad.length && !da.some(x => ad.some(y => x.iata === y.iata)) && (mare || km > 400)) {
     const f = par.volo;
@@ -142,11 +146,11 @@ export function soggiorno(par, l, q) {
 }
 export function valuta(rete, live, par, i, j, q) {
   const l = rete.mete[j], S = soggiorno(par, l, q);
-  const opz = opzioniViaggio(rete, live, par, i, j, q).filter(o => q.mezzi.includes(o.mezzo));
+  const opz = opzioniViaggio(rete, live, par, i, j, q).filter(o => q.mezzi.includes(o.mezzo === 'nave' ? 'treno' : o.mezzo));
   for (const o of opz) { o.righe = [...o.righe, ...S]; o.totale = somma(o.righe, r => r.prezzo === null ? 0 : r.qta * r.prezzo); o.mancano = o.righe.filter(r => r.prezzo === null).map(r => r.voce); }
   // Regola di scelta: auto se si arriva in 6 ore senza traghetti, altrimenti aereo, poi treno, poi auto.
   const di = m => opz.find(o => o.mezzo === m), auto = di('auto');
-  const scelta = auto && auto.min <= 360 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? null;
+  const scelta = auto && auto.min <= 360 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? di('nave') ?? null;
   return { i: j, luogo: l, zona: zona(l), opzioni: opz, scelta };
 }
 const DATATI = ['CH', 'NO'];

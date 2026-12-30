@@ -87,3 +87,10 @@ test('le proposte mescolano mete vicine e lontane', () => {
   const r = M.proponi(rete, live, par, Q()).proposte, auto = r.filter(p => p.scelta.mezzo === 'auto');
   assert.ok(auto.some(p => p.scelta.min <= 120) && auto.some(p => p.scelta.min > 120)); assert.ok(r.some(p => p.scelta.mezzo === 'aereo' || p.scelta.min > 240));
 });
+test('da ogni grande città ogni meta ha almeno una soluzione', () => {
+  for (const da of ['Milano', 'Roma', 'Napoli', 'Bari', 'Palermo', 'Cagliari', 'Torino', 'Venezia']) rete.mete.slice(0, rete.n).forEach((l, j) => { if (j !== id(da)) assert.ok(M.valuta(rete, live, par, id(da), j, Q()).scelta, `${da} - ${l.nome}`); });
+});
+test('niente soluzioni impossibili', () => {
+  const mezzi = (a, b) => val(a, b).opzioni.map(o => o.mezzo);
+  assert.ok(!mezzi('Milano', 'Zermatt').includes('auto')); assert.ok(!mezzi('Roma', 'Atene').includes('treno')); assert.deepEqual(mezzi('Napoli', 'Capri'), ['nave']);
+});

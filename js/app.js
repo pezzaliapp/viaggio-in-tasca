@@ -73,36 +73,36 @@ function prepara(s) {
 const cerca = () => { esito = q.meta >= 0 ? { singola: M.valuta(rete, live, parametri, q.origine, q.meta, q) } : M.proponi(rete, live, parametri, q); };
 
 // ---------- ricerca
-const campoLuogo = (nome, etichetta, valore, aiuto) => `<div class="luogo"><label for="c-${nome}">${etichetta}</label><input id="c-${nome}" name="${nome}" value="${esc(valore)}" placeholder="${aiuto}" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="l-${nome}" aria-autocomplete="list"><ul id="l-${nome}" role="listbox" hidden></ul></div>`;
+const campoLuogo = (nome, etichetta, valore, aiuto) => `<div class="luogo"><label for="c-${nome}">${etichetta}</label><input id="c-${nome}" name="${nome}" value="${esc(valore)}" placeholder="${aiuto}" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="l-${nome}" aria-autocomplete="list"><div class="tendina" hidden><ul id="l-${nome}" role="listbox" aria-label="${etichetta}"></ul><div class="osm" role="status"></div></div></div>`;
 const scelti = {};                                             // ciò che la persona ha scelto dall'elenco, per campo
 function attivaCampo(f, nome) {
-  const c = f[nome], ul = $(`#l-${nome}`); let voci = [], att = -1, giro = 0;
-  const chiudi = () => { ul.hidden = true; c.setAttribute('aria-expanded', 'false'); c.removeAttribute('aria-activedescendant'); att = -1; };
+  const c = f[nome], ul = $(`#l-${nome}`), tenda = ul.parentElement, coda0 = ul.nextElementSibling; let voci = [], att = -1, giro = 0;
+  const chiudi = () => { tenda.hidden = true; c.setAttribute('aria-expanded', 'false'); c.removeAttribute('aria-activedescendant'); att = -1; };
   const scegli = v => { scelti[nome] = v; c.value = v.nome; chiudi(); f.dispatchEvent(new Event('change')); };
   const mostra = (lista, coda = '') => { voci = lista; att = -1;
-    ul.innerHTML = lista.map((v, k) => `<li role="option" id="o-${nome}-${k}" data-k="${k}" aria-selected="false"><b>${esc(v.nome)}</b> <span>${esc(v.dettaglio ? v.dettaglio.split(',').slice(1).join(',').trim() : v.i !== undefined && v.frase ? `${v.regione}. ${v.frase}` : v.regione + (v.paese === 'IT' ? '' : ''))}</span></li>`).join('') + coda;
-    ul.hidden = !ul.innerHTML; c.setAttribute('aria-expanded', String(!ul.hidden)); };
+    ul.innerHTML = lista.map((v, k) => `<li role="option" id="o-${nome}-${k}" data-k="${k}" aria-selected="false"><b>${esc(v.nome)}</b> <span>${esc(v.dettaglio ? v.dettaglio.split(',').slice(1).join(',').trim() : v.i !== undefined && v.frase ? `${v.regione}. ${v.frase}` : v.regione + (v.paese === 'IT' ? '' : ''))}</span></li>`).join(''); coda0.innerHTML = coda; ul.hidden = !lista.length;
+    tenda.hidden = !lista.length && !coda; c.setAttribute('aria-expanded', String(!tenda.hidden)); };
   const cercaQui = async () => {
     const t = c.value.trim(), g = ++giro; if (M.semplice(t).length < 2) return chiudi();
-    const osm = `<li class="osm"><button type="button" data-osm>Non c'è? Cerca "${esc(t)}" su OpenStreetMap</button></li>`;
-    if (!elenco) { mostra(M.cercaNome(rete, [], t), '<li class="osm">Carico tutte le località…</li>'); try { await localita(); } catch { if (g === giro) mostra(M.cercaNome(rete, [], t), osm); return; } }
+    const osm = `<button type="button" data-osm>Non c'è? Cerca "${esc(t)}" su OpenStreetMap</button>`;
+    if (!elenco) { mostra(M.cercaNome(rete, [], t), 'Carico tutte le località…'); try { await localita(); } catch { if (g === giro) mostra(M.cercaNome(rete, [], t), osm); return; } }
     if (g === giro) mostra(M.cercaNome(rete, elenco, t), osm);
   };
   c.addEventListener('focus', () => { localita().catch(() => {}); if (scelti[nome] || c.value) c.select(); });
   c.addEventListener('input', () => { scelti[nome] = null; cercaQui(); });
   c.addEventListener('keydown', e => {
-    if (ul.hidden) return;
+    if (tenda.hidden) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!voci.length) return; att = (att + (e.key === 'ArrowDown' ? 1 : -1) + voci.length) % voci.length; $$('[role=option]', ul).forEach((l, k) => l.setAttribute('aria-selected', String(k === att))); c.setAttribute('aria-activedescendant', `o-${nome}-${att}`); $(`#o-${nome}-${att}`).scrollIntoView({ block: 'nearest' }); }
     else if (e.key === 'Enter' && voci.length) { e.preventDefault(); scegli(voci[Math.max(0, att)]); }
     else if (e.key === 'Escape') chiudi();
   });
-  ul.addEventListener('pointerdown', e => e.preventDefault());  // il campo non perde il fuoco prima del tocco
-  ul.addEventListener('click', async e => {
+  tenda.addEventListener('pointerdown', e => e.preventDefault());  // il campo non perde il fuoco prima del tocco
+  tenda.addEventListener('click', async e => {
     const li = e.target.closest('[data-k]'); if (li) return scegli(voci[li.dataset.k]);
     if (!e.target.closest('[data-osm]')) return;
-    const g = ++giro; mostra([], '<li class="osm">Cerco su OpenStreetMap…</li>');
-    try { const v = await cercaOSM(c.value.trim()); if (g === giro) mostra(v, v.length ? '' : '<li class="osm">Nessun risultato. Controlla come è scritto o usa il comune più vicino.</li>'); }
-    catch { if (g === giro) mostra([], '<li class="osm">OpenStreetMap non risponde. Riprova o usa il comune più vicino.</li>'); }
+    const g = ++giro; mostra([], 'Cerco su OpenStreetMap…');
+    try { const v = await cercaOSM(c.value.trim()); if (g === giro) mostra(v, v.length ? '' : 'Nessun risultato. Controlla come è scritto o usa il comune più vicino.'); }
+    catch { if (g === giro) mostra([], 'OpenStreetMap non risponde. Riprova o usa il comune più vicino.'); }
   });
   c.addEventListener('blur', () => setTimeout(() => { if (!f.contains(document.activeElement) || document.activeElement !== c) chiudi(); }, 150));
 }
@@ -135,7 +135,7 @@ function vistaCerca() {
     <details class="altro"><summary>I tuoi prezzi, mezzi e auto</summary><div>
       <p class="tenue">Senza le tue cifre uso i massimali di spesa ufficiali della UE: ti danno un tetto prudente, di solito si può spendere meno.</p>
       <div class="coppia"><label>Camera a notte, €<input type="number" inputmode="decimal" min="0" step="any" name="camera" value="${q.camera || ''}" placeholder="UE"></label><label>Al giorno a testa, €<input type="number" inputmode="decimal" min="0" step="any" name="giorno" value="${q.giorno || ''}" placeholder="UE"></label></div>
-      <fieldset><legend>Mezzi ammessi</legend><div class="scelte">${spunte('mezzi', Object.entries(M.NOMI_MEZZO), q.mezzi)}</div></fieldset>
+      <fieldset><legend>Mezzi ammessi</legend><div class="scelte">${spunte('mezzi', [['auto', 'Auto'], ['treno', 'Treno, bus e nave'], ['aereo', 'Aereo']], q.mezzi)}</div></fieldset>
       <label class="spunta"><input type="checkbox" name="bagaglio"${q.bagaglio ? ' checked' : ''}>In aereo aggiungi bagaglio e servizi</label>
       <label>Alimentazione dell'auto<select name="carburante">${[['benzina', `Benzina, ${num(c.benzina)} €/l`], ['diesel', `Gasolio, ${num(c.diesel)} €/l`], ['gpl', `GPL, ${num(c.gpl)} €/l`], ['metano', `Metano, ${num(c.metano)} €/kg`], ['elettrica', 'Elettrica']].map(([v, t]) => `<option value="${v}"${q.carburante === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
       <label>Consumo ogni 100 km (litri, kg o kWh)<input type="number" inputmode="decimal" step="any" min="1" max="40" name="consumo" value="${q.consumo}"></label>
@@ -179,8 +179,8 @@ async function leggiModulo(f) {
   try { await preparaPercorsi(); } catch { q = prima; avvisa('Non riesco a scaricare i percorsi stradali. Controlla la connessione e riprova fra poco.'); return false; }
   memoria.scrivi('ricerca2', q); sceltaFatta = {}; cerca(); return true;
 }
-const breve = v => v.replace(/, andata e ritorno/, '').replace('Collegamenti con gli aeroporti', 'aeroporti').replace('Pedaggi e vignette', 'pedaggi').replace('Skipass e noleggio sci', 'skipass e sci').toLowerCase();
-const freccia = v => `<li><a class="freccia ${v.zona}" href="#luogo-${v.i}"><b>${esc(v.luogo.nome)}</b><span class="euro">${circa(v.scelta.totale)}</span><small>${M.NOMI_MEZZO[v.scelta.mezzo]}${v.scelta.mancano.length ? `, più ${esc(v.scelta.mancano.map(breve).join(', '))}` : ''}</small><small>${v.scelta.min ? ore(v.scelta.min / 60) : ''}</small></a></li>`;
+const breve = v => v.replace(/, andata e ritorno/, '').replace('Collegamenti con gli aeroporti', 'aeroporti').replace('Mezzi pubblici fino al porto', 'mezzi fino al porto').replace('Pedaggi e vignette', 'pedaggi').replace('Skipass e noleggio sci', 'skipass e sci').toLowerCase();
+const freccia = v => `<li><a class="freccia ${v.zona}" href="#luogo-${v.i}"><b>${esc(v.luogo.nome)}</b><span class="euro">${circa(v.scelta.totale)}</span><small>${M.NOMI_MEZZO[v.scelta.mezzo]}${v.scelta.mancano.length ? `, più ${esc(v.scelta.mancano.map(breve).join(', '))}` : ''}${v.scelta.mezzo !== 'treno' && v.opzioni.some(o => o.mezzo === 'treno') ? '. Anche in treno' : ''}</small><small>${v.scelta.min ? ore(v.scelta.min / 60) : ''}</small></a></li>`;
 function mostraRisultati() {
   const r = $('#risultati'), chi = `${periodo(q)}, ${q.adulti + q.bambini === 1 ? '1 persona' : `${q.adulti + q.bambini} persone`}`;
   if (esito.singola) {
@@ -240,8 +240,9 @@ function vistaLuogo(i) {
     const p = { titolo: `${q.origineNome} - ${l.nome}`, data: oggi(), periodo: periodo(q), persone: M.persone(q), come: `${M.NOMI_MEZZO[o.mezzo]}${o.mezzo === 'auto' ? `, ${come(o)}` : ''}`, righe: conCollegamenti(l, o) };
     $('#conti').innerHTML = `
     <section class="blocco"><h2>Il tuo preventivo</h2>${tabella(p)}
-      <p class="tenue">Sotto ogni voce c'è la fonte della cifra. Medie e massimali non sono il prezzo del tuo viaggio: quello vero è nei collegamenti.${feste(q) ? ' Fra Natale e l\'Epifania gli alloggi possono costare più del massimale e chiedere un numero minimo di notti.' : ''}${l.temi.includes('g') && inverno(q) ? ' In inverno servono gomme invernali o catene dove è segnalato l\'obbligo.' : ''}${o.mezzo === 'aereo' ? ' Controlla che un volo ci sia nelle tue date.' : ''}${estero && o.mezzo === 'auto' ? ' Per il carburante all\'estero uso il prezzo medio italiano.' : ''}${cambio && live.cambi[cambio] ? ` Un euro vale ${num(+live.cambi[cambio].toFixed(3))} ${cambio} (BCE, ${dt(live.cambiData)}).` : ''}</p>
+      <p class="tenue">Sotto ogni voce c'è la fonte della cifra. Medie e massimali non sono il prezzo del tuo viaggio: quello vero è nei collegamenti. Non comprende imposta di soggiorno${o.mezzo === 'auto' ? ', parcheggio e accesso alle ZTL' : ''}.${feste(q) ? ' Fra Natale e l\'Epifania gli alloggi possono costare più del massimale e chiedere un numero minimo di notti.' : ''}${l.temi.includes('g') && inverno(q) ? ' In inverno servono gomme invernali o catene dove è segnalato l\'obbligo.' : ''}${o.mezzo === 'aereo' ? ' Controlla che un volo ci sia nelle tue date.' : ''}${estero && o.mezzo === 'auto' ? ' Per il carburante all\'estero uso il prezzo medio italiano.' : ''}${cambio && live.cambi[cambio] ? ` Un euro vale ${num(+live.cambi[cambio].toFixed(3))} ${cambio} (BCE, ${dt(live.cambiData)}).` : ''}</p>
       <div class="tasti"><button class="primo" id="tieni">Salva il preventivo</button><button id="stampa">Scarica il PDF</button><button id="condividi">Condividi</button></div></section>
+    ${estero ? '<section class="blocco"><h2>Prima di partire</h2><p>Documenti, sanità e sicurezza cambiano per paese: controlla la scheda aggiornata su <a href="https://www.viaggiaresicuri.it/" target="_blank" rel="noopener noreferrer">Viaggiare Sicuri</a>, il sito della Farnesina.</p></section>' : ''}
     ${q.tipo === 'lavoro' ? `<section class="blocco"><h2>Trasferta: limiti fiscali</h2><table class="conti"><tbody>
       ${['Indennità esente al giorno, senza altri rimborsi', 'con vitto o alloggio rimborsato', 'con vitto e alloggio rimborsati'].map((t, k) => `<tr><td>${t}</td><td>${eur(M.diaria(parametri, estero, k), 2)}</td></tr>`).join('')}
       <tr><td>Vitto e alloggio deducibili al giorno</td><td>${eur(parametri.trasferta.deducibilita[estero ? 'estero' : 'italia'], 2)}</td></tr></tbody></table>
@@ -272,8 +273,8 @@ async function meteo(l) {
 // ---------- preventivi
 const salva = () => { const ok = memoria.scrivi('preventivi', preventivi); if (!ok) avvisa('Memoria del browser non disponibile: scarica il PDF prima di uscire'); return ok; };
 function vistaSalvati() {
-  vista.innerHTML = `<h2>I tuoi preventivi</h2>${preventivi.length ? `<ul class="elenco">${preventivi.map(p => `<li><a href="#preventivo-${esc(p.id)}"><b>${esc(p.titolo)}</b><br><span class="tenue">${esc(p.periodo)}, ${esc(p.come)}, ${totale(p)}</span></a><button data-via="${esc(p.id)}" aria-label="Elimina ${esc(p.titolo)}">Elimina</button></li>`).join('')}</ul>` : '<p class="nota">Nessun preventivo salvato. Scegli una meta e tocca "Salva il preventivo".</p>'}
-  <div class="tasti"><button id="esporta"${preventivi.length ? '' : ' disabled'}>Salva una copia</button><button id="importa">Ripristina una copia</button><input id="file" type="file" accept="application/json,.json" hidden></div>
+  vista.innerHTML = `<h1>I tuoi preventivi</h1>${preventivi.length ? `<ul class="elenco">${preventivi.map(p => `<li><a href="#preventivo-${esc(p.id)}"><b>${esc(p.titolo)}</b><br><span class="tenue">${esc(p.periodo)}, ${esc(p.come)}, ${totale(p)}</span></a><button data-via="${esc(p.id)}" aria-label="Elimina ${esc(p.titolo)}">Elimina</button></li>`).join('')}</ul>` : '<p class="nota">Nessun preventivo salvato. Scegli una meta e tocca "Salva il preventivo".</p>'}
+  <div class="tasti"><button id="esporta"${preventivi.length ? '' : ' disabled'}>Salva una copia</button><button id="importa">Ripristina una copia</button><input id="file" type="file" aria-label="File con la copia dei preventivi" accept="application/json,.json" hidden></div>
   <p class="tenue blocco">I preventivi restano solo in questo browser. Salva una copia se cambi telefono o cancelli i dati di navigazione.</p>`;
   $$('[data-via]').forEach(b => b.onclick = () => { const p = preventivi.find(x => x.id === b.dataset.via); if (confirm(`Eliminare il preventivo ${p.titolo}?`)) { preventivi = preventivi.filter(x => x !== p); salva(); vistaSalvati(); } });
   $('#esporta').onclick = () => { const u = URL.createObjectURL(new Blob([JSON.stringify({ app: 'viaggio-in-tasca', preventivi }, null, 1)], { type: 'application/json' })); const a = Object.assign(document.createElement('a'), { href: u, download: `preventivi-${oggi()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
@@ -290,7 +291,7 @@ function vistaPreventivo(id) {
   const p = preventivi.find(x => x.id === id); if (!p) { location.replace('#salvati'); return; }
   vista.innerHTML = `
   <p><a href="#salvati">Tutti i preventivi</a></p>
-  <h2>${esc(p.titolo)}</h2><p class="tenue">${esc(p.periodo)}, ${gente(p.persone)}. ${esc(p.come)}. Calcolato il ${dt(p.data, lungo)}.</p>
+  <h1>${esc(p.titolo)}</h1><p class="tenue">${esc(p.periodo)}, ${gente(p.persone)}. ${esc(p.come)}. Calcolato il ${dt(p.data, lungo)}.</p>
   <div class="blocco" id="tabella"></div>
   <div class="tasti"><button class="primo" id="stampa">Scarica il PDF</button><button id="condividi">Condividi</button></div>
   <details class="altro blocco"><summary>Hai trovato i prezzi reali? Aggiorna il totale</summary><form id="reali" novalidate>${p.righe.map((r, k) => `<label>${esc(r.voce)}, totale in euro<input type="number" inputmode="decimal" min="0" step="any" data-k="${k}" value="${r.reale ? +(r.qta * r.prezzo).toFixed(2) : ''}" placeholder="${r.prezzo === null ? 'Da verificare' : esc(circa((r.stima ?? r.prezzo) * r.qta))}"></label>`).join('')}</form></details>
@@ -305,18 +306,18 @@ function vistaPreventivo(id) {
 }
 function vistaInfo() {
   const F = parametri, fonte = (x, t) => `<li>${t}: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>.${x.nota ? ` ${esc(x.nota)}` : ''}</li>`;
-  vista.innerHTML = `<div class="testo"><h2>Da dove vengono le cifre</h2>
+  vista.innerHTML = `<div class="testo"><h1>Da dove vengono le cifre</h1>
   <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per treni, traghetti e skipass, l'app scrive "da verificare" e ti porta al sito giusto.</p>
-  <h3>Si aggiornano ogni mattina</h3>
+  <h2>Si aggiornano ogni mattina</h2>
   <ul><li>Carburanti: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti" target="_blank" rel="noopener">open data MIMIT</a>, licenza IODL 2.0, media nazionale calcolata dall'app. Dato del ${dt(live.carburantiData, lungo)}: benzina ${num(live.carburanti.benzina)} €/l, gasolio ${num(live.carburanti.diesel)} €/l.</li>
   <li>Cambi: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">Banca centrale europea</a>, dato del ${dt(live.cambiData, lungo)}.</li></ul>
-  <h3>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h3>
+  <h2>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h2>
   <ul>${fonte(F.missioni, 'Alloggio e spese giornaliere nella UE')}${fonte(F.missioniExtraUE, 'Alloggio e spese giornaliere fuori dalla UE')}${fonte(F.volo, 'Volo')}${fonte(F.pedaggio, `Pedaggi in Italia, ${num(F.pedaggio.euroKm * 100)} € ogni 100 km dal ${dt(F.pedaggio.dal, lungo)}`)}${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
-  <h3>Mappe e meteo</h3>
+  <h2>Mappe e meteo</h2>
   <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
-  <h3>Come sceglie le mete</h3>
+  <h2>Come sceglie le mete</h2>
   <p>Mostra quelle che stanno nel budget, mescolando Italia, isole ed Europa, vicine e lontane, scelte in base ai tuoi interessi e a quante voci restano da verificare. L'elenco va dalla meno cara. Propone l'auto se si arriva in 6 ore senza traghetti, altrimenti l'aereo. Svizzera e Norvegia hanno massimali troppo vecchi: compaiono fra le proposte solo se scrivi i tuoi prezzi, ma puoi sempre sceglierle in "Vado a". Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Puoi scrivere tu qualsiasi località di 24 paesi europei. Le ${rete.n} mete che propone da sola, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
-  <h3>Costi e dati personali</h3>
+  <h2>Costi e dati personali</h2>
   <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche e preventivi restano in questo browser. Per il meteo invia a Open-Meteo le coordinate della meta. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
   <p>Un progetto <a href="https://alessandropezzali.it/">PezzaliAPP</a> di Alessandro Pezzali.</p></div>`;
 }
