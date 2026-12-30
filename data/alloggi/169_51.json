@@ -8,10 +8,12 @@
 ["Cottage \"Il Nocciolo\"","appartamento",0,0,"","","https://cottage-il-nocciolo.business.site/",423333,129619],
 ["Hotel Le Vigne","hotel",0,0,"","+39 0746 707077","",424086,127706],
 ["Hotel Sporting Tre Cime Terminillo","hotel",0,0,"","+39 3392549128","https://www.hoteltrecime.it/",424520,129885],
-["Hotel Togo","hotel",0,0,"","+39 3701609691","https://www.hoteltogopalace.com",424585,129767],
+["Hotel Togo","hotel",0,0,"","+39 3701609691","https://www.hoteltogopalace.com",424584,129767],
 ["Hotel Valentino","hotel",0,0,"","+39 0746 220247","",424342,129098],
 ["I Casali di G","pensione",0,0,"","","https://www.icasalidig.it/",422920,129637],
 ["Il Picchio Verde","hotel",0,0,"","+39 040 942 7426","http://www.bebilpicchioverde.com/",423812,129456],
 ["L'Angelo Pellegrino","appartamento",0,0,"","+39 328 571 3140","",424011,128630],
-["Locanda Bellarmino","gasthof",0,0,"","+39 347 4898868","",424095,127660],
-["Tularù","agriturismo",0,0,"info@tularu.it","+39 347 1077789","http://www.tularu.it",423669,129398]]
+["Locanda Bellarmino","gasthof",0,0,"","+39 347 4898868","https://www.locandabellarmino.com",424095,127660],
+["Rifugio Massimo Rinaldi","rifugio",0,0,"info@cairieti.it","+39 328 6786518","https://cairieti.it/",424674,129900],
+["Ski Caravan Club","campeggio",0,0,"campingterminillo@gmail.com","+39 333 491 7655","https://www.skicaravan.com/",424568,129621],
+["Tularù","agriturismo",0,0,"info@tularu.it","+39 347 1077789","http://www.tularu.it",423669,129397]]

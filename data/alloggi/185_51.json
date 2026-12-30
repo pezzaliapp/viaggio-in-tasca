@@ -1,6 +1,9 @@
 [["A Due Passi","pensione",0,0,"aduepassi.fvg@libero.it","","",464806,128669],
 ["Al Fogolar Rooms & Osteria","hotel",0,0,"","","https://www.alfogolar.it/",463884,129913],
 ["Al Quadrifoglio","pensione",0,0,"","","https://www.alquadrifoglio.com/albergo/",463879,129927],
+["Albergo Al Pura","hotel",2,0,"","+39 0433 811168","https://www.albergoalpura.it",464147,127668],
+["Albergo dal Cortesan","hotel",2,0,"","+39 0433 811090","",464164,127910],
+["Albergo ristorante Alla frasca verde","hotel",2,0,"frascaverde@libero.it","+39 0433 74122","http://www.frascaverde.com",464232,129323],
 ["Alla Pagoda","hotel",0,0,"","+39 0433 746170","",464201,128727],
 ["B&B Ai Pellegrini","bb",0,0,"","+39 347 525 1177","",464156,129231],
 ["B&B La Gerla Blu","bb",0,0,"","","https://www.lagerlablu.it",463885,129924],
@@ -9,4 +12,8 @@
 ["Casa Saveri - locazione turistica - CIN IT030047C2TW89X773","appartamento",0,0,"casa.saveri@gmail.com","+390433060025","https://www.casasaveri.it/",464316,129454],
 ["Casa Vacanze il Bearč","appartamento",0,0,"dario.rovedo@gmail.com","+39 329 945 1083","https://www.ilbearc.com",464184,128356],
 ["Casa Vanda","appartamento",0,0,"","","https://albergodiffusosocchieve.it/",464075,128470],
-["Meublé Pa' Krhaizar","hotel",2,0,"","+39 0433 86165","http://www.pakrhaizar-sauris.it",464563,127513]]
+["Hotel Aplis","hotel",3,0,"","+39 0433 619008","http://www.hotelaplisovaro.it",464917,128621],
+["Meublé Pa' Krhaizar","hotel",2,0,"","+39 0433 86165","http://www.pakrhaizar-sauris.it",464563,127512],
+["Peak Area Picnic Sosta camper","campeggio",0,0,"info@picnicpozzesmeraldine.com","+39 3911719581","https://www.picnicpozzesmeraldine.com/",463013,127807],
+["Rifugio Fornas","rifugio",0,0,"mail@rifugiofornas.com","+39 0433 565507","https://rifugiofornas.com/",464455,129799],
+["Zoncolan Camping Caravan","campeggio",2,0,"info@zoncolancampingcaravan.it","+39 352 058 9444","https://zoncolancampingcaravan.it/",464871,128707]]

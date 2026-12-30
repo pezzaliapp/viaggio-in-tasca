@@ -6,8 +6,10 @@
 ["Hotel Beltramonto","hotel",0,0,"info@beltramontohotel.it","+39 0565 908027","http://www.beltramontohotel.it/",427923,101188],
 ["Hotel Delfino","hotel",0,0,"","+390565907455","https://www.hoteldelfino-elba.com/",427871,102444],
 ["Hotel Eden Park","hotel",0,0,"info@hoteledenpark.it","+39 0565 976285","https://www.hoteledenpark.it",427569,102247],
+["Hotel Il Perseo","hotel",3,0,"info@htperseo.it","+39 0565 906010","https://www.htperseo.it/",427591,101134],
 ["Hotel Lilly","hotel",3,0,"info@lillyhotel.it","+39 0565 976026","https://www.lillyhotel.it",427507,102378],
 ["Le Sprizze Mare","pensione",0,0,"","+39 0565915618","",427918,102206],
 ["Marina Garden Hotel","hotel",3,0,"","","https://marinagardenhotel.it/",428048,101982],
 ["Villa Ontanelli","appartamento",0,0,"villaontanelli@gmail.com","+393534695633","https://villaontanelli.it/",428022,101934],
-["Villa Rita","hotel",3,0,"info@villarita.it","+39 0565 908095","https://www.villarita.it/",427859,101122]]
+["Villa Rita","hotel",3,0,"info@villarita.it","+39 0565 908095","https://www.villarita.it/",427859,101122],
+["Ville degli Ulivi","campeggio",0,0,"info@villedegliulivi.it","+390565976098","https://villedegliulivi.it/",427515,102470]]
