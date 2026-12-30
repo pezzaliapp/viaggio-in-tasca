@@ -1,6 +1,6 @@
 # nome|paese|regione|lat|lon|terra|temi|stazione (1 se presente nell'archivio trainline-eu/stations)|frase
 # Coordinate confrontate con GeoNames. Temi e frasi sono scelte redazionali, non dati.
-# temi: m mare g montagna c città a arte n natura t terme e cibo f famiglie r romantico l lavoro
+# temi: m mare g montagna c città a arte n natura t terme e cibo f famiglie r romantico l lavoro s neve e sci
 Milano|IT|Lombardia|45.464|9.190|cont|c,a,e,l|1|Duomo, Navigli e fiere internazionali
 Torino|IT|Piemonte|45.070|7.687|cont|c,a,e,l,f|1|Portici, Museo Egizio e caffè storici
 Genova|IT|Liguria|44.406|8.934|cont|c,a,m,f,e,l|1|Caruggi, palazzi dei Rolli e l'Acquario
@@ -38,7 +38,7 @@ Lecce|IT|Puglia|40.352|18.174|cont|a,c,m,e|1|Barocco leccese al centro del Salen
 Vieste|IT|Puglia|41.882|16.177|cont|m,n,f|0|Falesie del Gargano e Foresta Umbra
 L'Aquila|IT|Abruzzo|42.350|13.400|cont|a,g,n|1|Centro ricostruito ai piedi del Gran Sasso
 Pescara|IT|Abruzzo|42.462|14.214|cont|m,f,l|1|Lunga spiaggia cittadina e costa dei trabocchi
-Pescasseroli|IT|Abruzzo|41.806|13.789|cont|g,n,f|0|Cuore del Parco Nazionale d'Abruzzo
+Pescasseroli|IT|Abruzzo|41.806|13.789|cont|g,n,f,s|0|Cuore del Parco Nazionale d'Abruzzo
 Termoli|IT|Molise|42.003|14.995|cont|m|1|Borgo antico sul mare e imbarco per le Tremiti
 Tropea|IT|Calabria|38.677|15.898|cont|m,r|1|Sabbia chiara sotto la rupe
 Reggio Calabria|IT|Calabria|38.111|15.650|cont|a,m|1|Bronzi di Riace e lungomare sullo Stretto
@@ -47,15 +47,15 @@ Udine|IT|Friuli-Venezia Giulia|46.064|13.235|cont|c,e,l|1|Osterie, Tiepolo e vin
 Trento|IT|Trentino-Alto Adige|46.067|11.121|cont|c,g,f,n|1|MUSE, castello e montagne intorno
 Bolzano|IT|Trentino-Alto Adige|46.498|11.354|cont|c,g,n,l|1|Ötzi, mercatini e funivie dal centro
 Merano|IT|Trentino-Alto Adige|46.671|11.159|cont|t,g,n,r|1|Terme in città e giardini di Trauttmansdorff
-Cortina d'Ampezzo|IT|Veneto|46.537|12.136|cont|g,n,r|0|Le Dolomiti ampezzane, sci e ferrate
-Livigno|IT|Lombardia|46.538|10.136|cont|g,f|0|Sci in alta quota e zona extradoganale
+Cortina d'Ampezzo|IT|Veneto|46.537|12.136|cont|g,n,r,s|0|Le Dolomiti ampezzane, sci e ferrate
+Livigno|IT|Lombardia|46.538|10.136|cont|g,f,s|0|Sci in alta quota e zona extradoganale
 Riva del Garda|IT|Trentino-Alto Adige|45.886|10.841|cont|n,f,m|0|Vento, vele e pareti a picco sul lago
 Bergamo|IT|Lombardia|45.698|9.677|cont|c,a,e,l|1|Città Alta dentro le mura veneziane
 Como|IT|Lombardia|45.808|9.085|cont|n,r,c|1|Ville e battelli sul lago
 Mantova|IT|Lombardia|45.156|10.791|cont|a,c,e|1|Palazzo Te, Palazzo Ducale e tre laghi
-Bormio|IT|Lombardia|46.468|10.371|cont|g,t|0|Sci, passo dello Stelvio e terme
+Bormio|IT|Lombardia|46.468|10.371|cont|g,t,s|0|Sci, passo dello Stelvio e terme
 Aosta|IT|Valle d'Aosta|45.737|7.320|cont|g,a,n|1|Città romana fra le Alpi
-Courmayeur|IT|Valle d'Aosta|45.791|6.971|cont|g,r|0|Ai piedi del Monte Bianco
+Courmayeur|IT|Valle d'Aosta|45.791|6.971|cont|g,r,s|0|Ai piedi del Monte Bianco
 Alba|IT|Piemonte|44.700|8.035|cont|e,r|1|Langhe, tartufo bianco e grandi rossi
 Stresa|IT|Piemonte|45.884|8.535|cont|n,r|1|Isole Borromee sul Lago Maggiore
 La Spezia|IT|Liguria|44.107|9.828|cont|m,n|1|La porta delle Cinque Terre
@@ -112,7 +112,7 @@ Hannover|DE|Germania|52.376|9.732|cont|c,l|1|Grandi fiere e giardini di Herrenha
 Norimberga|DE|Germania|49.452|11.077|cont|c,a,l|1|Castello imperiale e mercatino storico
 Vienna|AT|Austria|48.208|16.373|cont|c,a,r,l,f|1|Palazzi imperiali, musica e caffè
 Salisburgo|AT|Austria|47.810|13.055|cont|c,a,g,r|1|Mozart, fortezza e laghi alpini
-Innsbruck|AT|Austria|47.269|11.404|cont|c,g,n|1|Funivia dal centro alle creste
+Innsbruck|AT|Austria|47.269|11.404|cont|c,g,n,s|1|Funivia dal centro alle creste
 Zurigo|CH|Svizzera|47.377|8.542|cont|c,l,n|1|Lago, musei e sedi internazionali
 Lugano|CH|Svizzera|46.004|8.951|cont|n,c,l|1|Lago, funicolari e parchi
 Ginevra|CH|Svizzera|46.204|6.143|cont|c,l,n|1|Organizzazioni internazionali sul Lemano
@@ -135,3 +135,19 @@ Malta (La Valletta)|MT|Malta|35.899|14.514|MALTA|m,a,c|0|Cavalieri, bastioni e a
 Bucarest|RO|Romania|44.427|26.103|cont|c,l|1|Architettura Belle Époque e parchi
 Sofia|BG|Bulgaria|42.698|23.322|cont|c,g|1|Rovine romane sotto il monte Vitosha
 Tirana|AL|Albania|41.328|19.819|cont|c,n|0|Capitale fra il mare e le montagne
+Madonna di Campiglio|IT|Trentino-Alto Adige|46.230|10.827|cont|g,s,n|0|Piste fra le Dolomiti di Brenta e l'Adamello
+Canazei|IT|Trentino-Alto Adige|46.477|11.771|cont|g,s,n,f|0|Val di Fassa, ai piedi del Sella e della Marmolada
+Ortisei|IT|Trentino-Alto Adige|46.574|11.672|cont|g,s,n,f|0|Val Gardena, Seceda e Alpe di Siusi
+San Martino di Castrozza|IT|Trentino-Alto Adige|46.262|11.802|cont|g,s,n|0|Sotto le Pale di San Martino
+Ponte di Legno|IT|Lombardia|46.259|10.510|cont|g,s,f|0|Alta Val Camonica, collegata al Passo del Tonale
+Breuil-Cervinia|IT|Valle d'Aosta|45.936|7.631|cont|g,s|0|Piste ai piedi del Cervino
+La Thuile|IT|Valle d'Aosta|45.715|6.950|cont|g,s,n|0|Comprensorio collegato con La Rosière, in Francia
+Sestriere|IT|Piemonte|44.958|6.879|cont|g,s,f|0|Nel comprensorio della Vialattea
+Bardonecchia|IT|Piemonte|45.078|6.704|cont|g,s,f|1|Sci in Val di Susa, con la stazione in paese
+Limone Piemonte|IT|Piemonte|44.202|7.576|cont|g,s,f|1|Alpi Marittime, nella Riserva Bianca
+Abetone|IT|Toscana|44.146|10.664|cont|g,s,n|0|Sci sull'Appennino tosco-emiliano
+Roccaraso|IT|Abruzzo|41.847|14.079|cont|g,s,f|0|Sci sull'Appennino abruzzese
+Tarvisio|IT|Friuli-Venezia Giulia|46.505|13.578|cont|g,s,n|1|Foreste e piste al confine con Austria e Slovenia
+Chamonix|FR|Francia|45.924|6.869|cont|g,s,n|1|Ai piedi del Monte Bianco, con l'Aiguille du Midi
+Kitzbühel|AT|Austria|47.446|12.392|cont|g,s,c|1|Centro storico e la pista Streif
+St. Moritz|CH|Svizzera|46.498|9.839|cont|g,s,n|1|Alta Engadina, fra laghi e piste

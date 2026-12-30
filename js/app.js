@@ -22,7 +22,7 @@ const luoghi = () => rete.mete.map((l, i) => ({ l, i })).sort((a, b) => a.l.nome
 
 function ricercaIniziale() {
   const o = M.occasioni(oggi())[0], base = {
-    tipo: 'vacanza', origineNome: 'Milano', metaNome: '', da: o.da, a: o.a, adulti: 2, bambini: 0, budget: 1000, temi: [], camera: 0, giorno: 0,
+    tipo: 'vacanza', origineNome: 'Milano', metaNome: '', da: o.da, a: o.a, adulti: 2, bambini: 0, budget: 1500, temi: [], camera: 0, giorno: 0,
     zone: ['italia', 'isole', 'europa'], mezzi: ['auto', 'treno', 'aereo'], consumo: parametri.consumi.benzina, carburante: 'benzina', prezzoKwh: 0, rimborsoKm: 0, bagaglio: false };
   const s = { ...base, ...memoria.leggi('ricerca2', {}) };
   if (!(s.da > oggi()) || !(s.a >= s.da)) { s.da = o.da; s.a = o.a; }   // date passate: si riparte dalla prossima occasione
@@ -92,8 +92,8 @@ function leggiModulo(f) {
   q = prepara({ tipo: v.get('tipo'), origineNome: v.get('origineNome'), metaNome: v.get('metaNome'), da, a, adulti: Math.round(n('adulti', 1, 12, 1)), bambini: Math.round(n('bambini', 0, 8, 0)), budget: n('budget', 50, 1e6, 1000), camera: n('camera', 0, 5000, 0), giorno: n('giorno', 0, 5000, 0), temi: v.getAll('temi'), zone: v.getAll('zone').length ? v.getAll('zone') : ['italia', 'isole', 'europa'], mezzi: v.getAll('mezzi'), carburante: v.get('carburante'), consumo: n('consumo', 1, 40, parametri.consumi.benzina), prezzoKwh: n('prezzoKwh', 0, 3, 0), rimborsoKm: n('rimborsoKm', 0, 3, 0), bagaglio: v.has('bagaglio') });
   memoria.scrivi('ricerca2', q); sceltaFatta = {}; cerca(); return true;
 }
-const breve = v => v.replace(/, andata e ritorno/, '').replace('Collegamenti con gli aeroporti', 'aeroporti').replace('Pedaggi e vignette', 'pedaggi').toLowerCase();
-const freccia = v => `<li><a class="freccia ${v.zona}" href="#luogo-${v.i}"><b>${esc(v.luogo.nome)}</b><span class="euro">${circa(v.scelta.totale)}</span><small>${M.NOMI_MEZZO[v.scelta.mezzo]}${v.scelta.mancano.length ? `, più ${esc(v.scelta.mancano.map(breve).join(' e '))}` : ''}</small><small>${v.scelta.min ? ore(v.scelta.min / 60) : ''}</small></a></li>`;
+const breve = v => v.replace(/, andata e ritorno/, '').replace('Collegamenti con gli aeroporti', 'aeroporti').replace('Pedaggi e vignette', 'pedaggi').replace('Skipass e noleggio sci', 'skipass e sci').toLowerCase();
+const freccia = v => `<li><a class="freccia ${v.zona}" href="#luogo-${v.i}"><b>${esc(v.luogo.nome)}</b><span class="euro">${circa(v.scelta.totale)}</span><small>${M.NOMI_MEZZO[v.scelta.mezzo]}${v.scelta.mancano.length ? `, più ${esc(v.scelta.mancano.map(breve).join(', '))}` : ''}</small><small>${v.scelta.min ? ore(v.scelta.min / 60) : ''}</small></a></li>`;
 function mostraRisultati() {
   const r = $('#risultati'), chi = `${periodo(q)}, ${q.adulti + q.bambini === 1 ? '1 persona' : `${q.adulti + q.bambini} persone`}`;
   if (esito.singola) {
@@ -118,6 +118,7 @@ function conCollegamenti(l, o) {
     strada: ['Vedi percorso e pedaggi', maps('driving')], treno: ['Vedi treni e orari', maps('transit')], mezzi: ['Vedi i mezzi pubblici', maps('transit')],
     volo: ['Cerca il volo', `https://www.google.com/travel/flights?q=${P(`voli da ${da.nome} a ${pulito(l.nome)} il ${q.da} ritorno ${q.a}`)}`],
     nave: ['Cerca il traghetto', `https://www.google.com/search?q=${P(`traghetto per ${pulito(l.nome)}${l.paese === 'IT' ? '' : ` ${l.regione}`} da ${da.nome} orari prezzi`)}`],
+    neve: ['Cerca skipass e impianti aperti', `https://www.google.com/search?q=${P(`skipass ${pulito(l.nome)} prezzi impianti aperti`)}`],
     alloggio: ['Cerca l\'alloggio', `https://www.booking.com/searchresults.it.html?ss=${P(`${pulito(l.nome)}, ${l.paese === 'IT' ? 'Italia' : l.regione}`)}&checkin=${q.da}&checkout=${q.a}&group_adults=${q.adulti}&no_rooms=${q.tipo === 'lavoro' ? M.persone(q) : Math.ceil(M.persone(q) / 2)}&group_children=0`] };
   return o.righe.map(r => { const [t, u] = dove[r.dove] ?? []; return { voce: r.voce, qta: r.qta, prezzo: r.prezzo === null ? null : Math.round(r.prezzo * 100) / 100, base: r.base, reale: false, ...(u ? { t, u } : {}) }; });
 }
@@ -140,6 +141,8 @@ function stampaECondividi(p) {
     try { if (navigator.share) await navigator.share({ title: p.titolo, text: testo(p) }); else { await navigator.clipboard.writeText(testo(p)); avvisa('Testo copiato'); } } catch (e) { if (e.name !== 'AbortError') avvisa('Condivisione non riuscita: usa il PDF'); }
   };
 }
+const feste = q => /-12-(2[3-9]|3\d)$|-01-0[1-6]$/.test(q.da) || /-12-(2[4-9]|3\d)$|-01-0[1-6]$/.test(q.a);
+const inverno = q => [11, 12, 1, 2, 3, 4].includes(+q.da.slice(5, 7));
 function vistaLuogo(i) {
   const v = rete.mete[i] && i !== q.origine ? M.valuta(rete, live, parametri, q.origine, i, q) : null;
   if (!v?.scelta) { location.replace('#cerca'); return; }
@@ -150,7 +153,7 @@ function vistaLuogo(i) {
     const p = { titolo: `${q.origineNome} - ${l.nome}`, data: oggi(), periodo: periodo(q), persone: M.persone(q), come: `${M.NOMI_MEZZO[o.mezzo]}${o.mezzo === 'auto' ? `, ${come(o)}` : ''}`, righe: conCollegamenti(l, o) };
     $('#conti').innerHTML = `
     <section class="blocco"><h2>Il tuo preventivo</h2>${tabella(p)}
-      <p class="tenue">Sotto ogni voce c'è la fonte della cifra. Medie e massimali non sono il prezzo del tuo viaggio: quello vero è nei collegamenti.${o.mezzo === 'aereo' ? ' Controlla che un volo ci sia nelle tue date.' : ''}${estero && o.mezzo === 'auto' ? ' Per il carburante all\'estero uso il prezzo medio italiano.' : ''}${cambio && live.cambi[cambio] ? ` Un euro vale ${num(+live.cambi[cambio].toFixed(3))} ${cambio} (BCE, ${dt(live.cambiData)}).` : ''}</p>
+      <p class="tenue">Sotto ogni voce c'è la fonte della cifra. Medie e massimali non sono il prezzo del tuo viaggio: quello vero è nei collegamenti.${feste(q) ? ' Fra Natale e l\'Epifania gli alloggi possono costare più del massimale e chiedere un numero minimo di notti.' : ''}${l.temi.includes('g') && inverno(q) ? ' In inverno servono gomme invernali o catene dove è segnalato l\'obbligo.' : ''}${o.mezzo === 'aereo' ? ' Controlla che un volo ci sia nelle tue date.' : ''}${estero && o.mezzo === 'auto' ? ' Per il carburante all\'estero uso il prezzo medio italiano.' : ''}${cambio && live.cambi[cambio] ? ` Un euro vale ${num(+live.cambi[cambio].toFixed(3))} ${cambio} (BCE, ${dt(live.cambiData)}).` : ''}</p>
       <div class="tasti"><button class="primo" id="tieni">Salva il preventivo</button><button id="stampa">Scarica il PDF</button><button id="condividi">Condividi</button></div></section>
     ${q.tipo === 'lavoro' ? `<section class="blocco"><h2>Trasferta: limiti fiscali</h2><table class="conti"><tbody>
       ${['Indennità esente al giorno, senza altri rimborsi', 'con vitto o alloggio rimborsato', 'con vitto e alloggio rimborsati'].map((t, k) => `<tr><td>${t}</td><td>${eur(M.diaria(parametri, estero, k), 2)}</td></tr>`).join('')}
@@ -216,7 +219,7 @@ function vistaPreventivo(id) {
 function vistaInfo() {
   const F = parametri, fonte = (x, t) => `<li>${t}: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}</a>.${x.nota ? ` ${esc(x.nota)}` : ''}</li>`;
   vista.innerHTML = `<div class="testo"><h2>Da dove vengono le cifre</h2>
-  <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per treni e traghetti, l'app scrive "da verificare" e ti porta al sito giusto.</p>
+  <p>Ogni cifra di un preventivo ha una fonte pubblica o l'hai scritta tu. Dove una fonte non c'è, come per treni, traghetti e skipass, l'app scrive "da verificare" e ti porta al sito giusto.</p>
   <h3>Si aggiornano ogni mattina</h3>
   <ul><li>Carburanti: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti" target="_blank" rel="noopener">open data MIMIT</a>, licenza IODL 2.0, media nazionale calcolata dall'app. Dato del ${dt(live.carburantiData, lungo)}: benzina ${num(live.carburanti.benzina)} €/l, gasolio ${num(live.carburanti.diesel)} €/l.</li>
   <li>Cambi: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">Banca centrale europea</a>, dato del ${dt(live.cambiData, lungo)}.</li></ul>
@@ -225,7 +228,7 @@ function vistaInfo() {
   <h3>Mappe e meteo</h3>
   <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Coordinate confrontate con <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
   <h3>Come sceglie le mete</h3>
-  <p>Mostra quelle che stanno nel budget, mescolando Italia, isole ed Europa, prima quelle con i tuoi interessi e meno voci da verificare. Propone l'auto se si arriva in 5 ore senza traghetti, altrimenti l'aereo. Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Le ${rete.mete.length} mete, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
+  <p>Mostra quelle che stanno nel budget, mescolando Italia, isole ed Europa, prima quelle con i tuoi interessi e meno voci da verificare. Propone l'auto se si arriva in 5 ore senza traghetti, altrimenti l'aereo. Svizzera e Norvegia hanno massimali troppo vecchi: compaiono fra le proposte solo se scrivi i tuoi prezzi, ma puoi sempre sceglierle in "Vado a". Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Le ${rete.mete.length} mete, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
   <h3>Costi e dati personali</h3>
   <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche e preventivi restano in questo browser. Per il meteo invia a Open-Meteo le coordinate della meta; gli altri siti ricevono dati solo se apri un collegamento.</p>
   <p>Un progetto <a href="https://alessandropezzali.it/">PezzaliAPP</a> di Alessandro Pezzali.</p></div>`;

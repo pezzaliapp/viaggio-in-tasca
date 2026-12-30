@@ -1,6 +1,6 @@
 // Motore di calcolo: funzioni pure, nessun accesso alla pagina o alla rete.
 export const NOMI_MEZZO = { auto: 'Auto', treno: 'Treno', aereo: 'Aereo' };
-export const TEMI = { m: 'Mare', g: 'Montagna', c: 'Città', a: 'Arte e storia', n: 'Natura', t: 'Terme', e: 'Cibo e vino', f: 'Con bambini', r: 'Romantico', l: 'Lavoro e fiere' };
+export const TEMI = { m: 'Mare', g: 'Montagna', s: 'Neve e sci', c: 'Città', a: 'Arte e storia', n: 'Natura', t: 'Terme', e: 'Cibo e vino', f: 'Con bambini', r: 'Romantico', l: 'Lavoro e fiere' };
 
 // ---- date (sempre a mezzogiorno UTC: nessun salto con l'ora legale)
 export const data = s => new Date(`${s}T12:00:00Z`);
@@ -28,7 +28,8 @@ export function occasioni(oggi, quante = 6) {
   for (const [d, nome] of tutti) {
     if (d <= oggi || ['Pasquetta', 'Santo Stefano'].includes(nome)) continue;
     const w = data(d).getUTCDay(); let da, a, ferie = 0;
-    if (nome === 'Pasqua') { da = piu(d, -2); a = piu(d, 1); }
+    if (nome === 'Capodanno') { da = piu(d, -1); a = w === 5 ? piu(d, 2) : w === 4 ? piu(d, 3) : piu(d, 1); ferie = w === 4 ? 1 : 0; }   // la notte del 31 conta
+    else if (nome === 'Pasqua') { da = piu(d, -2); a = piu(d, 1); }
     else if (w === 1) { da = piu(d, -2); a = d; }
     else if (w === 5) { da = d; a = piu(d, 2); }
     else if (w === 2) { da = piu(d, -3); a = d; ferie = 1; }
@@ -39,7 +40,7 @@ export function occasioni(oggi, quante = 6) {
     if (doppio) doppio.nome = nome; else out.push({ nome, da, a, ferie });
     if (out.length >= quante) break;
   }
-  return out;
+  return out.sort((x, y) => x.da.localeCompare(y.da));
 }
 
 // ---- rete: distanze e tempi in auto da OpenStreetMap
@@ -96,6 +97,7 @@ export function soggiorno(par, l, q) {
   const notti = giorniTra(q.da, q.a), [camera, giorno] = massimali(par, l.paese), P = persone(q), ue = l.paese in par.missioni.valori;
   const fonte = ue ? 'Massimale UE 2025/693' : 'Massimale Commissione UE, importo datato', righe = [], camere = q.tipo === 'lavoro' ? P : Math.ceil(P / 2);
   if (notti) righe.push(voce(`Alloggio, ${camere} ${camere === 1 ? 'camera' : 'camere'} per ${notti} ${notti === 1 ? 'notte' : 'notti'}`, camere * notti, q.camera || camera, q.camera ? 'Il tuo prezzo a notte' : fonte, 'alloggio'));
+  if (q.temi.includes('s') && l.temi.includes('s')) righe.push(voce('Skipass e noleggio sci', 1, null, 'Cambia per comprensorio, giorni ed età', 'neve'));
   righe.push(voce('Pasti, mezzi locali e piccole spese', P * Math.max(1, notti), q.giorno || giorno, q.giorno ? 'La tua spesa al giorno a persona' : `${fonte}, una quota ogni 24 ore`, ''));
   return righe;
 }
@@ -108,10 +110,12 @@ export function valuta(rete, live, par, i, j, q) {
   const scelta = auto && auto.min <= 300 && !mareInMezzo(rete.mete[i], l) ? auto : di('aereo') ?? di('treno') ?? auto ?? null;
   return { i: j, luogo: l, zona: zona(l), opzioni: opz, scelta };
 }
+const DATATI = ['CH', 'NO'];
 export function proponi(rete, live, par, q, quante = 10) {
   const notti = giorniTra(q.da, q.a), tutti = [];
   rete.mete.forEach((l, j) => {
     if (j === q.origine || !q.zone.includes(zona(l)) || (q.temi.length && !q.temi.some(t => l.temi.includes(t)))) return;
+    if (DATATI.includes(l.paese) && !(q.camera && q.giorno)) return;                // il massimale vecchio le farebbe sembrare economiche
     const km = rete.km(q.origine, j); if (!mareInMezzo(rete.mete[q.origine], l) && km !== null && km < 40) return;
     const v = valuta(rete, live, par, q.origine, j, q); if (!v.scelta) return;
     if (v.scelta.mezzo === 'auto' && v.scelta.min > Math.min(720, 180 + notti * 120)) return;   // 3 ore di guida, più 2 per ogni notte

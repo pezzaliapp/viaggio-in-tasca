@@ -25,7 +25,7 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 | Aeroporti | [OurAirports](https://ourairports.com/data/) | pubblico dominio | controllo a mano |
 | Meteo | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, uso non commerciale | alla ricerca |
 
-**Senza prezzo, da verificare:** treni, traghetti, pedaggi esteri, collegamenti con gli aeroporti.
+**Senza prezzo, da verificare:** treni, traghetti, skipass, pedaggi esteri, collegamenti con gli aeroporti.
 
 **Scelte redazionali, non dati:** elenco delle mete, interessi, frasi di presentazione, regole di selezione.
 

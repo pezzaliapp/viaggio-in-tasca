@@ -11,7 +11,7 @@ const val = (a, b, o) => M.valuta(rete, live, par, id(a), id(b), Q(o));
 test('Pasqua e ponti', () => {
   assert.equal(M.pasqua(2026), '2026-04-05'); assert.equal(M.pasqua(2027), '2027-03-28'); assert.equal(M.pasqua(2028), '2028-04-16');
   const o = M.occasioni('2026-12-30');
-  assert.deepEqual(o[0], { nome: 'Capodanno', da: '2027-01-01', a: '2027-01-03', ferie: 0 });
+assert.deepEqual(o.slice(0, 2), [{ nome: 'Capodanno', da: '2026-12-31', a: '2027-01-03', ferie: 0 }, { nome: 'Prossimo weekend', da: '2027-01-01', a: '2027-01-03', ferie: 0 }]);
   for (const x of o) assert.ok(x.da > '2026-12-30' && x.a > x.da);
 });
 test('ogni cifra fissa ha una fonte con indirizzo', () => {
@@ -58,4 +58,13 @@ test('totali del preventivo', () => {
 });
 test('per un weekend niente mete a troppe ore di guida', () => {
   for (const p of M.proponi(rete, live, par, Q({ a: '2027-05-09', budget: 1000 })).proposte) if (p.scelta.mezzo === 'auto') assert.ok(p.scelta.min <= 420, p.luogo.nome);
+});
+test('Capodanno sulla neve', () => {
+  const r = M.proponi(rete, live, par, Q({ da: '2026-12-31', a: '2027-01-03', temi: ['s'] }));
+  assert.ok(r.dentroBudget && r.proposte.length >= 6);
+  for (const p of r.proposte) { assert.ok(p.luogo.temi.includes('s')); assert.ok(p.scelta.mancano.includes('Skipass e noleggio sci')); }
+});
+test('Svizzera e Norvegia solo con prezzi propri', () => {
+  const c = o => M.proponi(rete, live, par, Q({ budget: 5000, zone: ['europa'], ...o }), 200).proposte.some(p => ['CH', 'NO'].includes(p.luogo.paese));
+  assert.equal(c({}), false); assert.equal(c({ camera: 200, giorno: 90 }), true);
 });
