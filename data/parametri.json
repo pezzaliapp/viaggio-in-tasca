@@ -1,6 +1,38 @@
 {
   "verificato": "2026-12-30",
-  "nota": "Quote esenti dell'indennità di trasferta (art. 51 c. 5 TUIR) e limiti di deducibilità di vitto e alloggio (art. 95 c. 3 TUIR). Ordine: solo indennità, con vitto o alloggio rimborsato, con entrambi.",
-  "diaria": { "italia": [46.48, 30.99, 15.49], "estero": [77.47, 51.65, 25.82] },
-  "deducibilita": { "italia": 180.76, "estero": 258.23 }
+  "missioni": {
+    "nome": "Regolamento delegato (UE) 2025/693",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202500693",
+    "nota": "Massimali per le missioni del personale UE, in vigore dal 13 maggio 2025. Per paese: [alloggio a notte, spese al giorno a persona].",
+    "valori": { "IT": [178, 116], "FR": [212, 127], "ES": [154, 101], "PT": [121, 95], "IE": [191, 144], "BE": [171, 132], "NL": [190, 137], "DE": [154, 123], "AT": [158, 131], "CZ": [149, 98], "HU": [135, 93], "PL": [126, 95], "DK": [208, 172], "SE": [198, 135], "SI": [140, 108], "HR": [132, 99], "GR": [134, 108], "MT": [166, 109], "RO": [109, 88], "BG": [121, 78] }
+  },
+  "missioniExtraUE": {
+    "nome": "Commissione europea, allegato sui massimali di missione",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/docs/872ce36a-3d39-481d-ae14-57950795f630-CN/Annex%2001.3%20-%20Ceilings%20for%20accommodation%20and%20living%20expenses%20for%20missions_V1.pdf",
+    "nota": "Paesi fuori dalla UE: importi più vecchi, spesso inferiori ai prezzi attuali.",
+    "valori": { "GB": [209, 125], "CH": [140, 80], "NO": [140, 80], "AL": [160, 50] }
+  },
+  "pedaggio": {
+    "nome": "Autostrade per l'Italia, tariffa unitaria classe A in pianura, IVA inclusa",
+    "url": "https://www.autostrade.it/it/servizi-al-cliente/pedaggio/come-si-calcola-il-pedaggio",
+    "dal": "2026-01-01", "euroKm": 0.07869
+  },
+  "volo": {
+    "nome": "Ryanair, bilancio aprile 2025 - marzo 2026",
+    "url": "https://investor.ryanair.com/wp-content/uploads/2026/06/Ryanair-2026-Annual-Report.pdf",
+    "nota": "Media di tutta la rete, non della singola rotta: 10.556 milioni di ricavi da biglietti e 4.988 milioni di servizi accessori, divisi per 208,4 milioni di passeggeri.",
+    "tariffa": 50.65, "accessori": 23.93
+  },
+  "consumi": {
+    "nome": "Commissione europea, COM(2024) 122",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024DC0122",
+    "nota": "Consumo reale medio delle auto immatricolate nel 2021, litri ogni 100 km.",
+    "benzina": 7.89, "diesel": 6.88
+  },
+  "trasferta": {
+    "nome": "TUIR, art. 51 comma 5 e art. 95 comma 3",
+    "url": "https://www.fiscoetasse.com/approfondimenti/375-il-trattamento-fiscale-dei-rimborsi-spese-ai-dipendenti-e-collaboratori-in-trasferta.html",
+    "diaria": { "italia": [46.48, 30.99, 15.49], "estero": [77.47, 51.65, 25.82] },
+    "deducibilita": { "italia": 180.76, "estero": 258.23 }
+  }
 }

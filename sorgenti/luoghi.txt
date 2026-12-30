@@ -1,136 +1,137 @@
-# nome|paese|regione|lat|lon|terra|camera doppia/notte|pasti/giorno a persona|temi|mesi migliori|stazione (0 no,1 sì,2 alta velocità)|frase
+# nome|paese|regione|lat|lon|terra|temi|stazione (1 se presente nell'archivio trainline-eu/stations)|frase
+# Coordinate confrontate con GeoNames. Temi e frasi sono scelte redazionali, non dati.
 # temi: m mare g montagna c città a arte n natura t terme e cibo f famiglie r romantico l lavoro
-Milano|IT|Lombardia|45.464|9.190|cont|135|42|c,a,e,l|3,4,5,9,10,11,12|2|Duomo, Navigli e il calendario fieristico più fitto d'Italia
-Torino|IT|Piemonte|45.070|7.687|cont|95|36|c,a,e,l,f|3,4,5,9,10,11,12|2|Portici, Museo Egizio e caffè storici
-Genova|IT|Liguria|44.406|8.934|cont|95|36|c,a,m,f,e,l|4,5,6,9,10|1|Caruggi, palazzi dei Rolli e l'Acquario
-Venezia|IT|Veneto|45.438|12.327|cont|170|46|c,a,r|2,3,4,5,10,11|2|Canali, campi silenziosi e isole della laguna
-Verona|IT|Veneto|45.438|10.992|cont|115|38|c,a,r,e,l|4,5,6,9,10,12|2|L'Arena, il centro sull'Adige e i vini della Valpolicella
-Padova|IT|Veneto|45.407|11.877|cont|90|34|c,a,l|3,4,5,9,10,11|2|Giotto agli Scrovegni e Prato della Valle
-Bologna|IT|Emilia-Romagna|44.494|11.343|cont|110|38|c,a,e,l|3,4,5,9,10,11|2|Portici, torri, tortellini e un grande quartiere fieristico
-Modena|IT|Emilia-Romagna|44.647|10.925|cont|90|38|c,a,e,l|4,5,9,10,11|1|Duomo romanico, motori e aceto balsamico
-Parma|IT|Emilia-Romagna|44.801|10.328|cont|90|38|c,a,e,l|4,5,9,10,11|1|Il Battistero, il Teatro Regio e la sua dispensa
-Rimini|IT|Emilia-Romagna|44.060|12.566|cont|80|32|m,f,l,a|5,6,7,8,9|1|Spiaggia attrezzata, centro romano e fiera
-Ravenna|IT|Emilia-Romagna|44.418|12.204|cont|85|33|a,c,m|4,5,6,9,10|1|Mosaici bizantini e pineta a due passi dal mare
-Ferrara|IT|Emilia-Romagna|44.838|11.620|cont|80|33|c,a,r|4,5,9,10|1|Città del Rinascimento da girare in bicicletta
-Firenze|IT|Toscana|43.770|11.256|cont|145|42|c,a,r,e,l|3,4,5,9,10,11|2|Uffizi, Oltrarno e colline a portata di autobus
-Siena|IT|Toscana|43.318|11.331|cont|105|37|c,a,e,r|4,5,6,9,10|1|Piazza del Campo e strade bianche tutto intorno
-Pisa|IT|Toscana|43.717|10.402|cont|85|34|c,a|3,4,5,9,10|1|Piazza dei Miracoli e i lungarni
-Lucca|IT|Toscana|43.843|10.505|cont|95|36|c,a,r,f|4,5,6,9,10|1|Mura alberate da percorrere a piedi o in bici
-Saturnia|IT|Toscana|42.648|11.512|cont|115|37|t,n,r|3,4,5,10,11,12|0|Cascate termali all'aperto nella Maremma
-Montepulciano|IT|Toscana|43.099|11.787|cont|110|38|e,t,r,a|4,5,6,9,10|0|Vino Nobile, borghi della Val d'Orcia e terme vicine
-Perugia|IT|Umbria|43.111|12.389|cont|80|33|c,a,e|4,5,6,9,10|1|Centro etrusco e medievale, base per tutta l'Umbria
-Assisi|IT|Umbria|43.071|12.616|cont|80|32|a,r,n|4,5,6,9,10,12|1|Gli affreschi di Giotto e i sentieri del Subasio
-Ancona|IT|Marche|43.617|13.519|cont|80|33|m,n,l|5,6,7,9|1|Porto adriatico e baie bianche del Conero
-Urbino|IT|Marche|43.726|12.636|cont|75|32|a,c|4,5,6,9,10|0|Il Palazzo Ducale e le colline del Montefeltro
-Roma|IT|Lazio|41.902|12.496|cont|140|40|c,a,e,f,l|3,4,5,10,11,12|2|Fori, Vaticano, Trastevere: due giorni non bastano mai
-Viterbo|IT|Lazio|42.417|12.108|cont|75|31|a,t|3,4,5,10,11|1|Quartiere medievale e terme libere del Bullicame
-Napoli|IT|Campania|40.852|14.268|cont|100|34|c,a,e,l,f|3,4,5,6,9,10,11|2|Spaccanapoli, Pompei a mezz'ora e la pizza dov'è nata
-Salerno|IT|Campania|40.682|14.768|cont|90|33|m,c|4,5,6,9,10|2|Lungomare e porta comoda per la Costiera
-Amalfi|IT|Campania|40.634|14.602|cont|190|46|m,r,n|4,5,6,9,10|0|Terrazze di limoni e sentieri sopra il mare
-Caserta|IT|Campania|41.073|14.333|cont|80|32|a,f|4,5,6,9,10|1|La Reggia e i suoi giardini
-Matera|IT|Basilicata|40.666|16.604|cont|105|35|a,c,r|4,5,6,9,10|0|I Sassi, le chiese rupestri e la gravina
-Maratea|IT|Basilicata|39.994|15.722|cont|105|35|m,n|6,7,8,9|1|Costa alta sul Tirreno, calette e grotte
-Bari|IT|Puglia|41.117|16.872|cont|95|34|c,m,e,l|4,5,6,9,10|1|Bari Vecchia, orecchiette per strada e Fiera del Levante
-Polignano a Mare|IT|Puglia|40.996|17.219|cont|125|37|m,r|5,6,7,9|1|Case a picco sull'Adriatico
-Alberobello|IT|Puglia|40.784|17.237|cont|100|34|a,f,e|4,5,6,9,10|1|I trulli e la Valle d'Itria
-Lecce|IT|Puglia|40.352|18.174|cont|95|34|a,c,m,e|4,5,6,9,10|1|Barocco leccese al centro del Salento
-Vieste|IT|Puglia|41.882|16.177|cont|105|34|m,n,f|6,7,8,9|0|Falesie del Gargano e Foresta Umbra
-L'Aquila|IT|Abruzzo|42.350|13.400|cont|75|31|a,g,n|5,6,7,9,10|1|Centro ricostruito ai piedi del Gran Sasso
-Pescara|IT|Abruzzo|42.462|14.214|cont|75|31|m,f,l|6,7,8,9|1|Lunga spiaggia cittadina e costa dei trabocchi
-Pescasseroli|IT|Abruzzo|41.806|13.789|cont|80|31|g,n,f|1,2,5,6,7,8,10|0|Cuore del Parco Nazionale d'Abruzzo
-Termoli|IT|Molise|42.003|14.995|cont|75|31|m|6,7,8,9|1|Borgo antico sul mare e imbarco per le Tremiti
-Tropea|IT|Calabria|38.677|15.898|cont|105|33|m,r|5,6,7,9|1|Sabbia chiara sotto la rupe
-Reggio Calabria|IT|Calabria|38.111|15.650|cont|75|31|a,m|4,5,6,9,10|1|Bronzi di Riace e lungomare sullo Stretto
-Trieste|IT|Friuli-Venezia Giulia|45.650|13.768|cont|100|35|c,a,m,l|4,5,6,9,10|1|Caffè letterari, Carso e Miramare
-Udine|IT|Friuli-Venezia Giulia|46.064|13.235|cont|85|34|c,e,l|4,5,6,9,10|1|Osterie, Tiepolo e vini del Collio
-Trento|IT|Trentino-Alto Adige|46.067|11.121|cont|100|36|c,g,f,n|1,2,5,6,7,9,12|1|MUSE, castello e montagne intorno
-Bolzano|IT|Trentino-Alto Adige|46.498|11.354|cont|120|38|c,g,n,l|5,6,7,9,10,12|1|Ötzi, mercatini e funivie dal centro
-Merano|IT|Trentino-Alto Adige|46.671|11.159|cont|135|40|t,g,n,r|3,4,5,9,10,12|1|Terme in città e giardini di Trauttmansdorff
-Cortina d'Ampezzo|IT|Veneto|46.537|12.136|cont|210|48|g,n,r|1,2,3,7,8,12|0|Le Dolomiti ampezzane, sci e ferrate
-Livigno|IT|Lombardia|46.538|10.136|cont|150|40|g,f|1,2,3,7,8,12|0|Neve affidabile in alta quota e zona extradoganale
-Riva del Garda|IT|Trentino-Alto Adige|45.886|10.841|cont|125|37|n,f,m|5,6,7,8,9|0|Vento, vele e pareti a picco sul lago
-Bergamo|IT|Lombardia|45.698|9.677|cont|95|36|c,a,e,l|3,4,5,9,10|1|Città Alta dentro le mura veneziane
-Como|IT|Lombardia|45.808|9.085|cont|150|41|n,r,c|4,5,6,9,10|1|Ville e battelli sul lago
-Mantova|IT|Lombardia|45.156|10.791|cont|85|34|a,c,e|4,5,9,10|1|Palazzo Te, Palazzo Ducale e tre laghi
-Bormio|IT|Lombardia|46.468|10.371|cont|135|38|g,t|1,2,3,7,8,12|0|Sci, passo dello Stelvio e terme
-Aosta|IT|Valle d'Aosta|45.737|7.320|cont|105|36|g,a,n|1,2,3,6,7,8,12|1|Città romana circondata dai quattromila
-Courmayeur|IT|Valle d'Aosta|45.791|6.971|cont|200|46|g,r|1,2,3,7,8,12|0|Ai piedi del Monte Bianco
-Alba|IT|Piemonte|44.700|8.035|cont|115|41|e,r|4,5,9,10,11|1|Langhe, tartufo bianco e grandi rossi
-Stresa|IT|Piemonte|45.884|8.535|cont|125|38|n,r|4,5,6,7,9|1|Isole Borromee sul Lago Maggiore
-La Spezia|IT|Liguria|44.107|9.828|cont|105|36|m,n|4,5,6,9,10|1|La porta delle Cinque Terre
-Sanremo|IT|Liguria|43.816|7.776|cont|105|36|m,f|2,4,5,6,7,9|1|Riviera dei Fiori, ciclabile sul mare e Casinò
-Palermo|IT|Sicilia|38.116|13.361|SIC|90|31|c,a,e,m,l|3,4,5,6,9,10,11|1|Mercati, mosaici arabo-normanni e Mondello
-Catania|IT|Sicilia|37.503|15.087|SIC|85|31|c,e,n,l|3,4,5,6,9,10|1|Barocco di pietra lavica sotto l'Etna
-Taormina|IT|Sicilia|37.853|15.288|SIC|170|40|m,r,a|4,5,6,9,10|1|Teatro antico con vista sul vulcano
-Siracusa|IT|Sicilia|37.060|15.293|SIC|105|33|a,m,r|4,5,6,9,10|1|Ortigia, il parco archeologico e il Barocco vicino
-Agrigento|IT|Sicilia|37.311|13.577|SIC|85|31|a,m|3,4,5,9,10|1|Valle dei Templi e Scala dei Turchi
-Trapani|IT|Sicilia|38.017|12.516|SIC|85|31|m,a,e|5,6,7,9,10|1|Saline, Erice e imbarco per le Egadi
-Cagliari|IT|Sardegna|39.223|9.122|SAR|100|33|c,m,l,e|4,5,6,9,10|1|Il quartiere Castello e il Poetto
-Alghero|IT|Sardegna|40.558|8.319|SAR|105|34|m,r,n|5,6,7,9|1|Bastioni catalani e grotte di Nettuno
-Olbia|IT|Sardegna|40.923|9.498|SAR|125|36|m,f|5,6,7,9|1|Base per Gallura, Tavolara e Costa Smeralda
-Villasimius|IT|Sardegna|39.143|9.521|SAR|140|36|m,f|6,7,8,9|0|Acqua trasparente nell'area marina protetta
-La Maddalena|IT|Sardegna|41.214|9.408|MADD|135|37|m,n|5,6,7,9|0|Arcipelago di granito e calette
-Portoferraio (Elba)|IT|Toscana|42.814|10.330|ELBA|115|36|m,n,f|5,6,7,9|0|Spiagge diverse a ogni curva e le case di Napoleone
-Capri|IT|Campania|40.551|14.243|CAPRI|260|52|m,r|4,5,6,9,10|0|Faraglioni e sentieri lontani dalla Piazzetta
-Ischia|IT|Campania|40.738|13.948|ISCH|125|36|t,m,r|4,5,6,9,10|0|Terme naturali e Castello Aragonese
-Procida|IT|Campania|40.761|14.022|PROC|115|35|m,r|4,5,6,9|0|Case color pastello intorno alla Corricella
-Lipari (Eolie)|IT|Sicilia|38.467|14.955|LIP|125|36|m,n|5,6,7,9|0|Base per Vulcano, Salina e Stromboli
-Favignana|IT|Sicilia|37.931|12.328|FAV|125|35|m,n|5,6,7,9|0|Cave di tufo e Cala Rossa in bicicletta
-Pantelleria|IT|Sicilia|36.830|11.945|PANT|140|38|m,n,t,r|5,6,9,10|0|Dammusi, capperi e acque termali
-Lampedusa|IT|Sicilia|35.502|12.609|LAMP|140|36|m,n|5,6,7,9|0|La Spiaggia dei Conigli
-Isola del Giglio|IT|Toscana|42.360|10.920|GIGL|130|36|m,n|5,6,7,9|0|Granito, vigneti e acqua limpida
-San Domino (Tremiti)|IT|Puglia|42.115|15.489|TREM|130|36|m,n|6,7,8,9|0|Grotte marine e pini d'Aleppo
-Carloforte|IT|Sardegna|39.145|8.306|CARL|100|34|m,e|5,6,7,9|0|Isola tabarkina, tonno e falesie
-Parigi|FR|Francia|48.857|2.352|cont|165|50|c,a,r,l,f|4,5,6,9,10,12|2|Musei, quartieri e lunghe passeggiate sulla Senna
-Lione|FR|Francia|45.764|4.836|cont|115|42|c,e,a,l|4,5,6,9,10,12|2|Bouchon, traboules e due fiumi
-Nizza|FR|Francia|43.710|7.262|cont|135|43|c,m,l|4,5,6,9,10|1|Vieux Nice e la Promenade des Anglais
-Marsiglia|FR|Francia|43.296|5.370|cont|110|40|c,m,n|4,5,6,9,10|2|Porto Vecchio e i Calanchi
-Strasburgo|FR|Francia|48.573|7.752|cont|120|42|c,a,r,l|4,5,6,9,12|2|Case a graticcio e istituzioni europee
-Ajaccio|FR|Corsica|41.919|8.739|COR|130|41|m,n|5,6,7,9|1|Golfo, sentieri e spiagge corse
-Bastia|FR|Corsica|42.697|9.451|COR|110|39|m,n,g|5,6,7,9|1|Porto genovese e giro del Capo Corso
-Barcellona|ES|Spagna|41.385|2.173|cont|140|40|c,a,m,e,l,f|3,4,5,6,9,10,11|2|Gaudí, mare e grandi congressi
-Madrid|ES|Spagna|40.417|-3.704|cont|125|38|c,a,e,l|3,4,5,9,10,11|2|Prado, Retiro e tapas fino a tardi
-Siviglia|ES|Spagna|37.389|-5.984|cont|105|34|c,a,r|2,3,4,5,10,11|2|Alcázar, patii e flamenco
-Valencia|ES|Spagna|39.470|-0.376|cont|105|34|c,m,f,l|3,4,5,6,9,10|2|Città delle Arti, spiaggia e paella
-Palma di Maiorca|ES|Baleari|39.570|2.650|MAL|135|39|m,c,n|4,5,6,9,10|1|Cattedrale sul mare e Serra de Tramuntana
-Tenerife|ES|Canarie|28.292|-16.629|TEN|110|32|m,n,f|1,2,3,4,10,11,12|0|Clima mite d'inverno ai piedi del Teide
-Lisbona|PT|Portogallo|38.722|-9.139|cont|125|36|c,a,e,r,l|3,4,5,6,9,10|1|Alfama, miradouro e pastéis
-Porto|PT|Portogallo|41.158|-8.629|cont|105|33|c,a,e,r|4,5,6,9,10|1|Ribeira, azulejos e cantine
-Londra|GB|Regno Unito|51.507|-0.128|GB|180|52|c,a,f,l|4,5,6,7,9,12|2|Musei gratuiti, teatri e mercati
-Edimburgo|GB|Regno Unito|55.953|-3.188|GB|150|45|c,a,n|5,6,7,8,9|1|Castello, vicoli e colline in città
-Dublino|IE|Irlanda|53.350|-6.260|IRL|165|48|c,l,n|4,5,6,7,9|1|Pub, Trinity College e scogliere vicine
-Bruxelles|BE|Belgio|50.850|4.352|cont|125|44|c,a,e,l|4,5,6,9,12|2|Grand-Place, fumetti e quartiere europeo
-Amsterdam|NL|Paesi Bassi|52.373|4.892|cont|170|48|c,a,r,l|4,5,6,9|2|Canali, Rijksmuseum e biciclette
-Berlino|DE|Germania|52.520|13.405|cont|115|39|c,a,l,f|5,6,7,8,9,12|2|Storia del Novecento, musei e parchi
-Monaco di Baviera|DE|Germania|48.137|11.575|cont|140|43|c,a,f,l|5,6,7,9,12|2|Birrerie, pinacoteche e Alpi vicine
-Francoforte|DE|Germania|50.110|8.682|cont|120|42|c,l|4,5,6,9,10,12|2|Finanza, fiere e musei sul Meno
-Amburgo|DE|Germania|53.551|9.994|cont|125|41|c,f,l|5,6,7,8,9,12|2|Porto, Speicherstadt ed Elbphilharmonie
-Colonia|DE|Germania|50.938|6.960|cont|110|40|c,a,l|4,5,6,9,12|2|Il Duomo gotico e le fiere
-Düsseldorf|DE|Germania|51.227|6.774|cont|115|42|c,l|4,5,6,9,12|2|Fiere industriali e città vecchia sul Reno
-Hannover|DE|Germania|52.376|9.732|cont|105|39|c,l|4,5,6,9|2|Grandi fiere e giardini di Herrenhausen
-Norimberga|DE|Germania|49.452|11.077|cont|105|39|c,a,l|5,6,7,9,12|2|Castello imperiale e mercatino storico
-Vienna|AT|Austria|48.208|16.373|cont|125|42|c,a,r,l,f|4,5,6,9,10,12|2|Palazzi imperiali, musica e caffè
-Salisburgo|AT|Austria|47.810|13.055|cont|130|41|c,a,g,r|5,6,7,8,9,12|2|Mozart, fortezza e laghi alpini
-Innsbruck|AT|Austria|47.269|11.404|cont|125|40|c,g,n|1,2,6,7,9,12|2|Funivia dal centro alle creste
-Zurigo|CH|Svizzera|47.377|8.542|cont|200|68|c,l,n|5,6,7,8,9,12|2|Lago, musei e sedi internazionali
-Lugano|CH|Svizzera|46.004|8.951|cont|175|60|n,c,l|4,5,6,9,10|2|Lago, funicolari e parchi
-Ginevra|CH|Svizzera|46.204|6.143|cont|205|68|c,l,n|5,6,7,8,9|2|Organizzazioni internazionali sul Lemano
-Praga|CZ|Cechia|50.076|14.438|cont|105|33|c,a,r|4,5,6,9,10,12|1|Ponte Carlo, Castello e birrerie
-Budapest|HU|Ungheria|47.498|19.040|cont|95|32|c,a,t,r|4,5,6,9,10,12|1|Bagni termali e Danubio illuminato
-Cracovia|PL|Polonia|50.065|19.945|cont|80|28|c,a|5,6,7,8,9,12|1|Piazza del Mercato, Wawel e miniere di sale
-Varsavia|PL|Polonia|52.230|21.012|cont|90|31|c,l,a|5,6,7,8,9|1|Centro ricostruito e affari
-Copenaghen|DK|Danimarca|55.676|12.568|cont|180|58|c,f,l|5,6,7,8,9,12|1|Design, porto e Tivoli
-Stoccolma|SE|Svezia|59.329|18.069|cont|150|50|c,n,l,f|5,6,7,8,9|1|Quattordici isole e il museo Vasa
-Oslo|NO|Norvegia|59.914|10.752|cont|160|58|c,n|5,6,7,8,9|1|Fiordo, architettura e boschi col tram
-Lubiana|SI|Slovenia|46.056|14.506|cont|105|34|c,n,f,r|4,5,6,7,9,12|1|Centro pedonale e lago di Bled vicino
-Zagabria|HR|Croazia|45.815|15.982|cont|85|32|c|4,5,6,9,12|1|Città alta, mercati e musei curiosi
-Spalato|HR|Croazia|43.508|16.440|cont|110|35|m,a|5,6,7,9|1|Il palazzo di Diocleziano e le isole
-Dubrovnik|HR|Croazia|42.651|18.094|cont|150|41|m,a,r|4,5,6,9,10|0|Mura sul mare Adriatico
-Atene|GR|Grecia|37.984|23.728|cont|105|33|c,a,e|3,4,5,6,9,10,11|1|Acropoli, quartieri vivi e mare in tram
-Santorini|GR|Grecia|36.417|25.432|SANT|210|43|m,r|4,5,6,9,10|0|Villaggi bianchi sul bordo della caldera
-Creta (Heraklion)|GR|Grecia|35.339|25.133|CRE|95|31|m,a,f,n|5,6,9,10|0|Cnosso, gole e spiagge
-Corfù|GR|Grecia|39.620|19.920|CORF|110|33|m,f|5,6,7,9|0|Isola verde con fortezze veneziane
-Malta (La Valletta)|MT|Malta|35.899|14.514|MALTA|120|35|m,a,c|3,4,5,6,9,10,11|0|Cavalieri, bastioni e acque chiare
-Bucarest|RO|Romania|44.427|26.103|cont|80|29|c,l|4,5,6,9,10|1|Belle Époque, parchi e costi contenuti
-Sofia|BG|Bulgaria|42.698|23.322|cont|75|27|c,g|5,6,7,9|1|Rovine romane sotto il monte Vitosha
-Tirana|AL|Albania|41.328|19.819|cont|70|24|c,n|4,5,6,9,10|0|Capitale in fermento tra mare e montagne
+Milano|IT|Lombardia|45.464|9.190|cont|c,a,e,l|1|Duomo, Navigli e fiere internazionali
+Torino|IT|Piemonte|45.070|7.687|cont|c,a,e,l,f|1|Portici, Museo Egizio e caffè storici
+Genova|IT|Liguria|44.406|8.934|cont|c,a,m,f,e,l|1|Caruggi, palazzi dei Rolli e l'Acquario
+Venezia|IT|Veneto|45.438|12.327|cont|c,a,r|1|Canali, campi silenziosi e isole della laguna
+Verona|IT|Veneto|45.438|10.992|cont|c,a,r,e,l|1|L'Arena, il centro sull'Adige e i vini della Valpolicella
+Padova|IT|Veneto|45.407|11.877|cont|c,a,l|1|Giotto agli Scrovegni e Prato della Valle
+Bologna|IT|Emilia-Romagna|44.494|11.343|cont|c,a,e,l|1|Portici, torri, tortellini e quartiere fieristico
+Modena|IT|Emilia-Romagna|44.647|10.925|cont|c,a,e,l|1|Duomo romanico, motori e aceto balsamico
+Parma|IT|Emilia-Romagna|44.801|10.328|cont|c,a,e,l|1|Il Battistero, il Teatro Regio e la sua dispensa
+Rimini|IT|Emilia-Romagna|44.060|12.566|cont|m,f,l,a|1|Spiaggia attrezzata, centro romano e fiera
+Ravenna|IT|Emilia-Romagna|44.418|12.204|cont|a,c,m|1|Mosaici bizantini e pineta a due passi dal mare
+Ferrara|IT|Emilia-Romagna|44.838|11.620|cont|c,a,r|1|Città del Rinascimento da girare in bicicletta
+Firenze|IT|Toscana|43.770|11.256|cont|c,a,r,e,l|1|Uffizi, Oltrarno e colline a portata di autobus
+Siena|IT|Toscana|43.318|11.331|cont|c,a,e,r|1|Piazza del Campo e strade bianche tutto intorno
+Pisa|IT|Toscana|43.717|10.402|cont|c,a|1|Piazza dei Miracoli e i lungarni
+Lucca|IT|Toscana|43.843|10.505|cont|c,a,r,f|1|Mura alberate da percorrere a piedi o in bici
+Saturnia|IT|Toscana|42.648|11.512|cont|t,n,r|0|Cascate termali all'aperto nella Maremma
+Montepulciano|IT|Toscana|43.099|11.787|cont|e,t,r,a|0|Vino Nobile, borghi della Val d'Orcia e terme vicine
+Perugia|IT|Umbria|43.111|12.389|cont|c,a,e|1|Centro etrusco e medievale, base per tutta l'Umbria
+Assisi|IT|Umbria|43.071|12.616|cont|a,r,n|1|Gli affreschi di Giotto e i sentieri del Subasio
+Ancona|IT|Marche|43.617|13.519|cont|m,n,l|1|Porto adriatico e baie bianche del Conero
+Urbino|IT|Marche|43.726|12.636|cont|a,c|0|Il Palazzo Ducale e le colline del Montefeltro
+Roma|IT|Lazio|41.902|12.496|cont|c,a,e,f,l|1|Fori, Vaticano e Trastevere
+Viterbo|IT|Lazio|42.417|12.108|cont|a,t|1|Quartiere medievale e terme libere del Bullicame
+Napoli|IT|Campania|40.852|14.268|cont|c,a,e,l,f|1|Spaccanapoli, Castel dell'Ovo e la pizza napoletana
+Salerno|IT|Campania|40.682|14.768|cont|m,c|1|Lungomare e porta della Costiera Amalfitana
+Amalfi|IT|Campania|40.634|14.602|cont|m,r,n|0|Terrazze di limoni e sentieri sopra il mare
+Caserta|IT|Campania|41.073|14.333|cont|a,f|1|La Reggia e i suoi giardini
+Matera|IT|Basilicata|40.666|16.604|cont|a,c,r|0|I Sassi, le chiese rupestri e la gravina
+Maratea|IT|Basilicata|39.994|15.722|cont|m,n|1|Costa alta sul Tirreno, calette e grotte
+Bari|IT|Puglia|41.117|16.872|cont|c,m,e,l|1|Bari Vecchia, orecchiette per strada e Fiera del Levante
+Polignano a Mare|IT|Puglia|40.996|17.219|cont|m,r|1|Case a picco sull'Adriatico
+Alberobello|IT|Puglia|40.784|17.237|cont|a,f,e|1|I trulli e la Valle d'Itria
+Lecce|IT|Puglia|40.352|18.174|cont|a,c,m,e|1|Barocco leccese al centro del Salento
+Vieste|IT|Puglia|41.882|16.177|cont|m,n,f|0|Falesie del Gargano e Foresta Umbra
+L'Aquila|IT|Abruzzo|42.350|13.400|cont|a,g,n|1|Centro ricostruito ai piedi del Gran Sasso
+Pescara|IT|Abruzzo|42.462|14.214|cont|m,f,l|1|Lunga spiaggia cittadina e costa dei trabocchi
+Pescasseroli|IT|Abruzzo|41.806|13.789|cont|g,n,f|0|Cuore del Parco Nazionale d'Abruzzo
+Termoli|IT|Molise|42.003|14.995|cont|m|1|Borgo antico sul mare e imbarco per le Tremiti
+Tropea|IT|Calabria|38.677|15.898|cont|m,r|1|Sabbia chiara sotto la rupe
+Reggio Calabria|IT|Calabria|38.111|15.650|cont|a,m|1|Bronzi di Riace e lungomare sullo Stretto
+Trieste|IT|Friuli-Venezia Giulia|45.650|13.768|cont|c,a,m,l|1|Caffè letterari, Carso e Miramare
+Udine|IT|Friuli-Venezia Giulia|46.064|13.235|cont|c,e,l|1|Osterie, Tiepolo e vini del Collio
+Trento|IT|Trentino-Alto Adige|46.067|11.121|cont|c,g,f,n|1|MUSE, castello e montagne intorno
+Bolzano|IT|Trentino-Alto Adige|46.498|11.354|cont|c,g,n,l|1|Ötzi, mercatini e funivie dal centro
+Merano|IT|Trentino-Alto Adige|46.671|11.159|cont|t,g,n,r|1|Terme in città e giardini di Trauttmansdorff
+Cortina d'Ampezzo|IT|Veneto|46.537|12.136|cont|g,n,r|0|Le Dolomiti ampezzane, sci e ferrate
+Livigno|IT|Lombardia|46.538|10.136|cont|g,f|0|Sci in alta quota e zona extradoganale
+Riva del Garda|IT|Trentino-Alto Adige|45.886|10.841|cont|n,f,m|0|Vento, vele e pareti a picco sul lago
+Bergamo|IT|Lombardia|45.698|9.677|cont|c,a,e,l|1|Città Alta dentro le mura veneziane
+Como|IT|Lombardia|45.808|9.085|cont|n,r,c|1|Ville e battelli sul lago
+Mantova|IT|Lombardia|45.156|10.791|cont|a,c,e|1|Palazzo Te, Palazzo Ducale e tre laghi
+Bormio|IT|Lombardia|46.468|10.371|cont|g,t|0|Sci, passo dello Stelvio e terme
+Aosta|IT|Valle d'Aosta|45.737|7.320|cont|g,a,n|1|Città romana fra le Alpi
+Courmayeur|IT|Valle d'Aosta|45.791|6.971|cont|g,r|0|Ai piedi del Monte Bianco
+Alba|IT|Piemonte|44.700|8.035|cont|e,r|1|Langhe, tartufo bianco e grandi rossi
+Stresa|IT|Piemonte|45.884|8.535|cont|n,r|1|Isole Borromee sul Lago Maggiore
+La Spezia|IT|Liguria|44.107|9.828|cont|m,n|1|La porta delle Cinque Terre
+Sanremo|IT|Liguria|43.816|7.776|cont|m,f|1|Riviera dei Fiori, ciclabile sul mare e Casinò
+Palermo|IT|Sicilia|38.116|13.361|SIC|c,a,e,m,l|1|Mercati, mosaici arabo-normanni e Mondello
+Catania|IT|Sicilia|37.503|15.087|SIC|c,e,n,l|1|Barocco di pietra lavica sotto l'Etna
+Taormina|IT|Sicilia|37.853|15.288|SIC|m,r,a|1|Teatro antico con vista sul vulcano
+Siracusa|IT|Sicilia|37.060|15.293|SIC|a,m,r|1|Ortigia, il parco archeologico e il Barocco vicino
+Agrigento|IT|Sicilia|37.311|13.577|SIC|a,m|1|Valle dei Templi e Scala dei Turchi
+Trapani|IT|Sicilia|38.017|12.516|SIC|m,a,e|1|Saline, Erice e imbarco per le Egadi
+Cagliari|IT|Sardegna|39.223|9.122|SAR|c,m,l,e|1|Il quartiere Castello e il Poetto
+Alghero|IT|Sardegna|40.558|8.319|SAR|m,r,n|1|Bastioni catalani e grotte di Nettuno
+Olbia|IT|Sardegna|40.923|9.498|SAR|m,f|1|Base per Gallura, Tavolara e Costa Smeralda
+Villasimius|IT|Sardegna|39.143|9.521|SAR|m,f|0|Area marina protetta di Capo Carbonara
+La Maddalena|IT|Sardegna|41.214|9.408|MADD|m,n|0|Arcipelago di granito e calette
+Portoferraio (Elba)|IT|Toscana|42.814|10.330|ELBA|m,n,f|0|Spiagge diverse a ogni curva e le case di Napoleone
+Capri|IT|Campania|40.551|14.243|CAPRI|m,r|0|Faraglioni e sentieri lontani dalla Piazzetta
+Ischia|IT|Campania|40.738|13.948|ISCH|t,m,r|0|Terme naturali e Castello Aragonese
+Procida|IT|Campania|40.761|14.022|PROC|m,r|0|Case color pastello intorno alla Corricella
+Lipari (Eolie)|IT|Sicilia|38.467|14.955|LIP|m,n|0|Base per Vulcano, Salina e Stromboli
+Favignana|IT|Sicilia|37.931|12.328|FAV|m,n|0|Cave di tufo e Cala Rossa in bicicletta
+Pantelleria|IT|Sicilia|36.830|11.945|PANT|m,n,t,r|0|Dammusi, capperi e acque termali
+Lampedusa|IT|Sicilia|35.502|12.609|LAMP|m,n|0|L'isola della Spiaggia dei Conigli
+Isola del Giglio|IT|Toscana|42.360|10.920|GIGL|m,n|0|Granito, vigneti e acqua limpida
+San Domino (Tremiti)|IT|Puglia|42.115|15.489|TREM|m,n|0|Grotte marine e pini d'Aleppo
+Carloforte|IT|Sardegna|39.145|8.306|CARL|m,e|0|Isola tabarkina, tonno e falesie
+Parigi|FR|Francia|48.857|2.352|cont|c,a,r,l,f|1|Musei, quartieri e lunghe passeggiate sulla Senna
+Lione|FR|Francia|45.764|4.836|cont|c,e,a,l|1|Bouchon, traboules e due fiumi
+Nizza|FR|Francia|43.710|7.262|cont|c,m,l|1|Vieux Nice e la Promenade des Anglais
+Marsiglia|FR|Francia|43.296|5.370|cont|c,m,n|1|Porto Vecchio e i Calanchi
+Strasburgo|FR|Francia|48.573|7.752|cont|c,a,r,l|1|Case a graticcio e istituzioni europee
+Ajaccio|FR|Corsica|41.919|8.739|COR|m,n|0|Golfo, sentieri e spiagge corse
+Bastia|FR|Corsica|42.697|9.451|COR|m,n,g|0|Porto genovese e giro del Capo Corso
+Barcellona|ES|Spagna|41.385|2.173|cont|c,a,m,e,l,f|1|Gaudí, mare e grandi congressi
+Madrid|ES|Spagna|40.417|-3.704|cont|c,a,e,l|1|Prado, Retiro e tapas fino a tardi
+Siviglia|ES|Spagna|37.389|-5.984|cont|c,a,r|1|Alcázar, patii e flamenco
+Valencia|ES|Spagna|39.470|-0.376|cont|c,m,f,l|1|Città delle Arti, spiaggia e paella
+Palma di Maiorca|ES|Baleari|39.570|2.650|MAL|m,c,n|0|Cattedrale sul mare e Serra de Tramuntana
+Tenerife|ES|Canarie|28.292|-16.629|TEN|m,n,f|0|Clima mite d'inverno ai piedi del Teide
+Lisbona|PT|Portogallo|38.722|-9.139|cont|c,a,e,r,l|1|Alfama, miradouro e pastéis
+Porto|PT|Portogallo|41.158|-8.629|cont|c,a,e,r|1|Ribeira, azulejos e cantine
+Londra|GB|Regno Unito|51.507|-0.128|GB|c,a,f,l|1|Musei gratuiti, teatri e mercati
+Edimburgo|GB|Regno Unito|55.953|-3.188|GB|c,a,n|1|Castello, vicoli e colline in città
+Dublino|IE|Irlanda|53.350|-6.260|IRL|c,l,n|1|Pub, Trinity College e scogliere vicine
+Bruxelles|BE|Belgio|50.850|4.352|cont|c,a,e,l|1|Grand-Place, fumetti e quartiere europeo
+Amsterdam|NL|Paesi Bassi|52.373|4.892|cont|c,a,r,l|1|Canali, Rijksmuseum e biciclette
+Berlino|DE|Germania|52.520|13.405|cont|c,a,l,f|1|Storia del Novecento, musei e parchi
+Monaco di Baviera|DE|Germania|48.137|11.575|cont|c,a,f,l|1|Birrerie, pinacoteche e Alpi vicine
+Francoforte|DE|Germania|50.110|8.682|cont|c,l|1|Finanza, fiere e musei sul Meno
+Amburgo|DE|Germania|53.551|9.994|cont|c,f,l|1|Porto, Speicherstadt ed Elbphilharmonie
+Colonia|DE|Germania|50.938|6.960|cont|c,a,l|1|Il Duomo gotico e le fiere
+Düsseldorf|DE|Germania|51.227|6.774|cont|c,l|1|Fiere industriali e città vecchia sul Reno
+Hannover|DE|Germania|52.376|9.732|cont|c,l|1|Grandi fiere e giardini di Herrenhausen
+Norimberga|DE|Germania|49.452|11.077|cont|c,a,l|1|Castello imperiale e mercatino storico
+Vienna|AT|Austria|48.208|16.373|cont|c,a,r,l,f|1|Palazzi imperiali, musica e caffè
+Salisburgo|AT|Austria|47.810|13.055|cont|c,a,g,r|1|Mozart, fortezza e laghi alpini
+Innsbruck|AT|Austria|47.269|11.404|cont|c,g,n|1|Funivia dal centro alle creste
+Zurigo|CH|Svizzera|47.377|8.542|cont|c,l,n|1|Lago, musei e sedi internazionali
+Lugano|CH|Svizzera|46.004|8.951|cont|n,c,l|1|Lago, funicolari e parchi
+Ginevra|CH|Svizzera|46.204|6.143|cont|c,l,n|1|Organizzazioni internazionali sul Lemano
+Praga|CZ|Cechia|50.076|14.438|cont|c,a,r|1|Ponte Carlo, Castello e birrerie
+Budapest|HU|Ungheria|47.498|19.040|cont|c,a,t,r|1|Bagni termali e Danubio illuminato
+Cracovia|PL|Polonia|50.065|19.945|cont|c,a|1|Piazza del Mercato, Wawel e miniere di sale
+Varsavia|PL|Polonia|52.230|21.012|cont|c,l,a|1|Centro ricostruito e affari
+Copenaghen|DK|Danimarca|55.676|12.568|cont|c,f,l|1|Design, porto e Tivoli
+Stoccolma|SE|Svezia|59.329|18.069|cont|c,n,l,f|1|Quattordici isole e il museo Vasa
+Oslo|NO|Norvegia|59.914|10.752|cont|c,n|1|Fiordo, architettura e boschi col tram
+Lubiana|SI|Slovenia|46.056|14.506|cont|c,n,f,r|1|Centro pedonale e lago di Bled vicino
+Zagabria|HR|Croazia|45.815|15.982|cont|c|1|Città alta, mercati e musei curiosi
+Spalato|HR|Croazia|43.508|16.440|cont|m,a|1|Il palazzo di Diocleziano e le isole
+Dubrovnik|HR|Croazia|42.651|18.094|cont|m,a,r|0|Mura sul mare Adriatico
+Atene|GR|Grecia|37.984|23.728|cont|c,a,e|1|Acropoli, quartieri vivi e mare in tram
+Santorini|GR|Grecia|36.417|25.432|SANT|m,r|0|Villaggi bianchi sul bordo della caldera
+Creta (Heraklion)|GR|Grecia|35.339|25.133|CRE|m,a,f,n|0|Cnosso, gole e spiagge
+Corfù|GR|Grecia|39.620|19.920|CORF|m,f|0|Isola verde con fortezze veneziane
+Malta (La Valletta)|MT|Malta|35.899|14.514|MALTA|m,a,c|0|Cavalieri, bastioni e acque chiare
+Bucarest|RO|Romania|44.427|26.103|cont|c,l|1|Architettura Belle Époque e parchi
+Sofia|BG|Bulgaria|42.698|23.322|cont|c,g|1|Rovine romane sotto il monte Vitosha
+Tirana|AL|Albania|41.328|19.819|cont|c,n|0|Capitale fra il mare e le montagne
