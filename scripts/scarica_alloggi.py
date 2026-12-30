@@ -106,8 +106,8 @@ def stelle(t):
 
 def riga(e):
     t = e.get("tags", {})
-    lat, lon = e.get("lat") or e.get("center", {}).get("lat"), e.get("lon") or e.get("center", {}).get("lon")
-    if lat is None or not t.get("name") or t.get("access") == "private" or t.get("disused") == "yes":
+    lat, lon = e["lat"], e["lon"]                 # lo zero è valido: il meridiano di Greenwich passa per Spagna, Francia e Inghilterra
+    if not t.get("name") or t.get("access") == "private" or t.get("disused") == "yes":
         return None
     mail = next((m.strip().lower() for k in ("email", "contact:email") for m in re.split(r"[;, ]+", t.get(k, "")) if EMAIL.match(m.strip())), "")
     tel = re.split(r"[;,]", t.get("phone") or t.get("contact:phone") or t.get("contact:mobile") or t.get("mobile") or "")[0].strip()
