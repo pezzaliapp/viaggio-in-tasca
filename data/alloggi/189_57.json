@@ -14,6 +14,8 @@
 ["Edelweiss Lodge","pensione",0,0,"office@edelweisslodge.at","","https://edelweisslodge.at/",474328,144787],
 ["Eichkatzerl Hütte","appartamento",0,0,"info@eichkatzerl-huett.at","","https://www.eichkatzerl-huette.at/",472589,143651],
 ["Freizeit - Selbstversorgungshaus, Hotel Panorama","pensione",0,0,"info.panorama@gmx.at","+43 664 9218204","https://www.panorama-austria.at/",474298,144678],
+["Gasthaus Triebener Hof","gasthof",0,0,"","","",474870,144872],
+["Gästehaus Huber","pensione",0,0,"","","",474968,144974],
 ["Haus Alpenblick","rifugio",0,0,"","","https://feriendorf-tauerngast.at/unsere-ferienhaeuser.html",474232,144637],
 ["Haus Ritzinger (Horn - Ritzinger)","pensione",0,0,"horn.ritzinger@aon.at","+43 660 1606381","https://horn-ritzinger.at/kontakt.html",474346,144599],
 ["Hotel Moscher","hotel",0,0,"info@moscher.at","+43 3618 204-0","https://www.hotelmoscher.at/",474257,144634],
@@ -27,6 +29,7 @@
 ["Päryhütte","appartamento",0,0,"","","https://www.paery-huette-lachtal.at/",472517,143518],
 ["Rottenmanner Hütte","rifugio",0,0,"","","https://www.rottenmannerhuette.at/",474901,143758],
 ["Schlattererhütte","appartamento",0,0,"","","https://www.almrauschhuetten-lachtal.at",472564,143677],
+["Sloho Bergurlaub","hotel",0,0,"","","",474236,144644],
 ["Stamperlhütt'n","rifugio",0,0,"","","https://feriendorf-tauerngast.at/unsere-ferienhaeuser.html",474237,144634],
 ["Tauern Gast","appartamento",0,0,"info@feriendorf-tauerngast.at","+43 664 73625872","https://feriendorf-tauerngast.at/",474279,144651],
 ["Wuidarahüttn","rifugio",0,0,"","","https://feriendorf-tauerngast.at/unsere-ferienhaeuser.html",474235,144640]]

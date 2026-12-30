@@ -6,9 +6,12 @@
 ["Bleu Charrette","appartamento",0,0,"","+33986469714","https://bleucharrette.fr/",456310,44558],
 ["Camping du Moulin Brûlé","campeggio",3,0,"","","https://le-moulin-brule.com/",456056,43812],
 ["Camping Seasonova Val de Coise","campeggio",4,0,"","","https://campingvaldecoise.fr/",455922,43351],
+["Château de la Charmeraie","pensione",0,0,"","","",457337,44739],
 ["Domaine de Veauchette","appartamento",0,0,"","","https://domainedeveauchette.com/",455612,42524],
+["Gite de France","pensione",0,0,"","","",457149,44066],
 ["Gîte de l'Enclos","appartamento",0,0,"","+33478484236","https://www.gites-de-france.com/fr/auvergne-rhone-alpes/rhone/gite-de-lenclos-69g1612?travelers=2",456517,44282],
 ["Gîte des Ormes","appartamento",0,0,"","+33472771750","https://www.gites-de-france.com/fr/auvergne-rhone-alpes/rhone/gite-des-ormes-pomeys-69g1642?travelers=2",456427,44197],
+["Gîte La Cour de Marius","appartamento",0,0,"","","",456608,44344],
 ["Gîte Maison de Famille","appartamento",0,0,"","+33 6 81 62 54 65","",457190,44345],
 ["Gîtes de Châtelus","appartamento",0,0,"","+33477207612","https://www.gite-de-chatelus.com/",455922,44684],
 ["Hôtel - Restaurant Château Blanchard","hotel",3,0,"","+33477542888","https://www.hotel-chateau-blanchard.com/",456363,43852],
@@ -20,4 +23,5 @@
 ["La Rose des Délices","hotel",3,0,"","","https://larosedesdelices.fr/",455693,43169],
 ["Le Chapi de la Châtelaine","appartamento",0,0,"","","https://www.gites-de-france-loire.com/location-gite-chazelles-sur-lyon-loire-42G2106.html",456359,43833],
 ["Le Clos des Mûriers","appartamento",0,0,"","+33 7 71 88 45 81","https://www.closdesmuriers.com",455273,44557],
+["Les Marroniers","pensione",0,0,"","","",455654,44941],
 ["Tendance Hôtel","hotel",2,0,"h4211@theoriginalshotels.com","+33 4 77 35 43 33","https://www.theoriginalshotels.com/hotels/tendance-hotel",455332,42871]]

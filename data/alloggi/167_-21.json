@@ -6,4 +6,6 @@
 ["Hostal Castilla","ostello",2,0,"","+34 983700078","",418820,-50453],
 ["Hostal La Muralla","ostello",0,0,"","+34 983701959","",418833,-50448],
 ["Hostal Residencia Duque de Osuna","ostello",2,0,"","+34 983700179","https://hostalduquedeosuna.com",418819,-50466],
-["Hotel Vittoria Colonna","hotel",3,0,"","+34 983725087","https://www.hotelvittoriacolonna.es/",418834,-50454]]
+["Hotel Vittoria Colonna","hotel",3,0,"","+34 983725087","https://www.hotelvittoriacolonna.es/",418834,-50454],
+["La Posada del Canal","gasthof",0,0,"","","",419285,-50132],
+["Parillada La Encina","hotel",2,0,"","","",418778,-50369]]

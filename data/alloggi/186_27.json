@@ -9,8 +9,15 @@
 ["Chalet Les Troncs","appartamento",0,0,"reservation.chaletdestroncs@gmail.com","","http://www.chamossaire-lausanne.ch/ACCUEIL.html",465208,69483],
 ["De La Gare","hotel",0,0,"site@hoteldelagare-moudon.ch","+41 21 905 45 88","https://www.hoteldelagare-moudon.ch/",466683,68022],
 ["Ermitage","hotel",3,0,"info@chavacots.ch","+41 21 948 20 40","https://polybau.ch/chavacots",465225,69487],
+["Hôtel de la Gare","hotel",0,0,"","","",465425,68380],
+["Hôtel de Ville","hotel",0,0,"","","",465713,68269],
+["la poularde","hotel",0,0,"","","",467036,69328],
 ["Le Chemin de Fer","hotel",0,0,"","+41 21 905 70 91","https://www.hotel-chemin-de-fer.ch/",466682,67999],
+["Les Brits","pensione",0,0,"","","",466460,67854],
+["Les Neues","pensione",0,0,"","","",466460,67854],
 ["Lion d'Or","hotel",0,0,"info@hotelliondor.ch","+41 26 652 22 96","https://hotelliondor.ch/",466967,69180],
 ["Maison des jeunes Ecoteaux","appartamento",0,0,"admin@oron.ch","","https://www.oron.ch/N4495/ecoteaux.html",465447,68569],
 ["Restaurant Hôtel de Ville d'Attalens","hotel",0,0,"","+41 21 947 41 07","https://hoteldevilleattalens.ch",465091,68487],
-["St-Georges","hotel",0,0,"","+41266524410","https://www.hotel-stgeorges.ch/",466963,69183]]
+["St-Georges","hotel",0,0,"","+41266524410","https://www.hotel-stgeorges.ch/",466963,69183],
+["Terminus Hotel","hotel",0,0,"","","",466942,69134],
+["Ô Mazot de l'Epine","pensione",0,0,"","","",466943,69531]]

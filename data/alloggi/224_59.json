@@ -1,9 +1,13 @@
 [["Best Western","hotel",0,0,"info@bestwesternkarlshamn.se","+46 454 58 87 00","https://www.bestwesternkarlshamn.se/",561903,148468],
 ["First Hotel Carlshamn","hotel",0,0,"carlshamn@firsthotels.se","+46 454 89000","https://www.firsthotels.com/Our-hotels/Hotels-in-Sweden/Karlshamn/First-Hotel-Carlshamn/",561682,148623],
+["Gullkråkan Pensionat","bb",0,0,"","","",561379,149847],
+["Hotel Carlshamn","hotel",0,0,"","","",561684,148632],
 ["Hotell Bode","pensione",0,0,"info@hotellbode.se","+46 454 31500","http://www.hotellbode.se",561721,148600],
 ["Innergårdens Bed & Breakfast","bb",0,0,"","+46 73 413 92 26","https://b4.boka-blekinge.se/sv/boende/143298/innerg%c3%a5rdens-bed-breakfast/detaljer",561744,148627],
 ["Karlshamns Vandrarhem","ostello",0,0,"info@hotellkarlshamn.se","+46 454 14040","http://www.hotellkarlshamn.se/",561734,148677],
+["Kolleviks Camping","campeggio",0,0,"","+46 454 19280","http://kollevikscamping.se/",561594,148927],
 ["Långasjönäs Camping och Stugby","campeggio",0,0,"","+46 454 320691","https://www.langasjonas.com/",562301,148550],
 ["Mormors Bakeri","bb",0,0,"","","https://mormorsbakeri.se/1262-2/",562300,148676],
 ["Port Hotell","hotel",0,0,"box@porthotel.se","+46 454 14220","https://www.porthotel.se/",561761,148581],
-["Solsta Tower","hotel",0,0,"info@solstatowers.se","+46 454 329790","https://www.solstatowers.se/",562043,148312]]
+["Solsta Tower","hotel",0,0,"info@solstatowers.se","+46 454 329790","https://www.solstatowers.se/",562043,148312],
+["Villa Sharevik","bb",0,0,"","","",560418,147712]]

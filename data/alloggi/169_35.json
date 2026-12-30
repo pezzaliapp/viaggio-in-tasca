@@ -2,7 +2,10 @@
 ["Acciola","campeggio",2,0,"","","https://www.acciola.com/",422504,88164],
 ["Auberge de la Forêt","gasthof",0,0,"","+33 4 95 65 09 98","https://www.auberge-foret-bonifatu.com/",424422,88542],
 ["Camping Monte Cinto","campeggio",0,0,"info@camping-montecintu.com","+33 4 95 48 04 45","https://www.campingmontecinto-asco.com/",424149,89453],
+["gîte d’étape d’Albertacce","hotel",0,0,"","","",423283,89877],
+["Hotel a Sant' Anna","hotel",0,0,"","","",423281,89861],
 ["Hôtel Castel De Vergio","hotel",0,0,"","+33 4 95 48 00 01","http://hotel-castel-vergio.com",422868,88927],
+["Hôtel La Chataigneraie","hotel",0,0,"","","",422532,87957],
 ["Hôtel Restaurant le Chalet","hotel",0,0,"hotel.le-chalet@wanadoo.fr","+33 4 95 47 81 08","https://www.hotel-lechalet-asco.com/hotel-asco-corse/",424034,89232],
 ["Hôtel Scopa Rossa","hotel",0,0,"","+33 4 95 26 20 22","",422516,88121],
 ["Refuge d'Ascu-Stagnu","rifugio",0,0,"infos@pnr-corse.fr","+33 4 95 51 79 10","https://pnr-resa.corsica/refuge.php?id_refuge=3",424035,89224],
@@ -10,4 +13,5 @@
 ["Refuge de Ciottulu di i Mori","rifugio",0,0,"","","https://pnr-resa.corsica/refuge.php?id_refuge=5",423350,88681],
 ["Refuge de l´Ortu di u Piobbu","rifugio",0,0,"","","https://pnr-resa.corsica/refuge.php?id_refuge=1",424652,89069],
 ["Refuge de Puscaghia","rifugio",0,0,"","","https://www.facebook.com/Puscaghja",423159,88402],
-["Refuge de Tighiettu","rifugio",0,0,"","","https://www.le-gr20.fr/pages/les-refuges/le-refuge-de-tighjettu.html",423623,89088]]
+["Refuge de Tighiettu","rifugio",0,0,"","","https://www.le-gr20.fr/pages/les-refuges/le-refuge-de-tighjettu.html",423623,89088],
+["U Pozzu","hotel",0,0,"","","",422517,88093]]

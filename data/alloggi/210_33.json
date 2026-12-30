@@ -1,4 +1,5 @@
 [["Am Kaponier","hotel",3,0,"","+49 4441 92320","https://www.kaponier.de/",527278,82843],
+["BDKJ Jugendhof","campeggio",0,0,"","","https://www.bdkj-jugendhof.de/zelten",527046,83065],
 ["BDKJ-Jugendhof Vechta","ostello",0,0,"info@bdkj-jugendhof.de","+49 4441 917986 0","https://www.bdkj-jugendhof.de/",527043,83066],
 ["Boutique Hotel Melchers","hotel",0,0,"info@hotelmelchers.de","+49 4441 9515775","https://www.hotelmelchers.de",527280,82853],
 ["Camping am Hotel Seeblick","campeggio",0,0,"","+49 5447 9211778","https://www.hotel-seeblick-duemmersee.de/Hotel_Seeblick/Camping.html",525262,83597],
@@ -13,6 +14,7 @@
 ["Ferienwohnung Kramer","appartamento",0,0,"maler.berndkramer@gmail.com","+49 5491 7563","http://www.kramer-fewo.de/",525562,82870],
 ["Gästehaus am Bahnhof","hotel",0,0,"info@hotel-vechta.de","+49 4441 928332","https://hotel-vechta.de/",527297,82814],
 ["Gästehaus Gut Welpe","pensione",0,0,"","","https://www.gut-fuechtel.de/de/gaestehaus/gaestehaus-gut-welpe",527141,83010],
+["Hotel + Restaurant Strangmeyer","hotel",0,0,"","","",526094,83769],
 ["Hotel - Restaurant Zum Jagdhorn","hotel",0,0,"info@zumjagdhorn.de","+49 5441 2202","http://www.zumjagdhorn.de/",526217,83828],
 ["Hotel Awen","hotel",0,0,"info@awenhotel.de","+49 4441 957 99 77","https://www.awenhotel.de",527136,82848],
 ["Hotel Zur Alten Post","hotel",0,0,"info@hotel-garni-zur-alten-post.de","+49 5447 99400","https://www.hotel-garni-zur-alten-post.de/",525230,83714],
@@ -29,4 +31,5 @@
 ["Studentenwohnheim Am Sonnenkamp","pensione",0,0,"","+49 541 33107 26","https://www.studentenwerk-osnabrueck.de/de/studentisches-wohnen/wohnanlagen-lageplan-mietpreise/vechta-universitaetsstrasse-9.html",527180,82950],
 ["Tiemannshof","campeggio",0,0,"","+49 5447 921339","https://www.tiemanns-hof.de",525215,83635],
 ["Villa Linda","hotel",0,0,"villa-linda@web.de","+49 4441 8879656","http://www.villalinda.de/",527328,82908],
-["Villa Prinzhorn","hotel",0,0,"info@villa-prinzhorn.de","+49 5441 995150","http://www.villa-prinzhorn.de/",526062,83734]]
+["Villa Prinzhorn","hotel",0,0,"info@villa-prinzhorn.de","+49 5441 995150","http://www.villa-prinzhorn.de/",526062,83734],
+["Zum Tannenhof","hotel",0,0,"","","",527131,82919]]

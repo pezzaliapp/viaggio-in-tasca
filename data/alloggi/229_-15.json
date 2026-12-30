@@ -2,10 +2,12 @@
 ["Butterfly Cottage","appartamento",0,0,"","+44 1479 873235","https://www.garden-park.co.uk/",573298,-36061],
 ["Craggan Mill","appartamento",0,0,"gnl@greatnorthlodges.co.uk","+44 1479 812266","https://www.greatnorthlodges.co.uk/accommodation/craggan-mill/",573160,-36260],
 ["Creggan","appartamento",0,0,"","","https://speysidecottage.co.uk/",572635,-36413],
+["Dunallen House","pensione",0,0,"","","",573293,-36074],
 ["Garden Park Guest House","bb",0,0,"relax@garden-park.co.uk","+44 1479 873235","https://www.garden-park.co.uk/",573295,-36061],
 ["Garth Hotel","hotel",0,0,"","","https://www.garthhotel.com",573333,-36058],
 ["Grant Arms Hotel","hotel",0,0,"","","http://www.grantarmshotel.com/",573317,-36064],
 ["Grantown-on-Spey Caravan Park","campeggio",0,0,"","","https://www.caravanscotland.com/",573354,-36173],
+["Haus Alba B&B","bb",0,0,"","","",573306,-36080],
 ["Inverallan House","appartamento",0,0,"mail@strathspey-estate.co.uk","+44 1542 840777","https://seafield-estate.co.uk/recreation-sports/accommodation-corporate-private",573146,-36188],
 ["Kinross House","pensione",0,0,"","+44 1479 872042","http://www.kinrosshouse.co.uk/",573268,-36095],
 ["Moray Lodge","appartamento",0,0,"hello@moraylodge.co.uk","+44 7540 056680","https://www.moraylodge.co.uk/",573321,-36138],
@@ -20,4 +22,6 @@
 ["The Craiglynne Hotel","hotel",0,0,"","+44 1479 872 579","https://www.crerarhotels.com/the-craiglynne-hotel",573263,-36156],
 ["The Grey House","appartamento",0,0,"","+44 7740 374329","https://greyhousenethy.co.uk/",572688,-36533],
 ["The Lazy Duck","campeggio",0,0,"","","https://www.lazyduck.co.uk/",572637,-36323],
-["The Pines House","appartamento",0,0,"info@thepineshouse.com","+44 1479 873601","https://www.thepineshouse.com/",573257,-36110]]
+["The Pines House","appartamento",0,0,"info@thepineshouse.com","+44 1479 873601","https://www.thepineshouse.com/",573257,-36110],
+["The Speyside Hotel","hotel",0,0,"","","",573301,-36138],
+["Tigh na Sgiath","hotel",0,0,"","","",573023,-36735]]

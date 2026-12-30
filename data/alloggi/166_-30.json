@@ -1,6 +1,9 @@
 [["Albergaria Borges","hotel",3,0,"geral@hotelalbergariaborges.pt","+351 276 351450","http://www.hotelalbergariaborges.com/",417156,-74879],
+["Albergaria Tony da Silva","hotel",0,0,"","","",416049,-73108],
 ["Alojamento Central","pensione",0,0,"","+351 276 098 361","",417402,-74706],
 ["Café Restaurante Hospedaria Cá te Espero","pensione",0,0,"","+351 276 326852","",417386,-74702],
+["Casa da Roseira","pensione",0,0,"","","",416162,-73567],
+["Casa de Samaiões","hotel",0,0,"","","",416983,-74758],
 ["Casa Guardião","pensione",0,0,"casaguardiaon2@gmail.com","+351 924 032 849","https://castelohotel.pt/casa-guardiao/",417378,-74666],
 ["Castelo Hotel","hotel",0,0,"geral@castelohotel.pt","+351 276 249270","https://castelohotel.pt/",417405,-74728],
 ["Ester Guest House","pensione",0,0,"esterguesthouse@sapo.pt","+351 93 4422009","",417385,-74701],
@@ -10,6 +13,7 @@
 ["Hospedaria Florinda","pensione",0,0,"hospedariaflorinda@sapo.pt","+351 276 333392","http://www.hospedariaflorinda.com/",417405,-74724],
 ["Hotel 4 Estações","hotel",2,0,"info@hotel4estacoes.net","+351 276 333986","https://hotel4estacoes.net/",417341,-74597],
 ["Hotel Brites","hotel",2,0,"hotel.brites@gmail.com","+351 276 332777","",417338,-74590],
+["Hotel Cândido","hotel",0,0,"","","",416041,-73105],
 ["Hotel das Termas","hotel",3,0,"celina.nobre@sapo.pt","+351 276 333280","http://www.hoteltermas.pt/",417378,-74695],
 ["Hotel Encostas de Nantes","hotel",3,0,"encostasdenantes@gmail.com","+351 276 322033","http://www.encostasdenantes.com/",417178,-74536],
 ["Hotel Jardim das Caldas","pensione",0,0,"jardimdascaldas@mail.telepac.pt","+351 276 331180","http://jardimdascaldas.com/",417378,-74701],
@@ -19,4 +23,6 @@
 ["Hotel São Neutel","hotel",0,0,"","+351 276 333632","",417491,-74637],
 ["Ibis Styles Chaves","hotel",0,0,"ha6h6@accor.com","+351 276 249 440","https://all.accor.com/hotel/A6H6/index.en.shtml",417386,-74687],
 ["Petrus Hotel","hotel",3,0,"info@petrushotel.com","+351 276 351500","http://www.petrushotel.com/",417385,-74712],
-["Residencial Bem Estar","pensione",0,0,"residencialbemestar@hotmail.com","+351 276 351280","https://www.bemestar-chaves.com/",417407,-74716]]
+["Residencial Bem Estar","pensione",0,0,"residencialbemestar@hotmail.com","+351 276 351280","https://www.bemestar-chaves.com/",417407,-74716],
+["Residencial Gregório","hotel",0,0,"","","",416060,-73101],
+["Residencial Zé Luis","hotel",0,0,"","","",417068,-74976]]

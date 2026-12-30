@@ -5,10 +5,13 @@
 ["Camping l'Ermitage","campeggio",3,0,"camping-ermitage@wanadoo.fr","+33 233 500901","https://mirabel-ermitage.com",488527,-15805],
 ["Camping Les Dunes - COUDEVILLE SUR MER","campeggio",0,0,"","","https://www.camping-lesdunes-coudeville.fr/en/",488857,-15683],
 ["Château de Lez-Eaux","campeggio",5,0,"","","https://www.lez-eaux.com/",487969,-15254],
+["Hôtel de la Baie","hotel",0,0,"","","",488524,-15815],
 ["Hôtel des Bains","hotel",0,0,"hoteldbains@yahoo.fr","+33 2 33 50 17 31","https://www.hoteldesbains-granville.com/",488389,-15982],
+["Hôtel des Pins","hotel",0,0,"","","",487762,-15678],
 ["Hôtel du Musée Granville","hotel",0,0,"reservation@hotel-musee-granville.com","+33 2 33 50 03 00","https://www.hoteldumuseegranville.com/fr/",488399,-15943],
 ["Ibis","hotel",0,0,"h2994@accor.com","+33 2 33 90 48 08","https://all.accor.com/hotel/2994/index.fr.shtml",488343,-16004],
 ["Ibis Budget","hotel",0,0,"h5317@accor.com","08 92 68 09 72","https://all.accor.com/hotel/5317/index.fr.shtml",488383,-15449],
+["L'ermitage","hotel",0,0,"","","",488521,-15826],
 ["L'Etoile de Mer","campeggio",0,0,"camping.etoiledemer@wanadoo.fr","+33233496929","https://laliguenormandie.org/en-normandie/camping-etoile-de-mer/",487893,-15683],
 ["L'Oasis de la plage","campeggio",0,0,"","","https://www.loasisdelaplage.com/camping-donville-les-bains",488613,-15777],
 ["La Cocotte Normande","hotel",0,0,"","+33 983 688 286","https://www.cocottenormande.fr/",488837,-15283],
@@ -17,6 +20,8 @@
 ["La Route Blanche","campeggio",5,0,"route-blanche@capfun.com","+33 2 33 50 23 31","https://www.campinglarouteblanche.com/",488693,-15625],
 ["La Vanlée","campeggio",0,0,"","","https://www.camping-vanlee.fr",489094,-15646],
 ["Le Drakkar","campeggio",0,0,"","+33 2 33 59 96 26","",487967,-15609],
+["Le relais des îles","hotel",0,0,"","","",488878,-15699],
 ["Les Oiseaux du Cap","appartamento",0,0,"les.oiseaux.du.cap@gmail.com","","https://lesoiseauxdescaps.my.canva.site/",488364,-15914],
 ["Les Peupliers","campeggio",0,0,"campingpeupliers@night-day.fr","+33233476773","https://www.night-and-day.fr/camping/31-camping-les-peupliers",489578,-15535],
-["Mercure Granville","hotel",0,0,"h6644@accor.com","+33 2 33 91 19 19","https://all.accor.com/hotel/6644/index.fr.shtml",488397,-15968]]
+["Mercure Granville","hotel",0,0,"h6644@accor.com","+33 2 33 91 19 19","https://all.accor.com/hotel/6644/index.fr.shtml",488397,-15968],
+["Villa Bonheur","hotel",0,0,"","+336 52 98 35 56","",488269,-15577]]

@@ -1,4 +1,5 @@
-[["Burg Lohra","ostello",0,0,"","","http://www.openhouses.de/AusgewaehlteOrte/BurgLohra",514134,106335],
+[["Amtshof","hotel",0,0,"","","",512505,105689],
+["Burg Lohra","ostello",0,0,"","","http://www.openhouses.de/AusgewaehlteOrte/BurgLohra",514134,106335],
 ["Campingplatz \"Am Hünstein\"","campeggio",0,0,"campinghuenstein@t-online.de","+49 36334 13999","http://www.campingplatzhünstein.de/",514317,107177],
 ["Deutsches Haus","hotel",0,0,"zumdeutschenhaus@t-online.de","+49 36338 48440","",514137,105357],
 ["Erlebnisbauernhof Kleinberndten","ostello",0,0,"","","https://www.erlebnisbauernhof-online.de/",513747,106613],
@@ -10,10 +11,13 @@
 ["Haus Vogelberg","appartamento",0,0,"jolapanic@web.de","+49 36338 893084","https://www.haus-vogelberg.de",514360,105669],
 ["Helbehaus","appartamento",0,0,"","+49 36338 61804","",513801,106146],
 ["Herberge \"Jugendbegegnungsstätte\"","pensione",0,0,"","","https://www.erlebnisbauernhof-online.de/a012.html",513755,106608],
+["Langer Gang","hotel",0,0,"","","",512506,105672],
 ["Lissy‘s alte Schmiede","appartamento",0,0,"","+49173 4084046","https://www.booking.com/hotel/de/lissys-alte-schmiede.de.html",514932,106910],
 ["Pension & Erlebnisbauernhof","agriturismo",0,0,"","+49 36029 82152","https://www.pension-hohbein.de/",513449,105922],
 ["Pension Bartels","pensione",0,0,"pension.bartels@web.de","+49 36029 82684","https://www.pension-bartels.de/",513053,105630],
 ["Pension Jägerhof","pensione",0,0,"","+49 36338 62786","",514129,105278],
 ["Pension Linsel","pensione",0,0,"v-linsel@t-online.de","+49 36020 74609","",512820,107295],
 ["Pension Schachtblick","pensione",0,0,"schachtblick@msn.com","+49 36338 3510","https://www.pension-schachtblick.de",514554,105993],
-["Thüringer Hof","hotel",0,0,"hotel-thueringer-hof@t-online.de","+49 36020 7870","https://www.thueringer-hof-ebeleben.de/",512826,107337]]
+["Pilgerherberge","pensione",0,0,"","","",512509,105692],
+["Thüringer Hof","hotel",0,0,"hotel-thueringer-hof@t-online.de","+49 36020 7870","https://www.thueringer-hof-ebeleben.de/",512826,107337],
+["Waldhaus","hotel",0,0,"","","",513947,107459]]

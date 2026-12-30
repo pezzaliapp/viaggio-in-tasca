@@ -1,4 +1,5 @@
-[["Brit Hôtel","hotel",3,0,"loches@brithotel.fr","+33 2 47 59 36 47","https://loches.brithotel.fr",471312,9831],
+[["Auberge de l'Indre","gasthof",0,0,"","","",471812,9673],
+["Brit Hôtel","hotel",3,0,"loches@brithotel.fr","+33 2 47 59 36 47","https://loches.brithotel.fr",471312,9831],
 ["Camping de la Touche","campeggio",0,0,"","+33 2 47 59 54 94","https://www.theloirevalley.com",470553,8462],
 ["Cèdre et Charme","bb",0,0,"anne@cedre-et-charme.fr","+33 6 32 15 19 31","https://cedre-et-charme.fr/",472252,7737],
 ["Domaine de la Grangée","appartamento",0,0,"domainedelagrangee@gmail.com","+33 2 47 92 03 44","https://www.domainedelagrangee.com",470842,7857],
@@ -6,9 +7,15 @@
 ["Gîte Reignac-sur-Indre","hotel",0,0,"","","https://www.airbnb.fr/rooms/1015919854697579463",472285,9161],
 ["Hôtel de France","hotel",2,0,"","","http://www.hoteldefrance-loches.com/",471286,9972],
 ["Hôtel de la Cité Royale","hotel",4,0,"","+33 2 47 85 96 96","https://www.bestwestern.fr/fr/hotel-Loches-Best-Western-Plus-Hotel-de-la-Cite-Royale-93926",471291,9945],
+["La Bihourderie","pensione",0,0,"","","",472001,9248],
 ["La little Maison","pensione",0,0,"info@lalittlemaison.com","+33 6 60 51 72 51","https://www.lalittlemaison.com",471272,9973],
 ["La Maison de l'Argentier du Roy","pensione",0,0,"postmaster@argentier-du-roy.eu","+33 2 47 91 6286","https://www.argentier-du-roy.com/",471271,9994],
+["Le Clos des Sources","hotel",0,0,"","","",472142,8345],
+["Le Cèdre","hotel",0,0,"","","",472147,8330],
 ["Le Gîte du Chevalier","appartamento",4,0,"","","https://gite-chateaux-loire.eu/index.html",471269,9994],
 ["Le Presbytère","pensione",0,0,"lepresbytere37@orange.fr","+33 2 47 59 65 25","https://www.chambres-hotes-loches.com/",471263,9987],
 ["Les Oiseaux du Cèdre","appartamento",0,0,"anne@cedre-et-charme.fr","+33 6 32 15 19 31","https://cedre-et-charme.fr/gite-les-oiseaux-du-cedre/",472253,7735],
-["Moulin de Follaine","pensione",0,0,"moulindelafollaine@wanadoo.fr","+33 2 47 92 57 91","https://www.moulindefollaine.com/",472114,9542]]
+["Manoir de la Rousselière","pensione",0,0,"","","",471010,9408],
+["Mazmoura","hotel",2,0,"","","",472128,8989],
+["Moulin de Follaine","pensione",0,0,"moulindelafollaine@wanadoo.fr","+33 2 47 92 57 91","https://www.moulindefollaine.com/",472114,9542],
+["Une Maison en Touraine","pensione",0,0,"","","",472266,7714]]

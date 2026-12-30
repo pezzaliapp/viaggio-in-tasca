@@ -1,6 +1,11 @@
 [["B&B Køge Centrum","bb",0,0,"bedandbreakfast@thur.dk","+45 25152284","http://www.thur.dk/",554519,121833],
 ["Centralhotellet","hotel",0,0,"","+45 56650696","https://centralhotellet.dk/",554566,121801],
+["Comwell Køge Strand","hotel",0,0,"","","",554475,121919],
+["Dalby Hotel","hotel",0,0,"","","",553078,120498],
 ["Danhostel Udsigten Faxe","ostello",0,0,"faxe@danhostel.dk","+45 56 71 41 81","https://www.danhostelfaxe.dk/",552570,121230],
+["Det Gamle Apotek","bb",0,0,"","","",552958,120019],
+["Four Points Flex by Sheraton","hotel",0,0,"","","",554521,121852],
+["Gl. Hastrup Bed & Breakfast","bb",0,0,"","","",554271,121780],
 ["Højelse Vinkælder","pensione",0,0,"","","https://hoejelsevinkaelder.dk/",554923,121212],
 ["Køge & Vallø Camping","campeggio",0,0,"","+45 56652851","https://valloecamping.dk/",554438,121932],
 ["Lerskovens teltplads","campeggio",0,0,"","","https://udinaturen.dk/facilitet/primitiv-overnatningsplads/?id=3579d238-bbc9-402a-b133-5a668cbb1095",553525,121692],
@@ -8,4 +13,5 @@
 ["Picobello B&B","bb",0,0,"booking@piccobello-bnb.dk","+45 40 14 08 38","https://piccobello-bnb.dk/",553975,122361],
 ["Rox Resort","hotel",0,0,"","","https://roxresort.com/",554730,121957],
 ["Spanager Naturlejrplads","campeggio",0,0,"","","https://www.visitkoege.dk/koege/planlaeg-din-tur/spanager-naturlejrplads-ved-koege-gdk619891",554793,120530],
-["Tokkeruplund","pensione",0,0,"","","https://tokkeruplund.dk/wp-signup.php?new=honseriget.dk",552984,121341]]
+["Tokkeruplund","pensione",0,0,"","","https://tokkeruplund.dk/wp-signup.php?new=honseriget.dk",552984,121341],
+["Vallø Slotskro","hotel",0,0,"","+45 56266266","http://www.valloslotskro.dk/restaurant.php",554010,122109]]

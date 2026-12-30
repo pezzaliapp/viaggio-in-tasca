@@ -7,5 +7,7 @@
 ["Ferme de la Haute Maison","pensione",0,0,"contact@fdhm.fr","+33 6 19 27 44 55","http://www.fdhm.fr",485372,32078],
 ["Gite Millet","pensione",0,0,"","+33 6 12 08 55 86","http://www.gitemillet.fr",485602,32184],
 ["Gîte municipal de la Brie Perchée","appartamento",0,0,"","+33 1 64 25 64 17","",486905,30028],
+["Hôitel de la Gare","hotel",0,0,"","","",485611,30123],
 ["L'Écurie d'Emma","appartamento",0,0,"","+33 6 78 96 86 66","https://www.l-ecurie-d-emma.com/",485919,30749],
-["Les Castelblotines","pensione",0,0,"lescastelblotines@hotmail.fr","+33 1 64 01 65 12","http://www.lescastelblotines.fr/",485888,31086]]
+["Les Castelblotines","pensione",0,0,"lescastelblotines@hotmail.fr","+33 1 64 01 65 12","http://www.lescastelblotines.fr/",485888,31086],
+["Les Étangs Fleuris","campeggio",3,0,"contact@etangs-fleuris.com","","https://etangsfleuris.com/",487312,30479]]

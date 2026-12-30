@@ -4,8 +4,16 @@
 ["Albergue de Presedo","ostello",0,0,"","+34 608616533","",432053,-82655],
 ["Albergue San Lorenzo de Bruma","ostello",0,0,"alberguesanlorenzodebruma@gmail.com","+34 619 464 240","http://www.alberguesanlorenzobruma.com",431523,-83633],
 ["Casa das Veigas","hotel",0,0,"casadasveigas@casadasveigas.es","+34 607353367","http://www.casadasveigas.es",432216,-83291],
+["Casa Juanito","hotel",0,0,"","","",432119,-83591],
+["Casa Rural","pensione",0,0,"","","",430960,-83818],
 ["Casa Rural Antón Veiras","appartamento",0,0,"","","https://www.casaruralantonveiras.es/",430776,-83815],
+["Casa San Pedro","hotel",0,0,"","","",431230,-83814],
 ["Casal Dezaoito","pensione",0,0,"","+34 981 68 04 10","",430793,-84181],
 ["Costa da Égoa","hotel",0,0,"info@costadaegoa.com","+34 981 100 522","http://www.costadaegoa.com/",431877,-83679],
+["Hostal Louro","pensione",0,0,"","","",430763,-84091],
 ["Hotel Alda Camiño Inglés","hotel",0,0,"","","https://www.aldahotels.es/hoteles/galicia/a-coruna/hotel-alda-camino-ingles",430759,-84081],
-["Hotel Barreiro","hotel",0,0,"","","https://hotelbarreiro.com/",431168,-83981]]
+["Hotel Barreiro","hotel",0,0,"","","https://hotelbarreiro.com/",431168,-83981],
+["Hotel Canaima","hotel",0,0,"","","",431535,-83805],
+["Hotel Santa Cruz","hotel",0,0,"","","",430346,-84257],
+["Pensión O Mesón Novo","hotel",0,0,"","","",431522,-83813],
+["Pensión Restaurante Angelita","pensione",2,0,"","","",432486,-83601]]

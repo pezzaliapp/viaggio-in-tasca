@@ -9,12 +9,16 @@
 ["Hotel Goldener Anker","hotel",0,0,"","","https://www.goldener-anker-torgau.de",515587,130047],
 ["Hotel Schloss Triestewitz","hotel",0,0,"","+49 34222 40254","https://www.schloss-triestewitz.de/",515329,130992],
 ["Hotel zum Markt","pensione",0,0,"","+49 3421 711379","http://www.hotel-pension-zum-markt.de/",515597,130037],
+["Hotel-Pension zum Markt","hotel",0,0,"","","",515599,130029],
 ["Pension Gotthardt","pensione",0,0,"","","http://www.pension-gotthardt.de",515614,130082],
 ["Pension Lindenstraße","hotel",0,0,"","+49 35365 4010","",515944,132348],
 ["Pension Schneidewind","pensione",0,0,"kontakt@pension-schneidewind.com","+49 3421 717870","https://pension-schneidewind.com/",515529,130332],
+["Pension Ulrich","pensione",0,0,"","","",517335,130453],
 ["Pensionsgasthof \"Deutsches Haus\"","gasthof",0,0,"","+49 3421 712712","https://www.deutsches-haus-torgau.de/",515595,130007],
+["Schloß Grochwitz","hotel",0,0,"","","",517025,132202],
 ["Schloß Pülswerda","hotel",0,0,"","","https://www.schloss-puelswerda.de/",515261,130715],
 ["Schröder's Motel","hotel",0,0,"info@schroeders-motel.de","+49 163 1604847","http://www.schroeders-motel.de",515992,131257],
 ["TraumHaus ElsterPark","hotel",0,0,"","+49 353548300","https://www.elsterpark-herzberg.de/beherbergung/traumhaus/",516858,132457],
 ["Wenzels Hof","hotel",0,0,"wenzelshof@zwethau.de","+49 3421 73110","http://www.wenzelshof.de",515808,130401],
-["Zimmervermietung Haufe","pensione",0,0,"fwhauffe@aol.com","+49 15112158069","https://zimmer-hauffe.de/",515604,130075]]
+["Zimmervermietung Haufe","pensione",0,0,"fwhauffe@aol.com","+49 15112158069","https://zimmer-hauffe.de/",515604,130075],
+["Zum Alten Salzhof","pensione",0,0,"","","",515568,130077]]

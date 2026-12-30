@@ -5,11 +5,15 @@
 ["Camping de Saint-Quentin","campeggio",0,0,"auberge.camping@ville-saint-quentin.fr","+33 3 23 62 68 66","https://www.saint-quentin-tourisme.fr/hebergement/camping-municipal-de-saint-quentin",498550,33092],
 ["Gîte du Frêne","appartamento",3,0,"","+33 7 62 94 13 72","http://www.gitedufrene.fr/",499467,34107],
 ["Hôtel balladins","hotel",0,0,"","","https://www.balladins.com/fr/mon-hotel/gauchy/",498194,32962],
+["Hôtel des Canonniers","hotel",0,0,"","","",498449,32862],
 ["Ibis","hotel",0,0,"h1641@accor.com","+33 3 23 67 40 40","https://all.accor.com/hotel/1641/index.fr.shtml",498472,32890],
 ["ibis budget Saint-Quentin","hotel",0,0,"h7410@accor.com","0 892 70 12 79","https://all.accor.com/hotel/7410/index.fr.shtml",498431,32945],
+["Kyriad","hotel",0,0,"","","",498538,32674],
 ["La Filature","appartamento",0,0,"","+33 3 23 62 50 63","https://www.lafilature02100.com/",498469,32839],
+["Le Château","hotel",0,0,"","","",498233,33346],
 ["Le Colvert","campeggio",2,0,"","+33 3 23 68 22 08","https://www.campinglecolvert.fr",498468,33496],
 ["Le Florence","hotel",0,0,"","+33 3 23 64 22 22","https://www.hotel-le-florence.fr/",498461,32844],
 ["Le Picardy","hotel",4,0,"","","https://lepicardyhotel.com",498424,32936],
 ["Le Saint-Quentin","hotel",0,0,"","","https://hotel-lestquentin.com/",498391,33009],
-["Les coulisses du théâtre","hotel",0,0,"","","https://www.hotel-coulisses-du-theatre.com/",498461,32863]]
+["Les coulisses du théâtre","hotel",0,0,"","","https://www.hotel-coulisses-du-theatre.com/",498461,32863],
+["Première Classe","hotel",0,0,"","","",498548,32595]]

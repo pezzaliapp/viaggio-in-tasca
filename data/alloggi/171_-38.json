@@ -19,9 +19,13 @@
 ["Hotel Costa da Morte","hotel",0,0,"","+34 981192543","https://www.hotelcostadamorte.net",429053,-92645],
 ["Hotel Naturaleza Mar da Ardora","hotel",0,0,"","+34 667641304","http://hotelmardaardora.com/",429077,-92689],
 ["Hotel Rústico Finisterrae","hotel",0,0,"info@hotelrusticofinisterrae.com","+34 620 63 85 84","https://hotelrusticofinisterrae.com/",429049,-92692],
+["Hotel Rústico Prado da Viña","hotel",0,0,"","","",429091,-92655],
 ["Hotel Sempre Fisterra","hotel",3,0,"info@semprefisterra.com","+34 613 020 430","https://www.semprefisterra.com",429066,-92631],
 ["Hotel Temático do Banco Azul","hotel",0,0,"","","https://hoteldobancoazul.com",429057,-92618],
 ["La Casa de Ana","appartamento",0,0,"info@lacasadeanafisterra.com","+34649933379","https://lacasadeanafisterra.com/",429150,-92656],
 ["Langosteira","hotel",0,0,"","","https://www.hotellangosteira.com/gl/",429114,-92639],
 ["Mar de Fisterra","hotel",0,0,"hotelmardefisterra@gmail.com","+34 981740204","https://hotelmardefisterra.com/",429135,-92647],
-["O Semáforo de Fisterra","hotel",0,0,"info@hotelsemaforodefisterra.com","+34 981 11 02 10","https://www.hotelsemaforodefisterra.com/",428831,-92719]]
+["O Semáforo de Fisterra","hotel",0,0,"info@hotelsemaforodefisterra.com","+34 981 11 02 10","https://www.hotelsemaforodefisterra.com/",428831,-92719],
+["Pensión López","pensione",0,0,"","","",429092,-92628],
+["Residencia Turística Mirador Fin da Terra","pensione",0,0,"","","",429091,-92644],
+["Vida Finisterre Centro","hotel",0,0,"","","",429073,-92643]]

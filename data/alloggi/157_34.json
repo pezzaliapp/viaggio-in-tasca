@@ -1,4 +1,5 @@
 [["Agricampeggio Donne Rurali","campeggio",0,0,"","+39 328 5666575","",392856,86373],
+["Agriturismo Gragonti","agriturismo",0,0,"","","",394999,85151],
 ["Agriturismo Il Paradiso","agriturismo",0,0,"","+39 339 443 6104","https://www.agriturismoilparadiso.com/",392617,85600],
 ["Agriturismo Il Pesco","agriturismo",0,0,"","+39 070 931 4327","",393953,86996],
 ["Agriturismo Monte Majore","agriturismo",0,0,"","","http://m.agriturismo.it/it/agriturismi/sardegna/carbonia-iglesias/MonteMajore-8700360/index.html",392728,87356],
@@ -6,10 +7,16 @@
 ["Agriturismo Saludi e Trigu","agriturismo",0,0,"","+39 331 3793226","",393144,86137],
 ["BaregAlta","appartamento",0,0,"","+393405442471","",392644,85390],
 ["Casa Monica Vacanze","pensione",0,0,"casamonicavacanze@monicaretino.it","+39 348 321 2793","",393156,85341],
+["Euro Hotel","hotel",0,0,"","","",393095,85330],
 ["Hotel Corte Rubja","hotel",0,0,"","","https://www.corterubja.it/",392972,85546],
 ["Hotel Ester","hotel",3,0,"hotelester@gmail.com","+39 070 9315727","http://www.esterhotel.com/",394556,87493],
+["Il rifugio dei minatori","hotel",0,0,"","","",393096,85280],
 ["L'Asfodelo","pensione",0,0,"","+39 070 931 0057","",394734,87452],
 ["La Babbajola","pensione",0,0,"","+39 347 6144621","http://www.lababbajola.com/",393134,85334],
 ["La Casa di Nichedda","appartamento",0,0,"info@lacasadinichedda.it","+393289442747","https://www.lacasadinichedda.it",393127,85346],
 ["La Quercia Agriturismo","agriturismo",0,0,"","+39 347 541 7837","",394787,85571],
-["Le Case di Nonna","appartamento",0,0,"info@lecasedinonna.it","","https://www.lecasedinonna.it",393129,85346]]
+["Le Case di Nonna","appartamento",0,0,"info@lecasedinonna.it","","https://www.lecasedinonna.it",393129,85346],
+["Le Tour Hotel","hotel",3,0,"","","",393105,85590],
+["Nonna Adele b&b","bb",0,0,"","","",393136,85298],
+["SportVillage","hotel",0,0,"","","",393062,85631],
+["Susy luxury suite","pensione",0,0,"","","",393137,85365]]

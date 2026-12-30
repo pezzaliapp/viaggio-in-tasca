@@ -10,6 +10,7 @@
 ["Ferienwohnung Schmidt","appartamento",0,0,"kcfschmidt@gmx.de","+49 6044 951285","http://www.schmidt-ferienwohnungen-nidda.de/",504886,90401],
 ["Frankenstube","pensione",0,0,"kontakt@frankenstube-nidda-eichelsdorf.de","+49 6043 7974","https://www.frankenstube-nidda-eichelsdorf.de/",504551,90483],
 ["Gasthaus Zur Linde","gasthof",0,0,"info@zur-linde-os.de","+49 6045 7547","https://gasthaus-zur-linde.jimdosite.com/",504186,92365],
+["Gästehaus zur Post","bb",0,0,"","","",503161,91891],
 ["Hotel Bleffe","hotel",0,0,"gasthofbleffe@aol.com","+49 6042 2508","https://www.bleffe.net/hotel/",502917,91166],
 ["Hotel Saline","hotel",0,0,"","","https://www.hotel-saline.de/",502851,91088],
 ["Hotel Schloss Büdingen","hotel",0,0,"","","https://schloss-buedingen.de/",502925,91191],
@@ -17,6 +18,7 @@
 ["Im Höhlchen","appartamento",0,0,"karl-heinz.brandt.1@gmx.de","+49 157 30351155","https://www.ferienhaus-im-hoehlchen.de/",502754,90527],
 ["Kinder- und Jugendferiendorf Ober-Seemen","campeggio",0,0,"jf@kreisgg.de","+49 6045 4566","https://www.kreisgg.de/kreisjugendfoerderung-jugendbildungswerk/feriendorf-ober-seemen",504410,92414],
 ["Kinderhotel Im alten Hof","ostello",0,0,"","+49 6043 8728","https://biobauerkoch.de/",503929,90151],
+["Kirchberghof","hotel",0,0,"","","",504608,91983],
 ["Landgasthaus Zur Birke","gasthof",3,0,"","+49 6045 4537","http://www.zur-birke.com/",504612,92002],
 ["Landgasthof Rotlipp","gasthof",0,0,"hotel.-rotlipp@t-online.de","+49 6046 7118","https://landgasthof-rotlipp.de/",503498,90409],
 ["Lessing31","pensione",0,0,"schotten@lessing31.de","+49 173 7103292","http://www.lessing31.de/",504942,91082],
@@ -26,4 +28,5 @@
 ["Schlosshotel Gedern","hotel",4,0,"info@schlosshotel-gedern.de","+49 6045 9615-0","https://www.schlosshotel-gedern.de/",504234,92031],
 ["Stolberger Hof","pensione",0,0,"h.stiebeling@t-online.de","+49 6045 5066","http://www.stiebeling-hirzenhain.de/",503935,91352],
 ["Zum Schiller","bb",0,0,"","+49 6049 9521660","https://www.zumschiller.de",503462,92078],
-["Zum weißen Roß","pensione",0,0,"info@weissesrossnidda.de","+49 6043 985040","http://www.weissesrossnidda.de/",504234,90107]]
+["Zum weißen Roß","pensione",0,0,"info@weissesrossnidda.de","+49 6043 985040","http://www.weissesrossnidda.de/",504234,90107],
+["Zur Linde","pensione",0,0,"","","",504773,91570]]

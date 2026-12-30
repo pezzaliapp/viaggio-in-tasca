@@ -3,6 +3,13 @@
 ["Albergue de Cehegín","ostello",0,0,"","+34 868 18 54 27","http://alverdes.es/",380862,-17914],
 ["Albergue de Las Fuentes del Marqués","ostello",0,0,"","+34 868 18 54 27","http://alverdes.es/",381018,-18784],
 ["Camping La Puerta","campeggio",0,0,"info@campinglapuerta.com","+34 968 730 008","https://www.campinglapuerta.com",382116,-19476],
+["Casas Rurales Los Cuatro Vientos","pensione",0,0,"","","",382078,-18998],
 ["El Retiro","hotel",0,0,"","","https://www.hotelruralrestauranteelretiro.com/",382006,-19052],
+["Hostal El Álamo","hotel",0,0,"","","",380368,-19964],
+["Hotel Argos","hotel",0,0,"","","",381744,-17515],
+["Hotel Central","hotel",2,0,"","","",381058,-18604],
+["Hotel El Llano","hotel",0,0,"","","",380955,-18904],
 ["Hotel El Zorro","hotel",0,0,"info@hotelzorro.com","+34 968 433 140","https://www.hotelzorro.com/",380545,-19630],
-["La Casa del Huerto","hotel",0,0,"","+34 671 54 65 71","",381048,-18617]]
+["Hotel La Muralla","hotel",0,0,"","","",380983,-18007],
+["La Casa del Huerto","hotel",0,0,"","+34 671 54 65 71","",381048,-18617],
+["Pensión España","hotel",2,0,"","","",380911,-17968]]

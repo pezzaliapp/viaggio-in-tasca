@@ -1,6 +1,7 @@
 [["Bar Hostal Casiano","ostello",0,0,"","","https://hostal-casiano-camarasa.com.es/",418751,8780],
 ["Camping d'Alòs","campeggio",0,0,"","+34 616 42 56 06","https://www.campingalos.com/en/the-campsite/",419090,9656],
 ["Càmping La Noguera","campeggio",3,0,"","+34 973 42 03 34","http://campinglanoguera.com/",418611,8317],
+["Hostal del Doll","hotel",0,0,"","","",419971,8469],
 ["Hostal Montsec","hotel",0,0,"","+34973415104","https://www.hostalmontsec.cat/",419930,9930],
 ["Hostal Restaurant Roma","hotel",2,0,"info@hostalroma.com","+34 973459076","https://hostalroma.com/",418533,9573],
 ["Hotel Balaguer","hotel",0,0,"recepcio@hotelbalaguer.com","+34 973 445 750","http://www.hotelbalaguer.com",417900,8064],
@@ -8,4 +9,5 @@
 ["Hotel Monestir de les Avellanes","hotel",3,0,"avellanes@maristes.org","+34973438006","https://www.monestirdelesavellanes.com/ca/hostatgeria/lhostatgeria",418748,7576],
 ["Hotel Santuari","hotel",2,0,"info@hotelsantuari.cat","+34 973 449 617","https://www.hotelsantuari.com/",417965,8065],
 ["La Calma de Pamies","ostello",0,0,"lacalmadepamies@gmail.com","+34 603 833 167","https://lacalmadepamies.com",417773,8049],
+["Lo Palauet de la Muralla","hotel",2,0,"hotel@lopalauetdelamuralla.com","+34 642 614 726","https://lopalauetdelamuralla.com/",417890,8060],
 ["Port d'Ager","hotel",0,0,"info@hotelportdager.com","+34973292298","https://www.hotelportdager.com/",419786,7503]]

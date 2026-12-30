@@ -3,10 +3,13 @@
 ["Hirtshals Camping","campeggio",0,0,"","","https://www.hirtshals-camping.dk/",575860,99453],
 ["Hirtshals Idrætscenter","ostello",0,0,"","","https://hiric.dk/",575820,99532],
 ["Hirtshals vandrerhjem","ostello",0,0,"","","https://hiric.dk/vandrehjem/",575817,99533],
+["Hotel Fyrklit","hotel",0,0,"","","",575805,99371],
 ["Hotel Hirtshals","hotel",0,0,"","","https://hotelhirtshals.dk/",575913,99574],
 ["Hotel Skaga","hotel",0,0,"","","https://www.skagahotel.dk/",575870,99773],
+["Hotel Skagerak","hotel",0,0,"","","",575903,99566],
 ["Motel Nordsøen","hotel",0,0,"","+45 98945700","https://www.motelnordsoeen.dk/",575852,99808],
 ["Munch's Hotel","hotel",0,0,"","","https://munchsbadehotel.com/",575588,99170],
+["Strandlyst","hotel",0,0,"","","",575555,99324],
 ["Tornby Klitplantage - Lejrpladsen","campeggio",0,0,"","","https://udinaturen.dk/shelter/7680",575409,99150],
 ["Tornby Klitplantage - Skidterisletten","campeggio",0,0,"","","https://udinaturen.dk/shelter/7670",575322,99205],
 ["Tornby Strand","campeggio",0,0,"","","https://www.tornbystrandcamping.dk/",575529,99329]]

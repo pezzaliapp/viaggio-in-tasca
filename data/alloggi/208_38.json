@@ -1,4 +1,6 @@
-[["Berggarten","hotel",0,0,"info@hotel-berggarten.de","+49 5044 95 06 21","https://www.hotel-berggarten.de/",521709,96643],
+[["1852 Landgasthof","gasthof",0,0,"","","",521380,97228],
+["Berggarten","hotel",0,0,"info@hotel-berggarten.de","+49 5044 95 06 21","https://www.hotel-berggarten.de/",521709,96643],
+["Campingpark Humboldt-See","campeggio",0,0,"","+49 5186 95 71 40","https://www.campingpark-humboldtsee.de/",520063,96406],
 ["Cappuccino","hotel",0,0,"","+49 5068 3325","https://hotelcappuccino.de/",521219,97356],
 ["Deisterhütte Naturfreundehaus","ostello",0,0,"","+49 5041 971494","https://www.deisterhuette.de/",522206,95776],
 ["e.u.[z.] Gästehaus","hotel",0,0,"","","https://www.e-u-z.de/",521712,96260],
@@ -8,6 +10,7 @@
 ["Ferienwohnung Landliebe","appartamento",0,0,"fewo.landliebe@gmx.de","+49 5533 7474","",520080,95504],
 ["Gästezimmer Bennigsen","pensione",0,0,"","+49 5045 9129850","https://www.gaestezimmer-bennigsen.de/",522408,96725],
 ["Handwerkerwohnung bei Fam. Teichmann","pensione",0,0,"privatje@gmx.net","+49 1523 2047517","https://www.monteurswohnung-in-salzhemmendorf.de/",520869,96046],
+["Hotel am Bahnhof","hotel",0,0,"","","",521196,95375],
 ["Hotel Café Papenhof","hotel",0,0,"","+49 5068 4045","https://hotel-papenhof.de/",521263,97338],
 ["Hotel Deutsches Haus","hotel",0,0,"info@saloniki-springe.de","+49 5041 776484","http://www.saloniki-springe.de/",522088,95552],
 ["Hotel Garni","hotel",0,0,"hotel-garni@hotel-garni-springe.de","+49 5041 94390","https://hotel-garni-springe.de",522082,95526],
@@ -24,6 +27,7 @@
 ["Rattenfänger Platz am Ith","campeggio",0,0,"","","https://rattenfaengerplatz.de/",521152,95341],
 ["Schökel's Hotel & Restaurant","hotel",0,0,"","","https://www.hotel-restaurant-schoekel.de/",521148,96944],
 ["Stichwehs Hotel am Bahnhof","hotel",0,0,"","+49 5068 9310010","https://www.stichwehs-hotel.de/",521199,97454],
+["Waldhotel Humboldthof","hotel",0,0,"","","",520109,96397],
 ["Zum Grafen Hallermunt","hotel",0,0,"","","https://www.hotel-hallermunt.de/",522096,95581],
 ["Zum Weissen Ross","hotel",0,0,"info@zum-weissen-ross.net","+49 5045 912440","https://zum-weissen-ross.net/",522158,97012],
 ["Zur Bergziege","appartamento",0,0,"","+49 5159 1308","https://www.ferienwohnung-zur-bergziege.de/",520848,95013]]

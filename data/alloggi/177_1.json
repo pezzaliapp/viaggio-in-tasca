@@ -5,11 +5,14 @@
 ["Chambre Côté Cour","pensione",0,0,"","+33 5 53 79 14 36","",442579,2987],
 ["Château de Grenier","pensione",4,0,"","+33 5 53 79 59 06","https://www.chateaudegrenier.com/",442892,3165],
 ["Château de Morin","appartamento",4,0,"","+33 6 85 03 60 92","http://www.chateaudemorin.com",443282,2848],
+["Château Lacaze","hotel",0,0,"","","",443211,3738],
 ["Côté Jardin","appartamento",0,0,"","+33 5 53 79 14 36","",442579,2987],
 ["Ferme du Temple","agriturismo",0,0,"fermedutemple@gmail.com","+33 6 11 29 28 62","",444034,4032],
 ["Gîte des Grives Givrées","appartamento",4,0,"","+33 6 01 73 59 33","",442523,2947],
 ["Gîte du Pêcheur","appartamento",2,0,"","+33 5 53 88 72 70","https://www.gites-de-beaujardin.fr/",442814,3063],
+["Gîte Rural Bacquerat","appartamento",0,0,"","","",443780,2640],
 ["Gîtes de Beaujardin","appartamento",2,0,"","+33 5 53 88 72 70","https://www.gites-de-beaujardin.fr/",442564,2672],
+["Hôtel Quai 36","hotel",0,0,"","","",443881,3095],
 ["Inter-Hotel Confluence","hotel",0,0,"h4706@theoriginalshotels.com","+33 5 53 20 38 28","https://hotel-damazan-agen.com/",442867,2694],
 ["La Vigneraie","pensione",2,0,"","+33 5 53 83 22 58","https://www.gites-annie-tilleuls-47.com/",442815,2627],
 ["Larroquinière","pensione",0,0,"","+33 5 53 47 63 42","https://www.larroquiniere.fr/",442666,3850],
@@ -18,4 +21,5 @@
 ["Le Miel et l’Eau","pensione",0,0,"","+33 680 663 876","https://lemieletleau.fr/chambre-dhote-agen/",442607,4792],
 ["Ma Chaumière","appartamento",3,0,"","+33 5 53 66 11 82","https://www.reservation-lotetgaronne.com/",443064,2764],
 ["Village de Gîtes Communaux de Damazan","appartamento",0,0,"","+33 5 53 79 40 15","http://www.ville-damazan.fr",442802,2797],
-["Écluse d'hôte","pensione",0,0,"","","https://www.eclusedhote.fr/",443772,2617]]
+["Écluse d'hôte","pensione",0,0,"","","https://www.eclusedhote.fr/",443772,2617],
+["Ô fil de l'Ô","pensione",0,0,"","","",443555,3776]]

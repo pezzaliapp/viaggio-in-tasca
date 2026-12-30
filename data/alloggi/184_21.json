@@ -6,7 +6,10 @@
 ["Etoile du Matin","appartamento",0,0,"","+33474300112","https://afedm.fr",462123,53313],
 ["Gite des fours","appartamento",0,0,"","+33 6 34 95 26 00","https://www.airbnb.fr/rooms/1272283350136421745",460065,53861],
 ["Greet Hotel Bourg-en-Bresse Sud Montagnat","hotel",0,0,"hb9n0@accor.com","+33474237661","https://all.accor.com/hotel/B9N0/index.fr.shtml",461556,52729],
+["Hôtel Carrier","hotel",0,0,"","","",460947,54822],
 ["Hôtel des Alliés","hotel",2,0,"hotel-des-allies@orange.fr","+33 4 74 39 00 09","http://www.hoteldesallies.com",460490,53356],
+["Hôtel F1","hotel",0,0,"","","",461756,52565],
+["Hôtel Tissot","hotel",0,0,"","","",462253,54165],
 ["Ibis","hotel",0,0,"h1761@accor.com","+33 4 74 22 30 80","https://all.accor.com/hotel/1761/index.fr.shtml",462046,52961],
 ["L'Escapade","campeggio",2,0,"","+33 4 37 86 47 13","https://www.camping-ain.fr/",460039,52972],
 ["l'Etable","pensione",0,0,"","","https://www.gites-de-france-ain.com/location-vacances-Poncin-L-etable-01G303020.html#",460796,54312],
@@ -14,4 +17,6 @@
 ["La Maison d'Ambronay","pensione",0,0,"lamaisondambronay@gmail.com","+33782329079","https://www.lamaisondambronay.fr/",460070,53603],
 ["La Petite Miellerie","pensione",0,0,"","","https://www.gites-de-france-ain.com/location-vacances-Bohas-meyriat-rignat-La-Petite-Miellerie-01G245070.html",461427,53574],
 ["Le Centre","hotel",0,0,"","+33 4 74361007","https://www.hotel-restaurantducentre.com",460860,54078],
-["Les Thuyas","campeggio",0,0,"","+33 4 74 38 57 12","https://www.gites-refuges.com/v2/detail-1183.htm",460309,54975]]
+["Les chambres de Liane","pensione",0,0,"","","",460611,54704],
+["Les Thuyas","campeggio",0,0,"","+33 4 74 38 57 12","https://www.gites-refuges.com/v2/detail-1183.htm",460309,54975],
+["Maison d'hôtes Souriau","pensione",0,0,"","","",461916,53631]]

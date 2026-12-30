@@ -1,5 +1,7 @@
 [["Allerblick","hotel",0,0,"info@allerblick.de","+49 5143 8508","https://www.anderers-allerblick.de",526735,99035],
 ["Ambiente","hotel",0,0,"","+49 5143 668610","",526799,99080],
+["Appartementhaus","hotel",0,0,"","","",527336,99902],
+["Bauernhaus","hotel",0,0,"","","https://www.landhausaverbeck.de/",527337,99898],
 ["Brunnenhof","hotel",0,0,"info@brunnenhof-wedemark.de","","https://www.brunnenhof-wedemark.de/",525233,97572],
 ["Buskes","hotel",0,0,"","+49 5146 1462","https://www.buskes.de/",526482,98557],
 ["Büchtmannshof","hotel",0,0,"","+49 5146 919388","https://www.buechtmannshof.de/",526345,98390],
@@ -22,4 +24,6 @@
 ["Landgasthaus Voltmer","gasthof",0,0,"","+49 5085 9891-0","https://www.landgasthof-voltmer.de/",525102,99934],
 ["Landhaus Averbeck","hotel",0,0,"info@landhausaverbeck.de","+49 5054 249","https://www.landhausaverbeck.de/",527340,99892],
 ["Landhotel Jann Hinsch Hof","hotel",0,0,"","+49 5143 98500","https://www.landhotel-winsen.de/",526803,98991],
-["Naturhotel Sunder","hotel",0,0,"info@nabu-gutsunder.de","+49 5056 9710057","http://www.nabu-gutsunder.de/",527269,98217]]
+["Naturhotel Sunder","hotel",0,0,"info@nabu-gutsunder.de","+49 5056 9710057","http://www.nabu-gutsunder.de/",527269,98217],
+["Pension Schuber","pensione",0,0,"","","",525680,97610],
+["Wildwasser","hotel",0,0,"","","",526958,99835]]

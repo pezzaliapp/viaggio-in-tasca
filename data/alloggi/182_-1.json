@@ -6,6 +6,7 @@
 ["Domaine des Collinauds","pensione",0,0,"","+335 45 69 48 64","https://www.lescollinauds.fr/",455670,-1633],
 ["Gîte Brioux","appartamento",0,0,"cricrietnadine@free.fr","+335 45 66 27 97","",455864,-351],
 ["Hôtel Ligaro","hotel",0,0,"contact@hotel-ligaro.com","+33 5 45 32 71 38","https://www.hotel-ligaro.com/",456806,-1774],
+["L'Essille","hotel",3,0,"","+33 5 45 81 94 13","https://www.hotel-restaurant-essille.com/hotel-essille-cognac-bassac-jarnac-angouleme.php",456634,-1054],
 ["L'Île Madame - Jarnac","campeggio",3,0,"","+33 6 26 91 40 92","https://www.tourism-cognac.com/camping/camping-lile-madame-2//",456748,-1728],
 ["La Clé des Champs","pensione",0,0,"","+335 45 98 31 03","",455259,-943],
 ["La Combe","pensione",0,0,"","+335 45 97 03 94","",455921,-621],
@@ -15,4 +16,5 @@
 ["La Vue","appartamento",0,0,"hello@lavuefrance.com","+441373832960","https://lavuefrance.com/",455663,-649],
 ["Le Relais de Saint-Preuil","hotel",0,0,"","","https://www.relais-de-saint-preuil.fr/",456006,-1626],
 ["Les Ombrages","hotel",0,0,"lesombrages@orange.fr","+33 5 45 97 32 33","https://lesombragesvibrac.com",456400,-613],
-["Moulin des Collinauds","pensione",0,0,"","+335 45 80 51 23","https://www.lescollinauds.fr/",455659,-1614]]
+["Moulin des Collinauds","pensione",0,0,"","+335 45 80 51 23","https://www.lescollinauds.fr/",455659,-1614],
+["Vibrac","pensione",0,0,"","","",456416,-638]]

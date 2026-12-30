@@ -10,6 +10,7 @@
 ["Hôtel du Grand Canyon","hotel",0,0,"hotel.gd.canyon.verdon@wanadoo.fr","+33 4 94 76 91 31","https://www.hotel-canyon-verdon.com/",437379,63457],
 ["Hôtel du Parc","hotel",2,0,"hotelduparc83@gmail.com","+33 4 98 10 14 50","https://hotel-duparc.fr",435398,64632],
 ["Hôtel Le Col de l'Ange","hotel",2,0,"info@hotelcoldelange.com","+33 4 94 68 23 01","https://www.hotelcoldelange.fr",435291,64384],
+["Hôtel Les Oliviers","hotel",0,0,"","","",435284,64311],
 ["Hôtel Lou Cigaloun","hotel",0,0,"cigaloun@orange.fr","+33 4 94 04 42 67","http://www.hotel-restaurant-loucigaloun.com/",435072,62895],
 ["Hôtel Provence","hotel",3,0,"hotel.provence83@gmail.com","+33 4 94 50 95 09","https://hotel-provence83.com",435372,64633],
 ["Hôtel-Restaurant \"Au Bien-être\"","hotel",0,0,"contact@aubienetre.com","+33494706757","https://www.aubienetre.com/",435620,62872],
@@ -23,4 +24,5 @@
 ["Le P'tit Collois","agriturismo",0,0,"","+33 6 11 01 40 16","",437493,64776],
 ["Le Victoria","hotel",3,0,"hotel.victoria83@wanadoo.fr","+33 4 94 47 24 12","http://www.hotel-victoria-draguignan.com",435341,64681],
 ["Mas des Collines","hotel",0,0,"contact@lemasdescollines.fr","+33 6 16 30 28 71","https://lemasdescollines.fr/",435909,62885],
-["Villa Bayarde","pensione",0,0,"","+33 7 66 57 19 85","https://www.villa-bayarde.com/",435739,64939]]
+["Villa Bayarde","pensione",0,0,"","+33 7 66 57 19 85","https://www.villa-bayarde.com/",435739,64939],
+["Villas côté sud","pensione",0,0,"","","",435356,64578]]

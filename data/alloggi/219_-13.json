@@ -1,10 +1,12 @@
 [["Big Pink House","pensione",0,0,"","+44 1228 307707","https://www.bigpinkhouse.co.uk",547693,-32262],
 ["Bojangles Guest House","pensione",0,0,"","+44 1461 338291","http://www.bojangles-guesthouse.co.uk/",549954,-30612],
 ["Camping at cardewlees","campeggio",0,0,"info@campingatcardewlees.com","+44 7958 195852","https://www.campingatcardewlees.com/",548512,-30074],
+["Gates Hotel","hotel",0,0,"","","",549932,-30571],
 ["Gordon House B&B","bb",0,0,"","+44 1461 337365","",549965,-30662],
 ["Green View Lodges","appartamento",0,0,"","+44 16974 76230","",547899,-30094],
 ["Greenhill Hotel","hotel",0,0,"","+44 16973 43304","https://www.greenhillhotel.co.uk/",547991,-31707],
 ["Gretna Chase Hotel","hotel",0,0,"","+44 1461 337517","https://www.gretnachase.co.uk/",549928,-30524],
+["Hazeldean","pensione",0,0,"","","",548587,-30082],
 ["Heather Pots B&B","bb",0,0,"","+44 1461 338330","http://www.heatherpots.co.uk/",549975,-30605],
 ["Hunters Lodge Hotel","hotel",0,0,"","+44 1461 338214","https://www.hunterslodgehotel.co.uk/",549955,-30637],
 ["Maple Tree Guest House","pensione",0,0,"","+44 1461 338703","http://www.gretnaaccommodation.com/",549954,-30613],
@@ -17,4 +19,5 @@
 ["The Gables Hotel","hotel",0,0,"","+44 1461 338300","https://www.gables-hotel-gretna.co.uk/",549960,-30727],
 ["The Granary","pensione",0,0,"","+44 1228 576205","",548991,-30651],
 ["Tranquil Otter","appartamento",0,0,"info@thetranquilotter.co.uk","","https://www.thetranquilotter.co.uk/",548986,-30627],
-["Wallsend Guest House & Glamping Pods","pensione",0,0,"","","https://www.thewallsend.co.uk",549519,-32130]]
+["Wallsend Guest House & Glamping Pods","pensione",0,0,"","","https://www.thewallsend.co.uk",549519,-32130],
+["White Heather Hotel","hotel",0,0,"","","",548859,-32092]]

@@ -3,6 +3,7 @@
 ["Casa Entrenidos","hotel",0,0,"","+34 979 70 19 99","https://casaentrenidos.com/",428750,-43949],
 ["Casa Goyetes","appartamento",0,0,"","+34 979 870 568","",428665,-44997],
 ["Casa Rural La Llosa","pensione",0,0,"llosa@casallosa.es","+34 669 40 58 05","http://www.casallosa.es",429660,-44960],
+["El Cortés","hotel",0,0,"","","",427928,-42648],
 ["El Molino de Salinas","hotel",3,0,"reservas@lasricashoras.com","+34649171082","https://lasricashoras.com",428475,-43763],
 ["Hostal Cholo","hotel",0,0,"","","https://hostalcholo.com",429361,-43092],
 ["Hostal El Resbalón","hotel",0,0,"","+34 979 870 612","",428620,-44990],
@@ -12,7 +13,10 @@
 ["Hotel El Roble","hotel",0,0,"","+34 979 87 44 29","",428658,-44983],
 ["Hotel Marqués de Aguilar","hotel",0,0,"","","https://www.hotelmarquesdeaguilar.com/",427914,-42584],
 ["Hotel Pacho","hotel",0,0,"","+34 979 87 44 34","https://hotel-rural-hostal-pacho.negocio.site/",428641,-44983],
+["Hotel Restaurante Valentín","hotel",0,0,"","","",427944,-42653],
 ["Hotel Rural Peñalabra","hotel",0,0,"","+34 979 87 00 37","http://www.hostalpenalabra.com",428683,-44983],
+["Hotel Villa de Aguilar","hotel",0,0,"","","",427936,-42642],
 ["La Posada del Santuario","gasthof",0,0,"hruralelvalle@gmail.com","","https://www.posadadelsantuario.com/",428833,-43153],
+["Monasterio Santa María la Real","hotel",4,0,"","","",427961,-42724],
 ["Océano Verde","hotel",0,0,"","","https://oceanoverde.com/",429283,-44750],
 ["Posada Santa María La Real","gasthof",3,0,"","","https://www.posadasantamarialareal.com",427963,-42729]]

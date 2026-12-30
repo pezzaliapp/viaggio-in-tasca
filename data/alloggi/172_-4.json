@@ -5,10 +5,12 @@
 ["Camping Ibarra","campeggio",0,0,"errecarret.maryse@wanadoo.fr","+33 5 59 28 73 59","https://www.ibarra-chantina.com/",430157,-8592],
 ["Camping Uhaitza Le Saison","campeggio",3,0,"camping.uhaitza@wanadoo.fr","+33 5 59 28 18 79","https://www.camping-uhaitza.com",432077,-8977],
 ["Camping à la ferme Sobieta","campeggio",0,0,"bassaber.francoise@wanadoo.fr","+33 5 59 28 52 26","https://www.campingalaferme-sobieta.fr/",431073,-9134],
+["Charmance","pensione",0,0,"","","",430189,-9559],
 ["Chemin de Saint-Jacques de Compostelle - Refuge","ostello",0,0,"","+33 7 67 15 31 88","",432221,-8897],
 ["Chez Bouchet","hotel",2,0,"","","http://www.chez-bouchet.fr/",430681,-8765],
 ["Chez Mme Ellisalt Michèle","ostello",0,0,"","+33 5 5919 1098","",432266,-8893],
 ["Domaine Agerria","hotel",3,0,"","+33559191919","https://domaine-agerria.com/",432257,-8962],
+["Eddie and Terri","pensione",0,0,"","","",432039,-7636],
 ["Etchemaïte","hotel",0,0,"","+33 5 59 28 61 45","https://www.hotel-etchemaite.fr/",430189,-9546],
 ["Gîte de Garaïbie","ostello",0,0,"","+33 5 5928 0403","",431532,-9877],
 ["Gîte Loja","ostello",0,0,"","+33 5 5928 1516","",431599,-9735],
@@ -19,4 +21,5 @@
 ["La Ferme Landran","campeggio",0,0,"landran@wanadoo.fr","+33 6 32 49 57 26","https://ferme-landran-location.com/",432013,-9394],
 ["Le Pigeonnier des Arbailles","appartamento",0,0,"","+33 5 59 28 51 28","http://www.soule-paysbasque.com/Dormez/Locations/maison-pigeonnier-des-arbailles/764",432183,-8945],
 ["Maison Rachou","bb",0,0,"rachou948@orange.fr","+33 5 59 34 10 30","http://www.gites64.com/maison-rachou",431202,-7603],
-["Maison Tchaparro","appartamento",0,0,"","+33 5 59 28 51 28","http://www.soule-paysbasque.com/Dormez/Locations/maison-tchaparro/831",432211,-8970]]
+["Maison Tchaparro","appartamento",0,0,"","+33 5 59 28 51 28","http://www.soule-paysbasque.com/Dormez/Locations/maison-tchaparro/831",432211,-8970],
+["Piellenia","hotel",2,0,"","","",431164,-8636]]

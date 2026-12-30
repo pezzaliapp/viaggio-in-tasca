@@ -8,7 +8,9 @@
 ["Hostellerie de la Chaumière","hotel",3,0,"susan@hostellerielachaumiere.com","+333 25 27 91 02","https://www.hostellerielachaumiere.com/",482690,46445],
 ["Hôtel des Pirates","hotel",4,0,"contact@hoteldespirates.fr","+33 3 25 27 57 57","http://www.hoteldespirates.fr",482606,46133],
 ["Hôtel des Voyageurs","hotel",2,0,"","+33 3 25 92 83 61","https://www.restauranthotel-voyageurs.com/",483961,45294],
+["Hôtel La Venise Verte","hotel",0,0,"","","",483720,47339],
 ["La Grapperie","appartamento",0,0,"","+33 3 25 92 77 93","https://la.grapperie.free.fr",483484,45302],
 ["Le Garillon","campeggio",2,0,"","+33 3 25 92 21 46","https://www.campinglegarillon.fr/",483587,45011],
 ["Les refuges des Catières","appartamento",0,0,"david.stepien@orange.fr","+33 6 89 55 87 80","https://www.mairie-amance.fr/tourisme-loisirs/infrastructures/gites-prives.html",482949,45144],
+["Moulin Du Landion","hotel",0,0,"","","https://moulindulandion.com/",482678,46178],
 ["Villa Joséphine","pensione",0,0,"contact@villa-josephine-brienne.fr","+33 6 67 14 99 12","https://www.villa-josephine-brienne.fr/",483931,45269]]

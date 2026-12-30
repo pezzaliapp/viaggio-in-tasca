@@ -7,6 +7,7 @@
 ["Gasthof Donner","appartamento",0,0,"","+43 3611 218","https://www.donnerwirt.at/",475395,145842],
 ["Gasthof Hensle","gasthof",0,0,"","","https://hensle.at",476925,146178],
 ["Gasthof International","gasthof",0,0,"office@gasthof-international.at","","http://www.gasthof-international.at/",476051,147460],
+["Gasthof Schnabl","gasthof",3,0,"","","",476509,146946],
 ["Gesäuse Zimmer","hotel",0,0,"info@gesaeusezimmer.at","","https://www.gesaeusezimmer.at/",476073,147435],
 ["Gesäuse-Lodge","pensione",0,0,"info@gesaeuse.at","+43 664 4556485","https://www.gesaeuse-lodge.at/",475923,146342],
 ["Haus der Hoamatlegenden","appartamento",0,0,"","+43 664 4417 287","https://eisenwurzen.com/en/mein-natur-und-geopark/haus-der-hoamatlegenden/",476661,147131],
@@ -17,5 +18,7 @@
 ["Oberst Klinke Hütte","rifugio",0,0,"","","https://www.alpenverein-admont.at/klinkehuette/",475395,145137],
 ["Peterbauer","ostello",0,0,"office@peterbauer.at","+43 3632 439","https://www.peterbauer.at/",477105,146089],
 ["Privatzimmer & Ferienwohnungen Gassner","appartamento",0,0,"info@zimmer-gassner.at","+4336132556","https://zimmer-gassner.at",476002,145036],
+["Stockingerhof","agriturismo",0,0,"","","",476804,146282],
+["TraumLandl","pensione",0,0,"","","",476526,147308],
 ["Xeishittn Vogelnest","appartamento",0,0,"","","https://www.xeishittn.at/vogelnest",476064,147479],
-["Ödsteinblick","pensione",0,0,"","","https://www.oedsteinblick.at/",475334,146055]]
+["Ödsteinblick","hotel",0,0,"","","https://www.oedsteinblick.at/",475333,146055]]
