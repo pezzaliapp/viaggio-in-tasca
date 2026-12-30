@@ -18,7 +18,41 @@ let timer; const avvisa = t => { const a = $('#avviso'); a.textContent = t; a.cl
 
 let rete, live, parametri, q, esito, sceltaFatta = {}, preventivi = memoria.leggi('preventivi', []);
 if (!Array.isArray(preventivi)) preventivi = [];
-const luoghi = () => rete.mete.map((l, i) => ({ l, i })).sort((a, b) => a.l.nome.localeCompare(b.l.nome, 'it'));
+// ---------- località libere
+let elenco = null, caricaElenco = null;
+const localita = () => caricaElenco ??= fetch('data/localita.txt').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => elenco = M.leggiLocalita(t)).catch(e => { caricaElenco = null; throw e; });
+const attesa = ms => new Promise(f => setTimeout(f, ms));
+const PAESI = ['IT', 'FR', 'ES', 'PT', 'IE', 'BE', 'NL', 'DE', 'AT', 'CZ', 'HU', 'PL', 'DK', 'SE', 'SI', 'HR', 'GR', 'MT', 'RO', 'BG', 'GB', 'CH', 'NO', 'AL'];
+const nomiPaesi = new Intl.DisplayNames('it', { type: 'region' });
+// Paesi troppo piccoli per l'elenco: una sola richiesta a OpenStreetMap, solo quando la persona tocca il pulsante.
+async function cercaOSM(testo) {
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language=it&countrycodes=${PAESI.join().toLowerCase()}&q=${encodeURIComponent(testo)}`, { signal: AbortSignal.timeout(12000) });
+  if (!r.ok) throw new Error(r.status); await localita();
+  return (await r.json()).map(x => {
+    const lat = +(+x.lat).toFixed(4), lon = +(+x.lon).toFixed(4), paese = x.address?.country_code?.toUpperCase(); if (!PAESI.includes(paese)) return null;
+    let v = null, d = Infinity; for (const l of elenco) if (l.paese === paese) { const k = (l.lat - lat) ** 2 + ((l.lon - lon) * .7) ** 2; if (k < d) { d = k; v = l; } }
+    return { nome: x.name || x.display_name.split(',')[0], paese, regione: paese === 'IT' ? x.address.state ?? 'Italia' : nomiPaesi.of(paese), dettaglio: x.display_name, lat, lon, terra: v?.terra ?? 'cont', treno: !!v?.treno && d < .0007 };
+  }).filter((x, k, a) => x && a.findIndex(y => y && y.nome === x.nome && Math.abs(y.lat - x.lat) < .03) === k);
+}
+// Percorsi reali per una località libera: OSRM accetta fino a 100 punti per volta, al massimo una richiesta al secondo.
+async function scaricaPercorsi(i, altri) {
+  const da = rete.mete[i], manca = M.mancanti(rete, i, altri);
+  for (let k = 0; k < manca.length; k += 95) {
+    if (k) await attesa(1100);
+    const pezzo = manca.slice(k, k + 95), punti = [da, ...pezzo.map(j => M.punto(rete, j))];
+    const r = await fetch(`https://router.project-osrm.org/table/v1/driving/${punti.map(p => `${p.lon},${p.lat}`).join(';')}?sources=0&annotations=duration,distance`, { signal: AbortSignal.timeout(25000) });
+    const d = r.ok ? await r.json() : null; if (d?.code !== 'Ok') throw new Error('percorsi');
+    pezzo.forEach((j, x) => { const km = d.distances[0][x + 1], s = d.durations[0][x + 1]; da.percorsi[j] = km === null ? [null, null] : [Math.round(km / 1000), Math.round(s / 60)]; });
+  }
+}
+async function preparaPercorsi() {
+  const aeroporti = Array.from({ length: rete.base - rete.n }, (_, k) => rete.n + k), libera = i => i >= rete.base;
+  if (q.meta >= 0) { if (libera(q.meta)) await scaricaPercorsi(q.meta, [q.origine, ...aeroporti]); if (libera(q.origine)) await scaricaPercorsi(q.origine, [q.meta, ...aeroporti]); }
+  else if (libera(q.origine)) await scaricaPercorsi(q.origine, Array.from({ length: rete.base }, (_, k) => k));
+  if (libera(q.origine)) memoria.scrivi('percorsi', { chiave: chiavePercorsi(rete.mete[q.origine]), p: Object.fromEntries(Object.entries(rete.mete[q.origine].percorsi).filter(([k]) => k < rete.base)) });
+}
+const chiavePercorsi = l => `${l.lat},${l.lon},${rete.base},${rete.stradeData}`;
+const senza = ({ percorsi, chiave, i, dettaglio, ...l }) => l;
 
 function ricercaIniziale() {
   const o = M.occasioni(oggi())[0], base = {
@@ -29,15 +63,56 @@ function ricercaIniziale() {
   return prepara(s);
 }
 function prepara(s) {
-  const trova = n => rete.mete.findIndex(x => x.nome === n);
-  s.origine = trova(s.origineNome); if (s.origine < 0) { s.origineNome = 'Milano'; s.origine = trova('Milano'); }
-  s.meta = s.metaNome ? trova(s.metaNome) : -1; if (s.meta < 0) s.metaNome = '';
+  // origineLoc e metaLoc: località libere, salvate per intero; altrimenti basta il nome della meta
+  const trova = (nome, loc) => { if (loc) return M.aggiungiLocalita(rete, loc); const i = rete.mete.findIndex((x, k) => k < rete.n && x?.nome === nome); return i; };
+  s.origine = trova(s.origineNome, s.origineLoc); if (s.origine < 0) { s.origineNome = 'Milano'; s.origineLoc = null; s.origine = trova('Milano'); }
+  const p = memoria.leggi('percorsi', null), o = rete.mete[s.origine]; if (s.origineLoc && p?.chiave === chiavePercorsi(o)) Object.assign(o.percorsi, p.p);
+  s.meta = s.metaNome ? trova(s.metaNome, s.metaLoc) : -1; if (s.meta < 0) { s.metaNome = ''; s.metaLoc = null; }
   return s;
 }
 const cerca = () => { esito = q.meta >= 0 ? { singola: M.valuta(rete, live, parametri, q.origine, q.meta, q) } : M.proponi(rete, live, parametri, q); };
 
 // ---------- ricerca
-const opzioni = (sel, vuota) => (vuota ? `<option value="">${vuota}</option>` : '') + ['IT', 'altri'].map(g => `<optgroup label="${g === 'IT' ? 'Italia' : 'Europa'}">${luoghi().filter(x => (x.l.paese === 'IT') === (g === 'IT')).map(x => `<option${x.l.nome === sel ? ' selected' : ''}>${esc(x.l.nome)}</option>`).join('')}</optgroup>`).join('');
+const campoLuogo = (nome, etichetta, valore, aiuto) => `<div class="luogo"><label for="c-${nome}">${etichetta}</label><input id="c-${nome}" name="${nome}" value="${esc(valore)}" placeholder="${aiuto}" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="l-${nome}" aria-autocomplete="list"><ul id="l-${nome}" role="listbox" hidden></ul></div>`;
+const scelti = {};                                             // ciò che la persona ha scelto dall'elenco, per campo
+function attivaCampo(f, nome) {
+  const c = f[nome], ul = $(`#l-${nome}`); let voci = [], att = -1, giro = 0;
+  const chiudi = () => { ul.hidden = true; c.setAttribute('aria-expanded', 'false'); c.removeAttribute('aria-activedescendant'); att = -1; };
+  const scegli = v => { scelti[nome] = v; c.value = v.nome; chiudi(); f.dispatchEvent(new Event('change')); };
+  const mostra = (lista, coda = '') => { voci = lista; att = -1;
+    ul.innerHTML = lista.map((v, k) => `<li role="option" id="o-${nome}-${k}" data-k="${k}" aria-selected="false"><b>${esc(v.nome)}</b> <span>${esc(v.dettaglio ? v.dettaglio.split(',').slice(1).join(',').trim() : v.i !== undefined && v.frase ? `${v.regione}. ${v.frase}` : v.regione + (v.paese === 'IT' ? '' : ''))}</span></li>`).join('') + coda;
+    ul.hidden = !ul.innerHTML; c.setAttribute('aria-expanded', String(!ul.hidden)); };
+  const cercaQui = async () => {
+    const t = c.value.trim(), g = ++giro; if (M.semplice(t).length < 2) return chiudi();
+    const osm = `<li class="osm"><button type="button" data-osm>Non c'è? Cerca "${esc(t)}" su OpenStreetMap</button></li>`;
+    if (!elenco) { mostra(M.cercaNome(rete, [], t), '<li class="osm">Carico tutte le località…</li>'); try { await localita(); } catch { if (g === giro) mostra(M.cercaNome(rete, [], t), osm); return; } }
+    if (g === giro) mostra(M.cercaNome(rete, elenco, t), osm);
+  };
+  c.addEventListener('focus', () => { localita().catch(() => {}); if (scelti[nome] || c.value) c.select(); });
+  c.addEventListener('input', () => { scelti[nome] = null; cercaQui(); });
+  c.addEventListener('keydown', e => {
+    if (ul.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!voci.length) return; att = (att + (e.key === 'ArrowDown' ? 1 : -1) + voci.length) % voci.length; $$('[role=option]', ul).forEach((l, k) => l.setAttribute('aria-selected', String(k === att))); c.setAttribute('aria-activedescendant', `o-${nome}-${att}`); $(`#o-${nome}-${att}`).scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter' && voci.length) { e.preventDefault(); scegli(voci[Math.max(0, att)]); }
+    else if (e.key === 'Escape') chiudi();
+  });
+  ul.addEventListener('pointerdown', e => e.preventDefault());  // il campo non perde il fuoco prima del tocco
+  ul.addEventListener('click', async e => {
+    const li = e.target.closest('[data-k]'); if (li) return scegli(voci[li.dataset.k]);
+    if (!e.target.closest('[data-osm]')) return;
+    const g = ++giro; mostra([], '<li class="osm">Cerco su OpenStreetMap…</li>');
+    try { const v = await cercaOSM(c.value.trim()); if (g === giro) mostra(v, v.length ? '' : '<li class="osm">Nessun risultato. Controlla come è scritto o usa il comune più vicino.</li>'); }
+    catch { if (g === giro) mostra([], '<li class="osm">OpenStreetMap non risponde. Riprova o usa il comune più vicino.</li>'); }
+  });
+  c.addEventListener('blur', () => setTimeout(() => { if (!f.contains(document.activeElement) || document.activeElement !== c) chiudi(); }, 150));
+}
+// Da testo a luogo: la scelta fatta, oppure un nome scritto per intero.
+async function risolvi(f, nome) {
+  const t = f[nome].value.trim(); if (!t) return null; if (scelti[nome]?.nome === t) return scelti[nome];
+  try { await localita(); } catch { /* restano le mete principali */ }
+  const v = M.cercaNome(rete, elenco ?? [], t, 40), uguali = v.filter(x => M.semplice(x.nome) === M.semplice(t) || (x.alias && M.semplice(x.alias) === M.semplice(t)));
+  return uguali.length === 1 || uguali[0]?.i !== undefined ? uguali[0] : v.length === 1 ? v[0] : undefined;
+}
 const spunte = (nome, voci, attive, tipo = 'checkbox', cls = () => '') => voci.map(([v, t]) => `<label class="${cls(v)}"><input type="${tipo}" name="${nome}" value="${v}"${attive.includes(v) ? ' checked' : ''}><span>${t}</span></label>`).join('');
 
 function vistaCerca() {
@@ -47,8 +122,8 @@ function vistaCerca() {
   <div class="due">
   <form id="modulo" novalidate>
     <fieldset><legend>Che viaggio è</legend><div class="scelte piena">${spunte('tipo', [['vacanza', 'Vacanza'], ['lavoro', 'Lavoro']], [q.tipo], 'radio')}</div></fieldset>
-    <label>Parto da<select name="origineNome">${opzioni(q.origineNome)}</select></label>
-    <label>Vado a<select name="metaNome">${opzioni(q.metaNome, 'Proponimi tu')}</select></label>
+    ${campoLuogo('origineNome', 'Parto da', q.origineNome, 'Scrivi la tua località')}
+    ${campoLuogo('metaNome', 'Vado a', q.metaNome, 'Scrivi dove, o lascia vuoto per avere idee')}
     <fieldset><legend>Quando</legend>
       <div class="scelte date-rapide">${M.occasioni(oggi(), 4).map(o => `<button type="button" data-da="${o.da}" data-a="${o.a}">${o.nome}${o.ferie ? ', 1 giorno di ferie' : ''}</button>`).join('')}</div>
       <div class="coppia date"><label>Partenza<input type="date" name="da" min="${oggi()}" value="${q.da}"></label><label>Ritorno<input type="date" name="a" min="${oggi()}" value="${q.a}"></label></div>
@@ -71,25 +146,37 @@ function vistaCerca() {
   </form>
   <section id="risultati" aria-live="polite"></section></div>`;
   const f = $('#modulo');
+  scelti.origineNome = { ...senza(rete.mete[q.origine]), ...(q.origineLoc ? {} : { i: q.origine }) }; scelti.metaNome = q.meta < 0 ? null : { ...senza(rete.mete[q.meta]), ...(q.metaLoc ? {} : { i: q.meta }) };
+  attivaCampo(f, 'origineNome'); attivaCampo(f, 'metaNome');
   const adatta = () => { const v = new FormData(f); $$('.solo-idee', f).forEach(e => e.hidden = !!v.get('metaNome')); $$('.solo-lavoro', f).forEach(e => e.hidden = v.get('tipo') !== 'lavoro'); $$('.solo-elettrica', f).forEach(e => e.hidden = v.get('carburante') !== 'elettrica'); };
   adatta(); mostraRisultati();
+  f.addEventListener('input', adatta);                           // i filtri si spostano mentre scrivi, non mentre tocchi il pulsante
   f.addEventListener('change', e => {
     if (e.target.name === 'carburante') f.consumo.value = parametri.consumi[e.target.value] ?? '';
     if (e.target.name === 'da' && f.a.value < f.da.value) f.a.value = f.da.value;
     if (e.target.name === 'tipo' && e.target.value === 'lavoro' && +f.adulti.value === 2) f.adulti.value = 1;
     adatta();
   });
-  f.addEventListener('click', e => { const b = e.target.closest('[data-da]'); if (b) { f.da.value = b.dataset.da; f.a.value = b.dataset.a; if (leggiModulo(f)) mostraRisultati(); } });
-  f.addEventListener('submit', e => { e.preventDefault(); if (!leggiModulo(f)) return; mostraRisultati(); $('#risultati').scrollIntoView({ block: 'start' }); });
+  f.addEventListener('click', e => { const b = e.target.closest('[data-da]'); if (b) { f.da.value = b.dataset.da; f.a.value = b.dataset.a; } });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('[type=submit]', f); if (b.disabled) return; b.disabled = true; b.textContent = 'Calcolo i percorsi…';
+    try { if (await leggiModulo(f)) { mostraRisultati(); $('#risultati').scrollIntoView({ block: 'start' }); } } finally { b.disabled = false; b.textContent = 'Dammi i preventivi'; }
+  });
 }
-function leggiModulo(f) {
+async function leggiModulo(f) {
   const v = new FormData(f), n = (k, min, max, d) => { const x = parseFloat(v.get(k)); return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : d; };
   const da = v.get('da'), a = v.get('a');
   const errore = !da || !a ? 'Scegli le date di partenza e ritorno' : da < oggi() ? 'La partenza è già passata: scegli una data futura' : a < da ? 'Il ritorno viene prima della partenza' : M.giorniTra(da, a) > 60 ? 'Il viaggio può durare al massimo 60 giorni'
-    : !v.getAll('mezzi').length ? 'Scegli almeno un mezzo' : !v.get('metaNome') && !v.getAll('zone').length ? 'Scegli almeno una zona' : v.get('metaNome') === v.get('origineNome') ? 'Partenza e destinazione coincidono' : '';
+    : !v.getAll('mezzi').length ? 'Scegli almeno un mezzo' : !v.get('metaNome') && !v.getAll('zone').length ? 'Scegli almeno una zona' : '';
   const auto = v.getAll('mezzi').includes('auto') && (!(parseFloat(v.get('consumo')) > 0) ? 'Scrivi il consumo della tua auto' : v.get('carburante') === 'elettrica' && !(parseFloat(v.get('prezzoKwh')) > 0) ? 'Scrivi quanto paghi la ricarica al kWh' : '');
   if (errore || auto) { if (!errore) $('details', f).open = true; avvisa(errore || auto); return false; }
-  q = prepara({ tipo: v.get('tipo'), origineNome: v.get('origineNome'), metaNome: v.get('metaNome'), da, a, adulti: Math.round(n('adulti', 1, 12, 1)), bambini: Math.round(n('bambini', 0, 8, 0)), budget: n('budget', 50, 1e6, 1000), camera: n('camera', 0, 5000, 0), giorno: n('giorno', 0, 5000, 0), temi: v.getAll('temi'), zone: v.getAll('zone').length ? v.getAll('zone') : ['italia', 'isole', 'europa'], mezzi: v.getAll('mezzi'), carburante: v.get('carburante'), consumo: n('consumo', 1, 40, parametri.consumi.benzina), prezzoKwh: n('prezzoKwh', 0, 3, 0), rimborsoKm: n('rimborsoKm', 0, 3, 0), bagaglio: v.has('bagaglio') });
+  const da0 = await risolvi(f, 'origineNome'), a0 = await risolvi(f, 'metaNome');
+  if (!da0) { avvisa(da0 === null ? 'Scrivi da dove parti' : 'Scegli la partenza dall\'elenco che compare mentre scrivi'); f.origineNome.focus(); return false; }
+  if (a0 === undefined) { avvisa('Scegli la destinazione dall\'elenco che compare mentre scrivi'); f.metaNome.focus(); return false; }
+  if (a0 && a0.lat === da0.lat && a0.lon === da0.lon) { avvisa('Partenza e destinazione coincidono'); return false; }
+  const libero = l => l && l.i === undefined ? senza(l) : null, prima = q;
+  q = prepara({ tipo: v.get('tipo'), origineNome: da0.nome, origineLoc: libero(da0), metaNome: a0?.nome ?? '', metaLoc: libero(a0), da, a, adulti: Math.round(n('adulti', 1, 12, 1)), bambini: Math.round(n('bambini', 0, 8, 0)), budget: n('budget', 50, 1e6, 1000), camera: n('camera', 0, 5000, 0), giorno: n('giorno', 0, 5000, 0), temi: v.getAll('temi'), zone: v.getAll('zone').length ? v.getAll('zone') : ['italia', 'isole', 'europa'], mezzi: v.getAll('mezzi'), carburante: v.get('carburante'), consumo: n('consumo', 1, 40, parametri.consumi.benzina), prezzoKwh: n('prezzoKwh', 0, 3, 0), rimborsoKm: n('rimborsoKm', 0, 3, 0), bagaglio: v.has('bagaglio') });
+  try { await preparaPercorsi(); } catch { q = prima; avvisa('Non riesco a scaricare i percorsi stradali. Controlla la connessione e riprova fra poco.'); return false; }
   memoria.scrivi('ricerca2', q); sceltaFatta = {}; cerca(); return true;
 }
 const breve = v => v.replace(/, andata e ritorno/, '').replace('Collegamenti con gli aeroporti', 'aeroporti').replace('Pedaggi e vignette', 'pedaggi').replace('Skipass e noleggio sci', 'skipass e sci').toLowerCase();
@@ -164,7 +251,7 @@ function vistaLuogo(i) {
   };
   vista.innerHTML = `
   <p><a href="#cerca">Torna alle proposte</a></p>
-  <section class="targa ${v.zona}"><h1>${esc(l.nome)}</h1><p>${esc(l.regione)}. ${esc(l.frase)}.</p></section>
+  <section class="targa ${v.zona}"><h1>${esc(l.nome)}</h1><p>${esc(l.regione)}.${l.frase ? ` ${esc(l.frase)}.` : ''}</p></section>
   <p>${periodo(q)}, da ${esc(q.origineNome)}, ${gente(M.persone(q))}.</p>
   <section class="blocco"><h2>Soluzioni pronte</h2><div class="mezzi">${v.opzioni.map(o => `<label><input type="radio" name="soluzione" value="${o.mezzo}"${o === scelta() ? ' checked' : ''}><b>${M.NOMI_MEZZO[o.mezzo]}</b><span class="prezzo">${circa(o.totale)}</span><span class="tenue d">${esc(come(o))}${o.mancano.length ? `. Da aggiungere: ${esc(o.mancano.map(breve).join(', '))}` : ''}</span></label>`).join('')}</div></section>
   <div id="conti"></div><section class="blocco" id="meteo"></section><article class="stampa" id="carta"></article>`;
@@ -226,11 +313,11 @@ function vistaInfo() {
   <h3>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h3>
   <ul>${fonte(F.missioni, 'Alloggio e spese giornaliere nella UE')}${fonte(F.missioniExtraUE, 'Alloggio e spese giornaliere fuori dalla UE')}${fonte(F.volo, 'Volo')}${fonte(F.pedaggio, `Pedaggi in Italia, ${num(F.pedaggio.euroKm * 100)} € ogni 100 km dal ${dt(F.pedaggio.dal, lungo)}`)}${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
   <h3>Mappe e meteo</h3>
-  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Coordinate confrontate con <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
+  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
   <h3>Come sceglie le mete</h3>
-  <p>Mostra quelle che stanno nel budget, mescolando Italia, isole ed Europa, prima quelle con i tuoi interessi e meno voci da verificare. Propone l'auto se si arriva in 5 ore senza traghetti, altrimenti l'aereo. Svizzera e Norvegia hanno massimali troppo vecchi: compaiono fra le proposte solo se scrivi i tuoi prezzi, ma puoi sempre sceglierle in "Vado a". Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Le ${rete.mete.length} mete, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
+  <p>Mostra quelle che stanno nel budget, mescolando Italia, isole ed Europa, prima quelle con i tuoi interessi e meno voci da verificare. Propone l'auto se si arriva in 6 ore senza traghetti, altrimenti l'aereo. Svizzera e Norvegia hanno massimali troppo vecchi: compaiono fra le proposte solo se scrivi i tuoi prezzi, ma puoi sempre sceglierle in "Vado a". Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Puoi scrivere tu qualsiasi località di 24 paesi europei. Le ${rete.n} mete che propone da sola, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
   <h3>Costi e dati personali</h3>
-  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche e preventivi restano in questo browser. Per il meteo invia a Open-Meteo le coordinate della meta; gli altri siti ricevono dati solo se apri un collegamento.</p>
+  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche e preventivi restano in questo browser. Per il meteo invia a Open-Meteo le coordinate della meta. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
   <p>Un progetto <a href="https://alessandropezzali.it/">PezzaliAPP</a> di Alessandro Pezzali.</p></div>`;
 }
 
@@ -250,7 +337,9 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const json = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 try {
   const [db, l, p, st] = await Promise.all(['data/luoghi.json', 'data/live.json', 'data/parametri.json', 'data/strade.json'].map(json));
-  rete = M.creaRete(db, st); live = l; parametri = p; q = ricercaIniziale(); cerca();
+  rete = M.creaRete(db, st); live = l; parametri = p; q = ricercaIniziale();
+  try { await preparaPercorsi(); } catch { q = prepara({ ...q, origineNome: 'Milano', origineLoc: null, metaNome: '', metaLoc: null }); avvisa('Percorsi non disponibili: riparto da Milano'); }
+  cerca();
   addEventListener('hashchange', vai); vai();
 } catch (e) {
   console.error(e); vista.innerHTML = '<p class="nota">Non riesco a caricare i dati. Controlla la connessione e ricarica la pagina.</p>';

@@ -1,5 +1,5 @@
 // Prima la rete, poi la copia locale: online sei sempre aggiornato, offline l'app funziona.
-const CACHE = 'viaggio-in-tasca-v3';
+const CACHE = 'viaggio-in-tasca-v4';
 const FILE = ['./', 'css/stile.css', 'js/app.js', 'js/motore.js', 'data/luoghi.json', 'data/strade.json', 'data/live.json', 'data/parametri.json', 'manifest.webmanifest', 'fonts/overpass-latin-400-normal.woff2', 'fonts/overpass-latin-700-normal.woff2', 'fonts/overpass-latin-800-normal.woff2', 'icone/icona-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 // il dominio è condiviso con le altre app: si cancellano solo le proprie copie
@@ -10,7 +10,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE), copia = () => c.match(e.request, { ignoreSearch: true }).then(r => r ?? (e.request.mode === 'navigate' ? c.match('./') : undefined));
     try {
-      const r = await fetch(e.request, { cache: 'no-cache', signal: AbortSignal.timeout(6000) });
+      // il limite di tempo vale solo se c'è già una copia da mostrare
+      const r = await fetch(e.request, { cache: 'no-cache', ...(await copia() ? { signal: AbortSignal.timeout(6000) } : {}) });
       if (r.ok) { c.put(e.request, r.clone()); return r; }
       return (await copia()) ?? r;
     } catch { return (await copia()) ?? Response.error(); }

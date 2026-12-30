@@ -21,7 +21,7 @@ test('ogni cifra fissa ha una fonte con indirizzo', () => {
 });
 test('ogni voce ha un prezzo documentato oppure resta da verificare', () => {
   let n = 0;
-  for (const da of ['Milano', 'Roma', 'Palermo', 'Cagliari', 'Lampedusa']) rete.mete.forEach((l, j) => {
+  for (const da of ['Milano', 'Roma', 'Palermo', 'Cagliari', 'Lampedusa']) rete.mete.slice(0, rete.n).forEach((l, j) => {
     if (j === id(da)) return;
     const v = M.valuta(rete, live, par, id(da), j, Q()); 
     for (const o of v.opzioni) for (const r of o.righe) { n++; assert.ok(r.base, r.voce); assert.ok(r.prezzo === null || r.prezzo > 0, `${da} ${l.nome} ${r.voce}`); if (/^(Treno|Traghetto|Collegamenti)/.test(r.voce)) assert.equal(r.prezzo, null); }
@@ -44,7 +44,7 @@ test('isole: niente auto a Capri, traghetto da verificare per la Sardegna', () =
 });
 test('le proposte rispettano budget, zone e interessi', () => {
   const r = M.proponi(rete, live, par, Q({ temi: ['m'] }));
-  assert.equal(r.proposte.length, 10);
+  assert.equal(r.proposte.length, 15);
   for (const p of r.proposte) { assert.ok(p.scelta.totale <= 1500 && p.luogo.temi.includes('m')); }
   for (const z of ['italia', 'isole', 'europa']) assert.ok(r.proposte.some(p => p.zona === z), z);
   const b = M.proponi(rete, live, par, Q({ budget: 50 })); assert.equal(b.dentroBudget, false); assert.ok(b.proposte.length);
@@ -67,4 +67,19 @@ test('Capodanno sulla neve', () => {
 test('Svizzera e Norvegia solo con prezzi propri', () => {
   const c = o => M.proponi(rete, live, par, Q({ budget: 5000, zone: ['europa'], ...o }), 200).proposte.some(p => ['CH', 'NO'].includes(p.luogo.paese));
   assert.equal(c({}), false); assert.equal(c({ camera: 200, giorno: 90 }), true);
+});
+const elenco = M.leggiLocalita(fs.readFileSync(new URL('../data/localita.txt', import.meta.url), 'utf8'));
+test('la ricerca trova le località, anche con errori di battitura', () => {
+  const primo = t => M.cercaNome(rete, elenco, t)[0]?.nome;
+  for (const [t, n] of [['garmish', 'Garmisch-Partenkirchen'], ['insbruck', 'Innsbruck'], ['seefeld', 'Seefeld in Tirol'], ['mitenwald', 'Mittenwald'], ['val di non', 'Cles'], ['cles', 'Cles'], ['brixen', 'Bressanone'], ['Grosseto', 'Grosseto'], ['forli', 'Forlì'], ['romeno', 'Romeno'], ['cusano', 'Cusano'], ['cuneo', 'Cuneo']]) assert.equal(primo(t), n, t);
+  assert.ok(elenco.length > 30000);
+  assert.equal(elenco.find(l => l.nome === 'Anacapri').terra, 'CAPRI');
+});
+test('una località libera dà un preventivo completo', () => {
+  const l = M.cercaNome(rete, elenco, 'Grosseto')[0], i = M.aggiungiLocalita(rete, l), v = id('Verona');
+  assert.ok(i >= rete.base); assert.equal(M.aggiungiLocalita(rete, l), i);
+  assert.deepEqual(M.mancanti(rete, i, [v]), [v]); rete.mete[i].percorsi[v] = [370, 240];
+  assert.equal(rete.km(v, i), 370); assert.equal(rete.min(i, v), 240);
+  const a = M.valuta(rete, live, par, v, i, Q()).opzioni.find(o => o.mezzo === 'auto'); assert.equal(a.km, 370); assert.ok(a.totale > 0);
+  assert.ok(!M.proponi(rete, live, par, Q()).proposte.some(p => p.i >= rete.base));
 });
