@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as M from '../js/motore.js';
+import * as R from '../js/richiesta.js';
 const leggi = f => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const par = leggi('parametri'), live = leggi('live'), rete = M.creaRete(leggi('luoghi'), leggi('strade'));
 const id = n => rete.mete.findIndex(x => x.nome === n);
@@ -93,4 +94,10 @@ test('da ogni grande città ogni meta ha almeno una soluzione', () => {
 test('niente soluzioni impossibili', () => {
   const mezzi = (a, b) => val(a, b).opzioni.map(o => o.mezzo);
   assert.ok(!mezzi('Milano', 'Zermatt').includes('auto')); assert.ok(!mezzi('Roma', 'Atene').includes('treno')); assert.deepEqual(mezzi('Napoli', 'Capri'), ['nave']);
+});
+test('email alle strutture in tutte le lingue', () => {
+  const d = { da: '2026-12-31', a: '2027-01-03', notti: 3, adulti: 2, bambini: 1, eta: '6', camere: 1, trattamento: 'm', note: 'parcheggio & culla', nome: 'Anna Neri' };
+  for (const lingua of Object.keys(R.LINGUE)) { const m = R.scriviRichiesta({ ...d, lingua }); assert.ok(m.testo.includes('2026') && m.testo.includes('2027') && m.testo.includes('parcheggio & culla') && m.testo.endsWith('Anna Neri')); assert.ok(!/undefined|null/.test(m.testo + m.oggetto), lingua);
+    const u = new URL(R.mailto('info@hotel.it', m)); assert.equal(u.pathname, 'info@hotel.it'); assert.equal(u.searchParams.get('subject'), m.oggetto); assert.equal(u.searchParams.get('body').replace(/\r/g, ''), m.testo); }
+  assert.ok(R.emailValida('info@hotel-alpi.it')); assert.ok(!R.emailValida('a@b.it?bcc=x@y.it')); assert.ok(!R.emailValida('ciao'));
 });

@@ -25,6 +25,7 @@ Ogni cifra ha una fonte pubblica o l'ha scritta chi usa l'app. Se la fonte non c
 | Aeroporti | [OurAirports](https://ourairports.com/data/) | pubblico dominio | controllo a mano |
 | Elenco delle località | [GeoNames](https://www.geonames.org/) | CC BY 4.0 | a mano |
 | Borghi non in elenco | [Nominatim](https://nominatim.org/), OpenStreetMap | ODbL | alla ricerca, su richiesta |
+| Alloggi con email | OpenStreetMap, via [Overpass](https://overpass-api.de/) | ODbL | ogni lunedì |
 | Meteo | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, uso non commerciale | alla ricerca |
 
 **Senza prezzo, da verificare:** treni, traghetti, skipass, pedaggi esteri, collegamenti con gli aeroporti.
