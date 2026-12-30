@@ -83,3 +83,7 @@ test('una località libera dà un preventivo completo', () => {
   const a = M.valuta(rete, live, par, v, i, Q()).opzioni.find(o => o.mezzo === 'auto'); assert.equal(a.km, 370); assert.ok(a.totale > 0);
   assert.ok(!M.proponi(rete, live, par, Q()).proposte.some(p => p.i >= rete.base));
 });
+test('le proposte mescolano mete vicine e lontane', () => {
+  const r = M.proponi(rete, live, par, Q()).proposte, auto = r.filter(p => p.scelta.mezzo === 'auto');
+  assert.ok(auto.some(p => p.scelta.min <= 120) && auto.some(p => p.scelta.min > 120)); assert.ok(r.some(p => p.scelta.mezzo === 'aereo' || p.scelta.min > 240));
+});

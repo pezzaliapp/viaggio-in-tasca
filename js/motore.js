@@ -159,16 +159,19 @@ export function proponi(rete, live, par, q, quante = 15) {
     const v = valuta(rete, live, par, q.origine, j, q); if (!v.scelta) return;
     if (v.scelta.mezzo === 'auto' && v.scelta.min > Math.min(720, 180 + notti * 120)) return;   // 3 ore di guida, più 2 per ogni notte
     v.dentro = v.scelta.totale <= q.budget;
-    v.voto = q.temi.filter(t => l.temi.includes(t)).length * 100 + (q.bambini && l.temi.includes('f') ? 50 : 0) - v.scelta.mancano.length * 10 + v.scelta.totale / q.budget;
+    v.voto = q.temi.filter(t => l.temi.includes(t)).length * 100 + (q.bambini && l.temi.includes('f') ? 50 : 0) - v.scelta.mancano.length * 10;
     tutti.push(v);
   });
-  const dentro = tutti.filter(v => v.dentro).sort((a, b) => b.voto - a.voto);
+  const dentro = tutti.filter(v => v.dentro).sort((a, b) => b.voto - a.voto || a.i - b.i);
   const base = dentro.length ? dentro : tutti.sort((a, b) => a.scelta.totale - b.scelta.totale).slice(0, 5);
   // al massimo tre mete per regione; se possibile almeno tre per ogni zona scelta
   const conta = {}, ok = base.filter(v => (conta[v.luogo.regione] = (conta[v.luogo.regione] ?? 0) + 1) <= 3);
   const garantite = new Set(q.zone.flatMap(z => ok.filter(v => v.zona === z).slice(0, 3)));
-  for (const v of ok) if (garantite.size < quante) garantite.add(v);
-  return { proposte: ok.filter(v => garantite.has(v)).slice(0, quante), dentroBudget: dentro.length > 0, trovate: dentro.length };
+  // il resto a turno fra mete vicine (fino a 2 ore di guida), medie (fino a 4) e lontane
+  const fascia = v => v.scelta.mezzo !== 'auto' || v.scelta.min > 240 ? 2 : v.scelta.min > 120 ? 1 : 0;
+  const file = [0, 1, 2].map(f => ok.filter(v => !garantite.has(v) && fascia(v) === f));
+  while (garantite.size < quante && file.some(f => f.length)) for (const f of file) if (f.length && garantite.size < quante) garantite.add(f.shift());
+  return { proposte: [...garantite].slice(0, quante).sort((a, b) => a.scelta.totale - b.scelta.totale), dentroBudget: dentro.length > 0, trovate: dentro.length };
 }
 
 // ---- preventivo
