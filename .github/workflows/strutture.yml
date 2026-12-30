@@ -1,0 +1,24 @@
+name: Raccoglie gli alloggi con email
+on:
+  schedule:
+    - cron: '23 3 * * 1'   # ogni lunedì notte
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: strutture
+jobs:
+  strutture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/scarica_strutture.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/strutture.json
+          git diff --cached --quiet || { git commit -m "Aggiorna gli alloggi con email"; git pull --rebase; git push; [ "$GITHUB_REF_NAME" != main ] || gh workflow run aggiorna-e-pubblica.yml; }
