@@ -11,8 +11,15 @@
 ["Hostal Ciudad de Cáparra","hotel",0,0,"","+34 927 40 24 44","http://www.ciudaddecaparra.com",400492,-62147],
 ["Hostal La Muralla","hotel",0,0,"info@hostallamuralla.es","+34 927 41 38 74","https://www.hostallamuralla.es",400306,-60919],
 ["Hostal Real","hotel",2,0,"","+34 927 412900","https://hostalreal.com",400362,-60914],
+["Hostal y Apartamentos Rurales la Bellosina","hotel",0,0,"","","",401392,-60005],
 ["Hotel Ciudad de Plasencia","hotel",3,0,"","+34 927 427045","https://ciudaddeplasencia.es",400042,-61187],
+["Hotel Ciudad del Jerte","hotel",0,0,"","","",400534,-60469],
 ["Hotel Dora","hotel",0,0,"info@hoteldora.es","+34927411034","https://www.hoteldora.es/",400322,-60901],
+["Hotel Jarilla","hotel",0,0,"","","",401883,-60044],
+["Hotel Los Álamos","hotel",0,0,"","","",400166,-61033],
+["Hotel Rural Ruidioro","hotel",0,0,"","","",401751,-62257],
 ["La Chopera","campeggio",0,0,"","+34 927 41 66 60","https://campinglachopera.es/",400453,-60570],
 ["La Fragua","appartamento",0,0,"","+34 627 507 562","https://caminodelaermita.es/",400842,-62473],
-["Palacio Carvajal Girón","hotel",4,0,"","+34 927 426326","https://www.palaciocarvajalgiron.com",400288,-60915]]
+["Palacio Carvajal Girón","hotel",4,0,"","+34 927 426326","https://www.palaciocarvajalgiron.com",400288,-60915],
+["Parador Nacional de Plasencia","hotel",0,0,"","","",400293,-60940],
+["Posada del Teso","gasthof",0,0,"","","",402367,-62275]]

@@ -1,5 +1,9 @@
-[["Camping Qui Vivra Verra","campeggio",0,0,"coengosselink67@gmail.com","+33 6 46 56 42 69","",491073,-11992],
+[["Auberge Normande","gasthof",0,0,"","","",491138,-10993],
+["Auberge paysanne","gasthof",0,0,"","","",491334,-10705],
+["Camping Qui Vivra Verra","campeggio",0,0,"coengosselink67@gmail.com","+33 6 46 56 42 69","",491073,-11992],
+["Château d'Agneaux","hotel",0,0,"","","",491211,-11199],
 ["Château de Canisy","hotel",0,0,"","+33 6 8021 6073","https://www.chateaudecanisy.com/",490795,-11709],
+["Château de la Roque","pensione",0,0,"","","",491359,-11814],
 ["Ferme de la Baconnerie","appartamento",0,0,"","+33 6 20 15 70 31","https://www.vacationnormandy.fr",492079,-10218],
 ["Ferme du Vieux Château","pensione",0,0,"","+33 2 33 05 67 81","http://www.gite-ferme-vieux-chateau.fr/",491398,-10499],
 ["Foyer des jeunes travailleurs - Espace Rabelais","ostello",0,0,"","+332 33 77 61 00","",491120,-10888],
@@ -7,4 +11,9 @@
 ["hotelF1","hotel",1,0,"h2361@accor.com","08 91 70 53 84","https://all.accor.com/hotel/2361/index.fr.shtml",491007,-10735],
 ["Hôtel Ibis","hotel",0,0,"h0930@accor.com","+33 2 33 57 78 38","https://all.accor.com/hotel/0930/index.fr.shtml",491015,-10743],
 ["Ibis Budget","hotel",0,0,"h6276@accor.com","+33 2 33 05 10 07","https://all.accor.com/hotel/6276/index.fr.shtml",490990,-10829],
-["La Petite Houssaye","pensione",0,0,"","+33 2 33 57 46 12","https://lapetitehoussaye.fr/",491748,-10557]]
+["Inter-Hôtel","hotel",0,0,"","","",490989,-10834],
+["L'Armoric","hotel",0,0,"","","",491136,-10882],
+["La Cocotte Gourmande","hotel",0,0,"","","",490689,-12441],
+["La Petite Houssaye","pensione",0,0,"","+33 2 33 57 46 12","https://lapetitehoussaye.fr/",491748,-10557],
+["Le Moulin Hébert","pensione",0,0,"","","",490207,-10419],
+["Lunotel","hotel",2,0,"","","",491011,-11149]]

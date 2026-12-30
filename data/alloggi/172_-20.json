@@ -2,6 +2,7 @@
 ["Albergue La Cuesta","ostello",2,0,"","","https://www.alberguelacuesta.org/",431557,-49148],
 ["Albergue Peña Maín","ostello",0,0,"","+34 985 84 59 39","",432354,-48198],
 ["Albergue Villa de Bulnes","ostello",0,0,"alberguevilladebulnes@gmail.com","+34 985 84 59 53","http://alberguevilladebulnes.com/",432353,-48199],
+["Café bar residencia Campo","pensione",0,0,"","","",431514,-49172],
 ["Camping El Redondo","campeggio",0,0,"","+34 942 73 66 99","http://www.campingfuentede.com/",431407,-48115],
 ["Casa de aldea la Llambria","pensione",0,0,"jessi_sotres@hotmail.com","+34 618 93 80 44","",432326,-47505],
 ["Casa Rural Ezkurra","hotel",0,0,"","+34 987 74 05 47","http://casaruralezkurra.blogspot.com.es",431514,-49180],
@@ -13,6 +14,7 @@
 ["El Tombo","pensione",0,0,"","+34 987 74 05 26","https://www.hoteltombo.es/",431678,-49041],
 ["Hostal Casa Abascal","ostello",0,0,"","+34 649 31 33 67","",431517,-49192],
 ["Hostal Corona","hotel",0,0,"","+34 987 740595","",431521,-49172],
+["Hotal Puente Deva","pensione",0,0,"","","",431285,-47889],
 ["Hotel Cumbres de Valdeón","hotel",0,0,"","","http://cumbresvaldeon.es",431508,-49195],
 ["Hotel Rural Picos de Europa","hotel",3,0,"","+34 987 74 05 93","https://www.picoseuropa.org/",431509,-49225],
 ["Hotel San Glorio","hotel",0,0,"","+34 987 740 418","https://hotelsanglorio-picos.com/",430541,-47995],
@@ -23,7 +25,10 @@
 ["La Casa del Chiflón","pensione",0,0,"bulneschiflon@gmail.com","+34 985 84 59 43","https://www.lacasadelchiflon.com/",432350,-48195],
 ["La Casona de Palmira","hotel",0,0,"","+34 987 742711","",432137,-49044],
 ["La Ruta","hotel",0,0,"hostallaruta@gmail.com","+34 987 74 27 02","",432137,-49034],
+["Nevandi","hotel",1,0,"","","",431285,-47871],
 ["Parador Nacional de Fuente Dé","hotel",3,0,"","+34942736651","http://www.parador.es",431447,-48109],
+["Pensión restaurante Begoña","pensione",0,0,"","","",431514,-49175],
+["Rebeco","hotel",3,0,"","","",431434,-48108],
 ["Refugio Amalio Fernández Mariñas","rifugio",0,0,"tajahierro@gmail.com","","https://www.tajahierro.com/refugio-vega-naranjo/",430504,-47608],
 ["Refugio Cabaña Verónica","rifugio",0,0,"","+34 663 51 64 56","https://www.fcdme.es/pagina/refugios-montana-fcdme",431761,-48342],
 ["Refugio Collado Jermoso","rifugio",0,0,"refugio@colladojermoso.com","+34636998727","http://www.colladojermoso.com/",431729,-48692],
@@ -33,4 +38,5 @@
 ["Refugio La Ardilla Real","ostello",0,0,"info@refugiolaardillareal.com","+34 987 742 677","",431341,-48875],
 ["Refugio Vega de Ario","rifugio",0,0,"refugiodeario@hotmail.com","+34 984 09 20 00","https://www.refugiovegadeario.es/",432429,-49231],
 ["Refugio Vegarredonda J.M. Remis","rifugio",0,0,"jmalo@hotmail.es","+34 985 92 29 52","https://www.refugiovegarredonda.com/",432344,-49929],
-["Sebrango","pensione",0,0,"apartamentossebrango@hotmail.com","+34 942 73 66 15","http://www.apartamentos-sebrango.com/",431263,-47841]]
+["Sebrango","pensione",0,0,"apartamentossebrango@hotmail.com","+34 942 73 66 15","http://www.apartamentos-sebrango.com/",431263,-47841],
+["Sobrevilla","hotel",0,0,"","","",431293,-47867]]

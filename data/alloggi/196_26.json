@@ -1,4 +1,5 @@
-[["Aster","hotel",0,0,"hotel-aster@orange.fr","+33 3 87 93 06 94","https://hotel-aster.com",491939,66866],
+[["ACE Hotel","hotel",0,0,"","","",491907,66935],
+["Aster","hotel",0,0,"hotel-aster@orange.fr","+33 3 87 93 06 94","https://hotel-aster.com",491939,66866],
 ["B&B Hotel","hotel",3,0,"","0 892 23 37 98","https://www.hotel-bb.com/fr/hotel/saint-avold-nord",491167,67077],
 ["Camping le Felsberg","campeggio",0,0,"","+33 3 87 92 75 05","",491096,67085],
 ["Campingplatz Überherrn","campeggio",0,0,"","","https://www.kdue.de/parkbad-und-campingplatz/",492378,66923],
@@ -6,10 +7,12 @@
 ["Europort","hotel",3,0,"hotel-de-leuroport@orange.fr","+33 3 87 91 35 00","https://www.hotelrestaurantdeleuroport.com/",491435,66902],
 ["Fuchsbau","pensione",0,0,"","","https://www.pensionfuchsbau.de/",492430,67392],
 ["Hostellerie du Chambellan","hotel",0,0,"lechambellan@free.fr","+33 3 87 00 10 80","https://www.lechambellan.fr/",490561,66273],
+["Hotel Chapeau Noir","hotel",0,0,"","","",492479,66968],
 ["Hôtel Campanile","hotel",3,0,"","+33 3 87 29 04 04","https://saint-avold.campanile.com",491175,67083],
 ["Hôtel de Paris","hotel",3,0,"hoteldeparis-stavold@orange.fr","+33 3 87 91 11 21","https://www.hotel-st-avold.fr",491034,67065],
 ["La Cantinière","appartamento",0,0,"la.cantiniere57@gmail.com","","https://sites.google.com/view/la-cantiniere-crehange/",490626,65782],
 ["Le Domaine du Moulin","hotel",0,0,"","+33 6 08 53 71 21","https://www.logishotels.com/fr/hotel/logis-hotel-le-domaine-du-moulin-347766",490997,66722],
 ["Le Roupel","appartamento",0,0,"","","https://www.leroupel.com",492136,66031],
 ["Novotel","hotel",4,0,"h0433@accor.com","+33387922593","https://all.accor.com/hotel/0433/index.fr.shtml",491282,67122],
-["Zur Hexe","hotel",0,0,"","","http://www.hexeueberherrn.de/",492369,67001]]
+["Zur Hexe","hotel",0,0,"","","http://www.hexeueberherrn.de/",492369,67001],
+["Zur Sonne","pensione",0,0,"","","",491809,67390]]

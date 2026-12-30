@@ -12,6 +12,7 @@
 ["Hotel zur Linde Ostrau","hotel",0,0,"info@zur-linde-ostrau.de","+49 34324 209941","https://www.zur-linde-ostrau.de/",512039,131514],
 ["Islandpferdehof Zweinig","appartamento",0,0,"isihofzweinig@t-online.de","+49 34322 419 89","http://isihofzweinig.heimat.eu/kontakt.html",510914,131677],
 ["Kanuheim auf der Bischofswiese","pensione",0,0,"kanuheim@bischofswiese.de","+49 3431 678585","http://www.kanuheim.de",511328,130440],
+["Karls Bande Hotel","hotel",0,0,"","","",511518,131237],
 ["Landhotel \"Zum Nicolaner\"","hotel",0,0,"info@nicolaner.de","+49 3431 66210","https://www.nicolaner.de/",511530,131026],
 ["Landhotel Sonnenhof","hotel",0,0,"info@landhotel-ossig.de","+49 34322 69520","https://www.landhotel-ossig.de/",511012,131875],
 ["Landwirtschaftsbetrieb Gruhol","appartamento",0,0,"info@bauernhof-gruhl.de","+49 34262 32250","https://www.bauernhof-gruhl.de/",512265,131292],
@@ -20,6 +21,7 @@
 ["Pension Diedenhain","appartamento",0,0,"","","http://www.pensiondiedenhain.de/",510909,130025],
 ["Pension Forsthaus","pensione",0,0,"","","http://forsthaus-doebeln.de/",511033,131314],
 ["Pension Hechtblick","pensione",0,0,"","+49 3727 91156","https://www.talsperre-kriebstein.de/hechtblick/",510289,130043],
+["Pension Hennig","pensione",0,0,"","","",510612,131827],
 ["Pension Rycerski","pensione",0,0,"","+49 34362 35006","",512144,130173],
 ["Pension zum Hexentisch","pensione",0,0,"pension.henkel@gmx.de","+49 172 6475651","http://www.pension-hexentisch.de",510494,132377],
 ["Pension zur Schäferei","pensione",0,0,"klausweidler@t-online.de","+49 34322 5040","http://www.klausweidler.de",510704,132391],
@@ -28,5 +30,6 @@
 ["Schweizerhaus","pensione",0,0,"","","http://www.pension-schweizerhaus-doebeln.de",510870,131397],
 ["Stall Poppitz","ostello",0,0,"stall-poppitz@gmx.de","+49 34362 239 447","http://www.stall-poppitz.de",512359,130074],
 ["Torhaus Poppitz","pensione",0,0,"ferien@torhaus-poppitz.de","+49 34362 44455","https://www.torhaus-poppitz.de/",512364,130088],
+["Villa Goldene Höhe","hotel",0,0,"","","",510657,130242],
 ["Weiße Taube","hotel",3,0,"info@hotel-weisse-taube.de","+49 3431 611714","https://www.hotel-weisse-taube.de",511282,130965],
 ["Zum Landstreicher","pensione",0,0,"zumlandstreicher@aol.com","+49 3431 574354","http://www.landstreicher-simselwitz.de/",511432,131671]]

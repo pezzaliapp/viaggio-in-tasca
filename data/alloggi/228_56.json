@@ -1,7 +1,10 @@
 [["Best Western","hotel",3,0,"info@treliljor.se","+46 370 473 00","https://www.varnamohotel.se/",571841,140432],
 ["Bäckaskogs bed & breakfast","ostello",0,0,"jorgen@backaskog.com","+46 370 465 21","http://www.backaskog.com/bed_and_breakfast/",572030,140746],
+["E4:ans Camping","campeggio",0,0,"","","https://www.e4anscamping.com",570427,140324],
 ["Hotel Vidöstern","hotel",0,0,"","+46 370 37 11 00","https://hotelvidostern.se",571641,140735],
 ["Hotell Apladalen","bb",0,0,"info@hotellapladalen.se","+46 370 100 17","https://www.hotellapladalen.com/",571827,140533],
 ["Rasta","hotel",3,0,"varnamo@rasta.se","+46 370 34 37 70","https://www.rasta.se/varnamo/",571608,140768],
 ["Scandic Värnamo","hotel",0,0,"varnamo@scandichotels.com","+46 370 65 66 00","https://www.scandichotels.se/hotell/sverige/varnamo/scandic-varnamo",571848,140407],
-["Smedtorps B&B","bb",0,0,"","","https://www.smedtorp.se/",571830,140344]]
+["Smedtorps B&B","bb",0,0,"","","https://www.smedtorp.se/",571830,140344],
+["Toftaholm Herrgård","hotel",0,0,"","","",570282,140133],
+["Värnamo Camping Prostsjön","campeggio",3,0,"","+46 370 166 60","https://www.camping.se/F10",571909,140444]]

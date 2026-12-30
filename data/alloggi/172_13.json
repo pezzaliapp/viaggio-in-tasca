@@ -1,4 +1,8 @@
-[["Camping Côte du Soleil","campeggio",4,0,"cote-du-soleil@campeole.com","+33467373398","https://www.campeole.com/camping/herault/cote-du-soleil-serignan",432399,32645],
+[["Bâtiment \"Maisonnette\"","hotel",0,0,"","","",432497,33001],
+["Bâtiment \"ORB\"","hotel",0,0,"","","",432498,32990],
+["Bâtiment \"Phare\"","hotel",0,0,"","","",432495,32995],
+["Bâtiment Bellevue","hotel",0,0,"","","",432498,32993],
+["Camping Côte du Soleil","campeggio",4,0,"cote-du-soleil@campeole.com","+33467373398","https://www.campeole.com/camping/herault/cote-du-soleil-serignan",432399,32645],
 ["Camping Le Bellevue","campeggio",4,0,"info@lebellevue.com","+33467373394","https://www.lebellevue.com",432419,32610],
 ["Domaine La Yole","campeggio",5,0,"","+33 4 67 37 33 87","https://www.campinglayole.fr",432357,32593],
 ["GCU Vendres-Plage","campeggio",2,0,"","+33 4 67 37 69 38","https://www.gcu.asso.fr/terrains/vendres-plage-h%C3%A9rault-34",432298,32518],
@@ -6,4 +10,5 @@
 ["Hôtel de la Mer","hotel",2,0,"hoteldelamervalras@gmail.com","+33 6 47 24 97 14","https://www.hoteldelamervalras.com",432447,32908],
 ["La Plage et du bord de mer","campeggio",0,0,"reservation@camping-plageetmer.com","+33467373438","https://www.camping-plageetmer.com",432344,32671],
 ["Le Méditerranée","campeggio",2,0,"","+33467373429","https://www.camping-le-mediterranee.com",432364,32672],
-["Lou Village","campeggio",5,0,"","","https://www.louvillage.com",432326,32596]]
+["Lou Village","campeggio",5,0,"","","https://www.louvillage.com",432326,32596],
+["Mira-Mar","hotel",3,0,"","","",432462,32942]]

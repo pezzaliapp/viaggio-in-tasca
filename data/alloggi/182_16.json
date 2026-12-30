@@ -5,6 +5,7 @@
 ["Cirius Le Complexe","hotel",2,0,"","+33 4 77 54 89 22","https://cirius.fr/",456412,42341],
 ["Gîte des Hirondelles","appartamento",0,0,"legite.deshirondelles@laposte.net","+33477762892","https://hirondelles.ffe.com/",455918,40017],
 ["Gîte le Val Do Ré","appartamento",0,0,"gitegroupelevaldore@gmail.com","+33 4 77 76 37 46","https://www.grandsgites.com/gite-42-valdore-356.htm",455258,41051],
+["Hostellerie","hotel",0,0,"","","",455219,42160],
 ["Hôtel Marytel","hotel",3,0,"","","https://www.theoriginalshotels.com/hotels/montbrison-marytel",456102,40941],
 ["Hôtel restaurant de l'avenue","hotel",0,0,"","","https://hoteldelavenue.fr/",455218,42167],
 ["L'Astrée","hotel",2,0,"contact@lhotel-lastree.fr","+33 4 77 26 54 66","https://www.hotel-lastree.com/",457445,42312],
@@ -12,6 +13,7 @@
 ["La Clé des Chaumes","pensione",0,0,"contact@lacledeschaumes.fr","+33 6 81 25 41 51","https://www.lacledeschaumes.fr",456297,42127],
 ["La Halte Bleue","pensione",0,0,"giteane.olivier@gmail.com","+33 4 77 58 68 22","https://lahaltebleue-docilane.fr/",455479,40606],
 ["La Maison de Famille","pensione",0,0,"","+33 6 80 24 61 70","https://www.lamaisondefamille.fr",457451,40040],
+["La Petite Pommière","pensione",0,0,"","","",456004,41674],
 ["Le Comty","hotel",0,0,"hotellecomty42@gmail.com","+33 6 61 86 11 84","https://www.hotel-feurs-42-comty.fr/",457440,42301],
 ["Une Odeur de Tilleul","pensione",0,0,"contact@une-odeur-de-tilleul.fr","+33 4 81 17 05 10","https://www.une-odeur-de-tilleul.fr/",456064,40610],
 ["Ô p'tit Bouillon","hotel",0,0,"restoptitbouillon@gmail.com","+33 6 59 31 47 86","",456043,40776]]

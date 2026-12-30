@@ -4,6 +4,7 @@
 ["Camping municipal","campeggio",0,0,"","","http://www.mairie-belcastel.fr/camping-francais.html",443879,23367],
 ["Carpe Diem","hotel",0,0,"","","https://www.carpediem12.com/",444428,23706],
 ["Ferme \"terre et couleurs\"","pensione",0,0,"","","http://www.accueil-paysan.com/fr/catalog/structure/1084/",442540,22555],
+["Gite","pensione",0,0,"","","",443883,23373],
 ["Gite du Roc","appartamento",0,0,"","","https://www.lesgitesduroc.com/",444600,23011],
 ["Gîte de Diane","appartamento",0,0,"","","https://giteslascanals.fr/hebergements.html",444467,24497],
 ["Gîte de La Badie","appartamento",0,0,"famillierigobert@laposte.net","","",444869,23555],
@@ -21,4 +22,5 @@
 ["La Grange du Contoures","pensione",0,0,"","","https://grangeducontoures.fr/",442854,22862],
 ["Le Palous","hotel",0,0,"contact@lepalous.com","","https://www.lepalous.com/",442770,24330],
 ["Moulin de Graunès","appartamento",0,0,"","","https://www.gites-de-france-aveyron.com/fr/location/locations-gites-moyrazes-le-moulin-de-graunes-h12g005655",443348,24120],
+["Plein Ciel","hotel",3,0,"","","",442735,24278],
 ["Suite Royale - Château de Belcastel","bb",0,0,"","","https://www.chateaubelcastel.com/suite",443889,23360]]

@@ -5,8 +5,10 @@
 ["Camping municipal La Grée Penvins","campeggio",2,0,"camping@lagreepenvins.fr","+33 2 97 45 57 72","https://www.campinglagreepenvins.fr",474967,-26841],
 ["Camping Pierre Longue","campeggio",0,0,"","+33 2 40 23 13 44","https://www.campinglapierrelongue.com",472918,-25303],
 ["Domaine de Pouldroit","campeggio",0,0,"","+33 2 40 23 50 91","https://www.camping-bretagne.eu",473797,-25337],
+["Fort Hickeric","hotel",0,0,"","","",472906,-25449],
 ["Hôtel Castel Moor","hotel",0,0,"","+33240232418","https://www.castel-moor.com/",473002,-25335],
 ["Hôtel de la Poste - Restaurant Le Castelli","hotel",0,0,"hoteldelaposte.1852@gmail.com","+33240235090","https://hotel-restaurantdelaposte.com/",473794,-25467],
+["Hôtel du Port de Piriac","hotel",0,0,"","","",473808,-25455],
 ["Hôtel Ker Lehn","hotel",0,0,"","","https://hotel-kerlehn.fr/",473803,-25486],
 ["Hôtel Les Chants d'Ailes","hotel",0,0,"","+33 2 40 23 47 28","https://www.hotel-les-chants-dailes-la-turballe.com/",473444,-25075],
 ["L'Estacade","hotel",3,0,"contact@lestacade.fr","+33 2 40 23 03 77","https://lestacade.fr",472975,-25148],
@@ -18,5 +20,7 @@
 ["Les amis de la nature","campeggio",0,0,"","+33 2 40 23 61 79","https://campinglesamisdelanaturepiriac.fr/",473887,-25224],
 ["Les Vikings","hotel",0,0,"","+33 2 40 62 79 05","https://www.hotel-les-vikings.com/",472847,-25141],
 ["Mon Calme","campeggio",3,0,"moncalme@free.fr","+33 240 236 077","https://www.campingmoncalme.com/",473725,-25487],
+["Mon Calme Apart' Hotel","hotel",0,0,"","","",473731,-25473],
 ["Résidence Orfea Le Croisic","hotel",0,0,"residence.le-croisic@orfea.fr","+33 2 40 23 89 08","",472869,-25043],
+["Résidence Pierre et Vacances Saint-Goustan","hotel",0,0,"","","",473009,-25227],
 ["Village Vacances - Domaine de Port aux Rocs","hotel",3,0,"","","https://www.domaine-portauxrocs.eu/",472936,-25454]]

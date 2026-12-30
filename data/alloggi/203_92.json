@@ -5,6 +5,7 @@
 ["Agroturystyka \"Tęcza\"","agriturismo",0,0,"","+48511806312","",507905,230396],
 ["Dwór Ujazdowski","pensione",0,0,"","+48603120157","",508362,230758],
 ["Gościniec Na Górce","pensione",0,0,"","+48603933038","",509043,230522],
+["Gościniec Na Stoku","pensione",0,0,"","","",509038,230545],
 ["Hotel & Resort Marina","hotel",0,0,"hotel@marinanielisz.pl","+48846312718","https://www.hotelmarinanielisz.pl/",507871,230390],
 ["Hotel Maestro","hotel",0,0,"","","https://www.booking.com/Share-EMFS3p",509672,231553],
 ["Hotel Rapa","hotel",0,0,"","+48 82 576 68 87","https://hotelrapa.pl/",509860,231811],
@@ -16,5 +17,6 @@
 ["Stanica wędkarska \"Rybakówka\"","campeggio",0,0,"","+48602349430","",507996,230437],
 ["Staromiejski","hotel",3,0,"rezerwacja@hotelstaromiejski.eu","+48665332829","http://www.hotelstaromiejski.eu",509838,231705],
 ["Zajazd \"Na Błoniach\"","gasthof",0,0,"","+48846166940","",507805,232193],
+["Zajazd Namysłowiak","gasthof",0,0,"","","",508237,231858],
 ["Zajazd Uroczysko","gasthof",0,0,"padwa@padwa.pl","+48846386256","https://www.padwa.pl/i2-nocleg.php",507686,232259],
 ["Zajazd „Barbara”","gasthof",0,0,"","+48 82 576 76 61","https://zajazd-barbara.business.site/",509987,231333]]

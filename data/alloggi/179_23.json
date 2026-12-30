@@ -1,11 +1,15 @@
 [["Au Valbonheur","campeggio",0,0,"","","https://www.camping-valbonheur.com/",448917,59022],
 ["Auberge de Mens","gasthof",0,0,"","+33476345188","https://aubergedemens.com/",448171,57506],
 ["Auberge Le Chardon Bleu","gasthof",2,0,"","+33 4 76 30 83 44","https://aubergelechardonbleu.fr/",449002,59068],
+["Bar hôtel restaurant Chez Pat et Ghis","hotel",0,0,"","","",449062,57850],
 ["Camping du Lac du Sautet","campeggio",0,0,"","","https://www.campingdusautet.fr/",448163,59276],
 ["Camping Les Mouettes","campeggio",0,0,"campmouettes@yahoo.fr","+33476830249","https://www.camping-les-mouettes.fr/index.php",449851,57817],
 ["Camping Les Vignaux","campeggio",2,0,"","","https://www.camping-parc-des-ecrins-entraigues.com/",449009,59455],
 ["Camping Ser Sirant","campeggio",0,0,"","","https://www.campingsersirant.fr",449996,57774],
 ["Gîte L'Entre 2 Lacs","appartamento",0,0,"","","https://www.gites-de-france.com/fr/auvergne-rhone-alpes/isere/gite-lentre-2-lacs-38g462102?adults=8&children=0&infants=0",449834,57821],
+["Hotel Elaïa (Etablissement secondaire)","hotel",0,0,"","","",448188,59482],
+["Hôtel","hotel",0,0,"","","",448583,59775],
+["Hôtel","hotel",0,0,"","","",449064,57827],
 ["Hôtel du Tilleul","hotel",2,0,"contact@hotel-restaurant-du-tilleul.com","+33 476300043","http://www.hotel-restaurant-du-tilleul.com/",448194,59464],
 ["Hôtel Elaïa","hotel",0,0,"","+33 4 80 80 98 21","",448188,59478],
 ["Hôtel Le Napoléon","hotel",0,0,"","+33 4 76 30 00 42","",448176,59482],
@@ -17,4 +21,5 @@
 ["Le Champ Long","campeggio",0,0,"","+33 476304181","https://www.camping-champlong.com/",448557,58446],
 ["Le Mas","appartamento",0,0,"","","http://gite-le-mas.com",449904,58006],
 ["Les Cordeliers","campeggio",0,0,"","","https://camping-les-cordeliers.fr/",449670,57807],
-["Les Engrangeous","pensione",0,0,"mireille.luya@free.fr","+33 4 76 34 63 53","https://www.lesengrangeous.com",448181,57531]]
+["Les Engrangeous","pensione",0,0,"mireille.luya@free.fr","+33 4 76 34 63 53","https://www.lesengrangeous.com",448181,57531],
+["Refuge le Rivobruenti","rifugio",0,0,"contact@rivobruenti.fr","+33 6 14 57 03 95","https://www.rivobruenti.fr",449580,58863]]

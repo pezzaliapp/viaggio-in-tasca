@@ -35,6 +35,7 @@
 ["Hotel Imperial","hotel",3,0,"","+39 0721 969445","https://www.hotel-imperial.it/",437840,131167],
 ["Hotel Marina","hotel",3,0,"info@hotelmarinafano.it","","https://www.hotelmarinafano.it/",438459,130258],
 ["Hotel Paradise","hotel",3,0,"info@hotel-paradise.it","+39 0721 802503","http://www.hotel-paradise.it",438461,130249],
+["Hotel Playa Principe Resort","hotel",0,0,"","+39 0721 884637","",438069,130855],
 ["Hotel Prestige","hotel",0,0,"","+39 0721 884164","",437898,131087],
 ["Hotel Sassonia","hotel",2,0,"info@hotelsassonia.it","+39 0721 828229","https://www.hotelsassonia.it/",438483,130215],
 ["Hotel Sole","hotel",3,0,"info@hotelsoleresort.com","+39 071 9034801","https://www.hotelsoleresort.com/",437826,131190],
@@ -42,7 +43,10 @@
 ["Il Portico","pensione",0,0,"info@ilportico-fano.it","+39 0721 884016","http://ilportico-fano.it",437915,130921],
 ["Il Punto","hotel",3,0,"","+39 0721 969407","",437642,131454],
 ["Live your dream","appartamento",0,0,"marcofaretra@icloud.com","","",437703,130793],
+["Locanda La Breccia","gasthof",0,0,"","","",437604,130342],
+["Metauro","hotel",3,0,"","","",438296,130477],
 ["Porta Augustea","pensione",0,0,"augusteafano@gmail.com","+39 347 8865469","https://www.augusteafano.it/",438440,130154],
 ["Residence Edelweiss","residence",0,0,"","","https://www.residenceedelweiss.com/",438025,130906],
 ["Siri Hotel","hotel",4,0,"info@sirihotelfano.it","+39 0721 802593","https://www.sirihotelfano.it/",438458,130123],
-["Tag Hotel","hotel",0,0,"","+39 0721 855625","https://www.taghotelfano.com/",438027,130151]]
+["Tag Hotel","hotel",0,0,"","+39 0721 855625","https://www.taghotelfano.com/",438027,130151],
+["Villa Liberty","pensione",0,0,"","","",438397,130250]]

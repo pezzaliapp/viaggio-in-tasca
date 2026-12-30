@@ -9,9 +9,11 @@
 ["Casa Roberta","appartamento",0,0,"","+393476639302","",427419,103706],
 ["Dino","hotel",3,0,"info@hoteldino.com","+39 0565 939103","https://www.elbahoteldino.com",427270,103748],
 ["Drago residence","residence",0,0,"info@dragoresidence.it","+39 0565 968429","https://www.dragoresidence.it/",427320,103738],
+["La Scogliera","hotel",0,0,"","","",427312,103744],
 ["Oasi Fiorita","appartamento",0,0,"","","https://www.oasifiorita.it",427274,103779],
 ["Residence Albatros","residence",0,0,"info@cortiresorts.com","+39 340 882 0219","https://www.cortiresorts.com/residenze/albatros/",427321,103735],
 ["Stella Maris","hotel",0,0,"","","https://www.albergostellamaris.it/",427283,103757],
+["Tenuta delle Ripalte","hotel",0,0,"","","",427230,104227],
 ["Villa Europa","appartamento",0,0,"info@villaeuropa.biz","+393391698071","https://www.villaeuropa.biz",427339,103740],
 ["Villa Franca","appartamento",0,0,"","","https://www.residencevillafranca.it",427460,104021],
 ["Villa Miramare","hotel",0,0,"","","https://www.villamiramareelba.it/",427275,103757]]

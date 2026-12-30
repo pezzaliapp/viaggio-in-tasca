@@ -3,7 +3,9 @@
 ["Camping La Raviège","campeggio",2,0,"","+33 5 63 70 97 27","https://www.campeole.com/camping/tarn/la-raviege-angles",435900,26014],
 ["Camping municipal La Rabaudié","campeggio",2,0,"","+33 5 63 37 50 34","https://viane.fr/camping-de-la-rabaudie/",437324,25945],
 ["Camping Pasteo","campeggio",0,0,"campingpasteo@gmail.com","+33 467 957 551","https://www.camping-pasteo.fr/",436008,26363],
+["Gite de Compostelle","pensione",0,0,"","","",436008,27025],
 ["Goudal","campeggio",0,0,"info@goudal.com","+33 467 97 6044","https://goudal.com/fr/",436265,26800],
+["Hôtel - Restaurant La Plage","hotel",0,0,"laplage34330@gmail.com","+33467976987","https://hotel-restaurant-lasalvetat.com/",436030,26808],
 ["La Maison de Jeanne","bb",0,0,"contact@maison-jeanne.fr","+33 5 63 73 02 77","http://maison-jeanne.fr",436939,25341],
 ["La Plage","hotel",2,0,"laplage34330@gmail.com","+33467976987","",436029,26806],
 ["Le Bercail","appartamento",0,0,"bercail.tarn@gmail.com","+33 5 67 53 03 58","https://www.le-bercail-tarn.com",437382,25213],
@@ -15,5 +17,6 @@
 ["Les Chalets du Gua des Brasses","appartamento",0,0,"","+33 4 67 95 16 36","https://guadesbrasses.com",436046,26635],
 ["Les chalets du Roussinas","appartamento",0,0,"","+33 5 63 70 90 43","https://www.roussinas.com/",435619,25525],
 ["Logis Le Relais de Fusies","gasthof",0,0,"","","https://www.hotelfusies.fr/",437070,26918],
+["Lou Pradal","hotel",0,0,"","","",435508,26892],
 ["Pavillon du Frene","hotel",0,0,"","","http://www.pavillondufrene.fr/",437067,26922],
 ["À la Maison","hotel",2,0,"","+33 5 63 37 03 28","https://www.alamaison-calas.fr/",437061,26906]]

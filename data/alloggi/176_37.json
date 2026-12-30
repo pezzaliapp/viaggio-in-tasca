@@ -1,7 +1,14 @@
 [["B&B da Pippo","bb",0,0,"","+39 0185 482715","",442437,94806],
+["Camping La Secca","campeggio",0,0,"la.secca@alice.it","+39 0185 49441","https://www.camping-la-secca.com",442401,94855],
+["Gian Maria","hotel",2,0,"","","",442386,94907],
 ["Hotel Corallo","hotel",2,0,"info@corallomoneglia.it","+39 0185 49445","https://www.corallomoneglia.it/",442402,94896],
 ["Hotel Mondial","hotel",0,0,"","+39 0185 491543","",442416,94846],
+["Hotel Residence Paradiso","residence",0,0,"","","",442379,94939],
 ["Il Rospo","campeggio",0,0,"ilrospo_camping-2012@yahoo.it","+39 0185 491111","http://www.campingilrospo.it",442324,94973],
 ["Locanda","appartamento",0,0,"info@nuanatua.eu","+39 340 3141684","",442406,94519],
+["Piccolo Hotel","hotel",0,0,"","","",442386,94906],
+["Primo Piano","pensione",0,0,"","","",442384,94934],
 ["Smeraldo","campeggio",0,0,"info@villaggiosmeraldo.it","+39 0185 49375","https://www.villaggiosmeraldo.it/",442390,94781],
-["Villa Argentina","hotel",3,0,"info@villa-argentina.it","+39 0185 49228","https://www.villa-argentina.it/",442419,94877]]
+["Villa Argentina","hotel",3,0,"info@villa-argentina.it","+39 0185 49228","https://www.villa-argentina.it/",442419,94877],
+["Villa Edera","hotel",0,0,"","","",442415,94856],
+["Villaggio Smeraldo","pensione",0,0,"","","",442392,94783]]

@@ -3,5 +3,7 @@
 ["En Campagne","campeggio",3,0,"","+33 5 45 31 67 57","https://www.encampagne.com",460156,8765],
 ["Gîte Adaptours","appartamento",0,0,"gite@adaptours.fr","+33962564311","https://www.adaptours.fr/gite-adaptours-location-vacances-pmr/",462357,9085],
 ["Hôtel-restaurant Le Chêne Vert","hotel",0,0,"","+33 5 87 37 02 06","",461075,9090],
+["Le Relais","hotel",0,0,"","","",460416,9564],
 ["Les Picardies","pensione",0,0,"","+33 5 45 30 16 80","https://www.lespicardies.com",460006,7665],
-["Les Tilleuls","pensione",0,0,"gitelestilleuls@orange.fr","","",460108,7813]]
+["Les Tilleuls","pensione",0,0,"gitelestilleuls@orange.fr","","",460108,7813],
+["Route 66 Hotel","hotel",0,0,"","","",462380,8984]]

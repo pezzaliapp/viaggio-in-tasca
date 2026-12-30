@@ -4,6 +4,7 @@
 ["Cabuérniga Camping","campeggio",0,0,"info@campingcabuerniga.com","+34 942706259","https://www.campingcabuerniga.com/",432263,-42897],
 ["Casa Enrique","hotel",0,0,"","+34 942729016","",431147,-44071],
 ["Casa Las Cervalizas","hotel",0,0,"","+34 658 843 181","https://casaslascervalizas.com/",430084,-42800],
+["Casa Molleda","hotel",0,0,"","","",431070,-44300],
 ["Casa Rural Altas Crestas","appartamento",0,0,"","+34 661513108","http://turismoaltascrestas.es/",431089,-44052],
 ["Complejo Puente Romano","campeggio",0,0,"complejopuenteromano@gmail.com","+34 629 46 21 55","https://www.puente-romano.com/",430121,-42740],
 ["El Balcón de la Lomba","appartamento",0,0,"info@elbalcondelalomba.com","+34 626 26 32 49","https://www.elbalcondelalomba.com/",430112,-42875],
@@ -13,6 +14,9 @@
 ["La casa del vaquero","hotel",0,0,"","","https://www.abiadarural.es/posada-la-casa-del-vaquero/",430194,-42912],
 ["La Casona de Lobraña","appartamento",0,0,"info@lacasonadelombrana.com","+34 646 11 16 10","https://lacasonadelombrana.com/",431009,-44136],
 ["La Corza Blanca","hotel",3,0,"hcorzablanca@altocampoo.com","+34 942779250","",430348,-43578],
+["Posada Complejo Puente Romano","gasthof",0,0,"","","",430128,-42739],
+["Posada La Colodra","gasthof",0,0,"","","",431529,-42545],
+["Posada La Cotera De Tudanca","gasthof",0,0,"","","",431527,-43724],
 ["Posada Lindos sueños","gasthof",0,0,"","+34 618 37 68 77","https://www.lindossuenos.com/",430093,-42788],
 ["Posada Rural El Roblón de Cabuerniga","gasthof",0,0,"","+34 942 706 415","http://www.elroblondecabuerniga.com/",432018,-43049],
 ["Refugio Julio Casal - Tajahierro","rifugio",0,0,"tajahierro@gmail.com","+34 942239473","https://www.tajahierro.com/paginas/refugios.asp?id=1",430326,-43500]]

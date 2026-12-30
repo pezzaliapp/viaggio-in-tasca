@@ -5,12 +5,15 @@
 ["Camping Landzicht","campeggio",0,0,"info@campinglandzicht.nl","+31 562 442 023","https://campinglandzicht.nl",533725,52384],
 ["Camping Wulp","campeggio",0,0,"info@campingwulp.nl","+31 562 442 056","https://www.camping-wulp.nl",533737,52420],
 ["Hostel Terschelling","ostello",0,0,"terschelling@stayokay.com","+31 562 442 338","https://www.stayokay.com/nl/hostel/terschelling",533667,52299],
+["Hotel Bornholm","hotel",0,0,"","","",533706,52343],
 ["Hotel Buren","hotel",0,0,"info@hotel-buren.nl","+31 562 44 2226","https://www.hotel-buren.nl/",533588,52136],
 ["Hotel Schylge","hotel",4,0,"","","https://westcordhotels.nl/hotel/hotel-schylge/",533665,52231],
 ["Huize Brandaris","appartamento",0,0,"dijker.c@gmail.com","+31 6 10765977","https://www.huizebrandaris.nl/het-huis/",533581,52146],
 ["Landal Kaap West","appartamento",0,0,"kaapwest@landal.com","+31 562 722 570","https://www.landal.nl/parken/kaap-west",533569,52120],
+["Landal West Terschelling","hotel",0,0,"","","",533669,52196],
 ["Natuurkampeerterrein West-Terschelling","campeggio",0,0,"","","https://www.logerenbijdeboswachter.nl/natuurkampeerterreinen/west-terschelling#parkMap",533700,52145],
 ["Oepkes","hotel",0,0,"hotel@oepkes.nl","+31 562 442 005","https://www.oepkes.nl/",533586,52146],
 ["Vakantiepark Dellewal","appartamento",0,0,"","","https://www.dellewal.nl/",533677,52313],
 ["Vakantiepark Eldorado","appartamento",0,0,"","","https://www.eldorado-terschelling.nl",533753,52470],
-["WestCord ApartHotel Boschrijck","residence",0,0,"","","https://westcordhotels.nl/hotel/aparthotel-boschrijck/",533706,52209]]
+["WestCord ApartHotel Boschrijck","residence",0,0,"","","https://westcordhotels.nl/hotel/aparthotel-boschrijck/",533706,52209],
+["WestCord townhall","hotel",0,0,"","","",533707,52211]]

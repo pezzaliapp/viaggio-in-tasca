@@ -11,13 +11,17 @@
 ["Gasthaus Witte-König","gasthof",0,0,"witte.koenig@icloud.com","+49 4474 321","http://www.witte-koenig.de/",529504,81018],
 ["Gasthof Hönemann","gasthof",0,0,"","+49 4446 281","",527526,81481],
 ["Gaststätte Vaske-Thölking Zum Alten Dorfkrug","pensione",0,0,"","+49 4477 287","https://www.vaske-thoelking.de/",527812,80626],
+["Gästehaus Möller","pensione",0,0,"","","",528821,80824],
 ["Gästehaus Otte","pensione",0,0,"info@haaster-krug.de","+49 4435 96160","http://www.haaster-krug.de",529490,81911],
 ["Hotel Diekgerdes","hotel",0,0,"mail@hotel-diekgerdes.de","+49 4471 3805","https://www.hotel-diekgerdes.de/",528518,80363],
 ["Hotel Schlömer","hotel",0,0,"info@hotelschloemer.de","+49 4471 2838","https://www.hotelschloemer.de/",528455,80465],
 ["Hotel Schute","hotel",0,0,"hotel.schute@ewetel.net","+49 4473 1006","https://www.hotel-schute.de/",528338,81597],
 ["Hotel Waldesruh","hotel",0,0,"","+49 4471 9485 0","http://www.waldesruhhotel.de/",528850,81283],
+["Hotel zur Post","hotel",0,0,"","","",529570,80243],
 ["Münsterländer Hof","hotel",4,0,"","+49 4471 702070","https://www.muensterlaenderhof.de/",528451,80480],
 ["Park Hotel Cloppenburg","hotel",4,0,"info@parkhotel-cloppenburg.de","+49 4471 6614-16","https://www.parkhotel-cloppenburg.de/",528473,80443],
 ["Schäfers Hotel","hotel",0,0,"","+49 4471 2884","http://www.schaefers-hotel-cloppenburg.de",528441,80365],
 ["sevenoaks","hotel",0,0,"","+49 4471 8505845","http://www.sevenoakshotel.de",528462,80496],
-["SKY Hotel Cloppenburg","hotel",0,0,"","+49 4471 9134 70","https://www.skyhotel-cloppenburg.de/",528428,80569]]
+["SKY Hotel Cloppenburg","hotel",0,0,"","+49 4471 9134 70","https://www.skyhotel-cloppenburg.de/",528428,80569],
+["Strandhaus","hotel",0,0,"","","",529283,81370],
+["Traditionshaus Taphorn","hotel",0,0,"","","",528490,80413]]

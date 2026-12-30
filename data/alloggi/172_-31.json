@@ -1,7 +1,9 @@
 [["Albergue Casa da Chanca","ostello",0,0,"casadachanca@gmail.com","+34 648574300","http://alberguecasadachanca.blogspot.com.es",430144,-75466],
 ["Café-Bar Cereixo","pensione",0,0,"","+34 982396300","",431497,-76859],
 ["Casa Rigueira","pensione",0,0,"casarigueira@gmail.com","+34 629 830 274","https://l.wl.co/l?u=https%3A%2F%2Fwww.casaruralrigueira.com",432191,-76095],
+["Coto Real","hotel",4,0,"","","",431199,-76272],
 ["Eurostars Gran Hotel Lugo","hotel",4,0,"reservas@eurostarsgranhotellugo.com","+34 982224152","https://www.eurostarshotels.com/eurostars-gran-hotel-lugo.html",430050,-75543],
+["Fisterra","hotel",0,0,"","","",430218,-75644],
 ["Four Rooms Hostel","ostello",0,0,"","+34 640 05 93 38","https://fourroomshostel.es",430127,-75503],
 ["Hostal Fisterra","hotel",0,0,"","+34 647402764","",430220,-75662],
 ["Hostal Illán","hotel",0,0,"","+34 982 393 409","http://hostalillan.com/",430608,-75997],
@@ -22,7 +24,12 @@
 ["Hotel Puerta de San Pedro","hotel",3,0,"recepcion@exepuertadesanpedro.com","+34 982222381","https://www.eurostarshotels.com/exe-puerta-de-san-pedro.html",430084,-75523],
 ["Hotel y Pensión Darío","hotel",1,0,"info@hoteldario.es","+34982203483","http://www.hoteldario.es/",430251,-75658],
 ["La Finca","hotel",0,0,"reservas@lafincalugo.com","+34 982 830604","https://lafincalugo.com/",430207,-75374],
+["Mercure","hotel",0,0,"","","",430025,-75532],
 ["Paraíso","hotel",0,0,"","+34 982 393 330","https://motelparaiso.es",431051,-76132],
 ["Pazo de Verdes","hotel",0,0,"","","https://www.pazo.com/",432384,-75633],
 ["Pension San Roque","pensione",0,0,"","+34 982222700","",430096,-75528],
-["Pensión 511","pensione",1,0,"hostalkm511@gmail.com","+34 982227763","",430116,-75531]]
+["Pensión 511","pensione",1,0,"hostalkm511@gmail.com","+34 982227763","",430116,-75531],
+["Pensión Alba","pensione",0,0,"","","",430099,-75541],
+["Pensión González","hotel",0,0,"","","",430609,-76007],
+["Porta Santiago","pensione",0,0,"","","",430083,-75589],
+["Área 507","hotel",0,0,"","","",431070,-76052]]

@@ -1,4 +1,6 @@
 [["Always open","bb",0,0,"","","http://www.alwaysopen.se",593237,185009],
+["Bolviks camping","campeggio",0,0,"","","https://www.bolvikcamping.se/",593853,185211],
+["Fågelbro hus","hotel",0,0,"","","",592762,185571],
 ["Fågelbrohus","hotel",4,0,"","","https://www.fagelbrohus.se/",592756,185537],
 ["Grinda Sea Lodge House 1","ostello",0,0,"","","https://grinda.se/boende/sealodge/",594071,185652],
 ["Grinda Sea Lodge House 2","ostello",0,0,"","","https://grinda.se/boende/sealodge/",594070,185654],
@@ -11,4 +13,5 @@
 ["Gällnö vandrarhem","ostello",0,0,"","","https://gallno.se/vandrarhemmet/",593985,186441],
 ["Lådna tältplats","campeggio",0,0,"","","https://www.explorearchipelago.com/sv/sthlm/mellersta-skargarden/hjalmo-ladna",594179,187266],
 ["Runmarö rum","appartamento",0,0,"iwkiropraktik@gmail.com","+46 70 091 44 90","",592771,187382],
-["Svartsö sjöbodar","appartamento",0,0,"","","http://svartsosjobodar.se/",594380,186563]]
+["Svartsö sjöbodar","appartamento",0,0,"","","http://svartsosjobodar.se/",594380,186563],
+["Svartsö Skärgårdshotell & Vandrarhem","ostello",0,0,"info@svartsonorra.se","+46 8 542 474 00","https://www.svartsonorra.se/",594574,186780]]

@@ -5,6 +5,7 @@
 ["Burgmannenhaus","hotel",0,0,"burgmannenhaus-steinau@t-online.de","+49 6663 9112902","http://www.burgmannenhaus-steinau.de/",503125,94608],
 ["Deutsches Haus","hotel",0,0,"info@landgasthof-deutsches-haus.de","+49 6667 96060","https://www.landgasthof-deutsches-haus.de/",503719,94215],
 ["Deutsches Haus","hotel",0,0,"deutsches-haus@daesch.de","+49 6644 1234","http://www.daesch.de/deutscheshaus/",504731,93146],
+["Edgar Seipel","pensione",0,0,"","","",504257,94015],
 ["Ferienhaus Kaline","appartamento",0,0,"","","https://www.ferienhaus-kaline.de/",504834,93988],
 ["Ferienhof \"Wahls\"","agriturismo",0,0,"info@hof-wahls.de","+49 6644 7251","https://www.hof-wahls.de/",504825,93990],
 ["Ferienwohnung Lotz","appartamento",0,0,"siegfriedlotz@t-online.de","+49 6661 5127","",503701,94641],
@@ -38,4 +39,5 @@
 ["Trip Inn","hotel",3,0,"bss@tripinn-hotels.com","+49 6056 7390","https://tripinn-hotels.com",502829,93578],
 ["Zum Erbprinzen","hotel",0,0,"info@hotel-zum-erbprinzen.de","+49 6053 5055","http://www.hotel-zum-erbprinzen.de/",502576,92913],
 ["Zum Grünen Stern","pensione",0,0,"info@gasthaus-reichert.de","+49 6054 1751","https://gasthaus-reichert.de/",504001,92721],
-["Zum Spessarttor","hotel",0,0,"info@zum-spessarttor.de","+49 6056 1592","https://www.zum-spessarttor.de/hotel/",502708,93800]]
+["Zum Spessarttor","hotel",0,0,"info@zum-spessarttor.de","+49 6056 1592","https://www.zum-spessarttor.de/hotel/",502708,93800],
+["Zur Wilden Frau","hotel",0,0,"","","",504731,93152]]

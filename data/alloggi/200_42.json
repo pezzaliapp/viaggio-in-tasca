@@ -20,6 +20,7 @@
 ["Graserhof","pensione",0,0,"","","https://graserhof.de/",500930,105686],
 ["Gästehaus Seeblick","pensione",0,0,"","","http://www.zur-sonne-urlaub.de/gaestehausseeblick.htm",501691,107181],
 ["Haupthaus","pensione",0,0,"","+49 9532 216","http://SchlossBirkenfeld.de",501947,106145],
+["Haus Karin","pensione",0,0,"","","",502082,106277],
 ["Herrenschenke","hotel",0,0,"","+49 9525 9232-0","https://www.herrenschenke.de/",500820,105688],
 ["Hotel Goldener Stern","hotel",0,0,"info@goldnerstern.com","+49 9525 9221-0","http://www.goldnerstern.com/",500815,105704],
 ["Hotel Kolb","hotel",0,0,"","+49 9524 9011","http://hotel-kolb-zeil.de/",500125,105937],
@@ -31,7 +32,10 @@
 ["LandPension Stützenmühle","bb",0,0,"","","https://www.stuetzenmuehle.de/",500675,105234],
 ["Mathes","hotel",0,0,"","+499521 61551","https://www.hotel-mathes.de/",500359,105355],
 ["Meehäusle","ostello",0,0,"info@meehaeusle.de","+4995217155","https://www.meehaeusle.de",500263,105157],
+["Pension Margit","pensione",0,0,"","","",501725,107322],
+["Pension Wohlgemuth","pensione",0,0,"","","",500920,105715],
 ["UFO47 Ferienhaus","appartamento",0,0,"info@fewo-hassberge.de","+4995367009955","https://www.ufo47.de",500604,106727],
 ["Wohnmobilstellplatz am Tuchanger","campeggio",0,0,"","","https://www.zeil-am-main.de/tourismus/wohnmobilstellplatz/",500091,105891],
 ["Zeiler Esszimmer","pensione",0,0,"","","https://www.zeileresszimmer.de/",500063,105996],
-["Zeltplatz Dürrenried","campeggio",0,0,"","","https://www.maroldsweisach.de",502207,107483]]
+["Zeltplatz Dürrenried","campeggio",0,0,"","","https://www.maroldsweisach.de",502207,107483],
+["Zum Altenstein","hotel",0,0,"","","",501731,107349]]

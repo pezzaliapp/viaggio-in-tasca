@@ -4,6 +4,7 @@
 ["Camping at Banks","campeggio",0,0,"campingatbanks@gmail.com","+44 7838 225108","https://campingatbanks.com/",549762,-26713],
 ["Chapel house farm walkers campsite","campeggio",0,0,"","","https://chapelhousefarmgilsland.com/",549880,-25541],
 ["Cumrew House Hayloft","appartamento",0,0,"","","https://www.cumrewhouse.co.uk/",548468,-27016],
+["Edendale","bb",0,0,"","","",547666,-26922],
 ["Farlam Hall","hotel",0,0,"","+44 16977 46234","http://www.farlamhall.co.uk/",549340,-26726],
 ["Florrie's On The Wall Bunkhouse and B&B","ostello",0,0,"","","https://florriesonthewall.co.uk/",549722,-27476],
 ["Greenhead Hostel","ostello",0,0,"","+44 1697 747411","https://independenthostels.co.uk/members/greenheadhostel/",549824,-25330],
@@ -11,9 +12,11 @@
 ["Heather Glen Country House","hotel",0,0,"","+44 1768 896219","https://heatherglencountryhouse.co.uk/",548080,-27268],
 ["Hill on the Wall","pensione",0,0,"","+44 16977 47214","https://www.hillonthewall.co.uk/",549949,-25890],
 ["Holmhead Guest House","pensione",0,0,"","+44 16 97 74 74 02","https://www.bandbhadrianswall.com/",549880,-25333],
+["Lanercost Equestrian and Country Accomodation","pensione",0,0,"","","",549654,-26817],
 ["Lanercost Luxury Cottages","pensione",0,0,"","+44 16977 3229","https://www.lanercost.co.uk/default.aspx?ID=8",549657,-26961],
 ["Lazonby Hall","pensione",0,0,"","+44 1768 870300","https://www.lazonbyhall.co.uk",547591,-27152],
 ["Lazonby Pool Campsite","campeggio",0,0,"","","https://www.lazonbypool.co.uk/campsite.htm",547521,-26965],
+["Low Rigg Farm BB","pensione",0,0,"","","",549778,-27496],
 ["Mains Farm","campeggio",0,0,"","","https://www.edenvalleycaravansite.co.uk/",547519,-26828],
 ["Midland Hotel","hotel",0,0,"","+44 1768 898901","",547502,-27032],
 ["Oakwood Park Hotel","hotel",0,0,"","","http://www.oakwoodparkhotel.co.uk",549492,-27412],
@@ -22,4 +25,6 @@
 ["Slack House Farm Bunk","pensione",0,0,"","+44 1697747351","https://slackhousefarm.co.uk/accommodation/",549963,-26062],
 ["Staffield Hall Country Retreat","pensione",0,0,"","+44 1253 675633","https://www.staffieldhall.co.uk/",547761,-27113],
 ["Tantalon House B&B","bb",0,0,"","+44 16977 47111","https://www.tantallonhouse.co.uk",549929,-25819],
-["Walltown Lodge B&B","bb",0,0,"diane@walltownlodge.com","+44 16977 47514","http://www.walltownlodge.com/",549857,-25201]]
+["Walltown Lodge B&B","bb",0,0,"diane@walltownlodge.com","+44 16977 47514","http://www.walltownlodge.com/",549857,-25201],
+["White Lion","hotel",0,0,"","","",549427,-27346],
+["Yew Tree Chapel","pensione",0,0,"","","",548657,-25051]]

@@ -10,9 +10,12 @@
 ["Albergue Linar do Rei","ostello",0,0,"linardorei@gmail.com","+34 616 464 831","https://www.facebook.com/Alberguelinardorei",426992,-70739],
 ["Albergue Turístico de Folgoso do Courel","ostello",0,0,"alberguefolgoso@gmail.com","+34658045921","http://www.albergueturisticofolgosodecaurel.com/",425881,-71964],
 ["Albergue Xunta Hospital da Condesa","ostello",0,0,"","+34 660396810","",427048,-70986],
+["Aldea do Mazo","hotel",0,0,"","","",426498,-71594],
 ["Casa Albaredo","pensione",0,0,"","","https://www.casa-albaredo.com/",426539,-70253],
+["Casa Antón O Cebreiro","hotel",0,0,"","","",427079,-70442],
 ["Casa Calellón","hotel",0,0,"","+34 982185409","",426233,-72246],
 ["Casa Caselo","hotel",0,0,"","","https://www.casacaselo.com/",426591,-71885],
+["Casa Comerciante","hotel",0,0,"","","",425673,-72317],
 ["Casa do Mesón","pensione",0,0,"","+34 626048038","",427345,-70456],
 ["Casa Lucas","pensione",0,0,"","+34 690 34 67 40","",427320,-71585],
 ["Casa Quiroga","pensione",0,0,"","+34 982187299","",427432,-71782],
@@ -21,4 +24,7 @@
 ["El Refugio","ostello",0,0,"","+34 6 5491 1223","",426852,-70100],
 ["El Rincón del Bierzo","ostello",0,0,"csv26.cs@gmail.com","+34622475871","",426852,-70096],
 ["Hospedería San Giraldo de Aurillac","hotel",0,0,"","+34 982367125","",427077,-70433],
-["Hostal Santa María de Poio","hotel",0,0,"","+34 982367096","http://www.hstamaria.degalicia.info/",427122,-71263]]
+["Hostal Santa María de Poio","hotel",0,0,"","+34 982367096","http://www.hstamaria.degalicia.info/",427122,-71263],
+["Hotel O Cebreiro","hotel",0,0,"","","",427079,-70439],
+["Hotel Zura","hotel",0,0,"","","",426397,-71511],
+["O Tear","pensione",0,0,"","","",427048,-71016]]

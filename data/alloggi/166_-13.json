@@ -7,6 +7,9 @@
 ["Casa Rural El Rincón de Elena","appartamento",0,0,"info@elrincondeelena.com","+34 975350101","https://www.elrincondeelena.com/",415755,-32078],
 ["Casa Rural El Zaguán del Rivero","appartamento",0,0,"info@elzaguandelrivero.com","+34 975109226","https://www.elzaguandelrivero.com/",415747,-32075],
 ["Casa Rural La Chimenea de mi Abuela","appartamento",0,0,"","+34 975351069","http://www.lachimeneademiabuela.com/",416608,-32151],
+["Casa Rural ValdeOsma - Soria","hotel",0,0,"","","",415889,-30761],
+["Castilla Termal Burgo de Osma","hotel",4,0,"info@castillatermal.com","+34 983 60 08 16","https://www.castillatermal.com/hoteles/burgo-de-osma/",415880,-30654],
+["Convento de San Esteban","hotel",0,0,"","","",415735,-32038],
 ["CR El Alquerque","appartamento",0,0,"info@elalquerque.com","+34 975351377","https://www.elalquerque.com/",415741,-32042],
 ["CR La Huerta del Rivero","appartamento",0,0,"lahuertadelrivero@gmail.com","+34 975350652","http://www.lahuertadelrivero.com/",415750,-32089],
 ["CR Los Celtíberos","appartamento",0,0,"losceltiberos@gmail.com","+34 975350356","http://www.losceltiberos.com/",415746,-32045],
@@ -23,5 +26,7 @@
 ["Hotel Río Ucero","hotel",3,0,"rioucero@hotelrioucero.es","+34 975341278","https://www.hotelrioucero.com/",415883,-30723],
 ["Hotel Valdelinares","hotel",0,0,"info@valdelinar.es","+34 975 055 996","https://www.valdelinar.es/",416928,-30571],
 ["HR El Lagar de la Navazuela","hotel",4,0,"info@lanavazuela.com","+34 975360600","https://www.lanavazuela.com/",415377,-31025],
+["La Casa de Adobe","pensione",0,0,"","","",416742,-30447],
 ["La Cañada de Osma","appartamento",0,0,"","+34 606 273 582","https://lacanadadeosma.com/",415870,-30646],
+["Posada de los Templarios","gasthof",0,0,"","","",417173,-30508],
 ["Posada del Canónigo","gasthof",0,0,"correo@posadadelcanonigo.es","+34 975360362","",415856,-30720]]

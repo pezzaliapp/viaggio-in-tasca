@@ -5,6 +5,12 @@
 ["Garden Playanatural Hotel & Spa","hotel",4,0,"info@gardenhotels.com","+34 959 02 43 50","https://www.gardenhotels.com/en/garden-playanatural-hotel-spa/",372181,-70993],
 ["Hotel Fuerte El Rompido","hotel",4,0,"elrompido@fuertehoteles.com","+34 959 39 99 29","https://www.fuertehoteles.com",372203,-71275],
 ["Hotel ILUNION Islantilla","hotel",4,0,"reservasislantilla@ilunionhotels.com","+34 959 48 60 17","https://www.ilunionhotels.com/hoteles/ilunion-islantilla",372054,-72352],
+["Hotel La Noria","hotel",0,0,"","","",372496,-72024],
+["Hotel Nuevo Portil","hotel",0,0,"","","",372149,-70732],
 ["Hotel Precise Resort El Rompido","hotel",5,0,"","+34 959 024 320","https://www.preciseelrompido.com/",372247,-71362],
 ["Islantur","appartamento",0,0,"","","https://www.apartamentosislantilla.es",372071,-72386],
-["Ohtels Islantilla","hotel",4,0,"recepcion.islantilla@ohtels.es","+34 959 48 65 00","https://www.ohtels.es",372075,-72310]]
+["Ohtels Islantilla","hotel",4,0,"recepcion.islantilla@ohtels.es","+34 959 48 65 00","https://www.ohtels.es",372075,-72310],
+["PlayaCartaya Spa & Hotel","hotel",4,0,"","","",372148,-70749],
+["Puerto Antilla Grand Hotel","hotel",0,0,"","","",372066,-72306],
+["San Miguel","hotel",0,0,"","","",372343,-71299],
+["Territorio Activo Albergue Rural","ostello",0,0,"info@territorioactivo.es","+34 667695888","https://www.territorioactivo.es/",372460,-70821]]

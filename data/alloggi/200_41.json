@@ -5,6 +5,7 @@
 ["Ferienhaus in Kreuzthal","appartamento",0,0,"","+49 9523 867","http://www.ferienhaus-in-kreuzthal.de",501032,104067],
 ["Ferienwohnung Bockelt","appartamento",0,0,"","","https://www.ferienwohnung-bockelt.de/",502015,104237],
 ["Ferienwohnung Nesselweg","appartamento",0,0,"","","https://hassfurt.de/tourismus-freizeit-und-kultur/tourismus/ferienwohnungen-/-pensionen.html",500354,104986],
+["Gasthaus Stöhr","gasthof",0,0,"","","",501857,103588],
 ["Gasthaus zur Linde","gasthof",0,0,"","","https://linde-hotel.de/",500199,103736],
 ["Haßgautor","appartamento",0,0,"","","https://www.ferienhaus-hassgautor.de",501888,104581],
 ["Hotel Gasthaus zur Krone","gasthof",0,0,"fam.koeniger.weyer@t-online.de","+49 9721 62208","https://www.krone-gochsheim.de/",500225,103160],
@@ -16,4 +17,8 @@
 ["Naturfreundehaus Mainblick","ostello",0,0,"","+49 9721 59365","http://www.naturfreundehaus-schonungen.de/",500505,103126],
 ["Ristorante Pizzeria Sirena","pensione",0,0,"","+49 9721 69202","https://www.sirena-pizza.de/",500395,102558],
 ["Rothhäuser Mühle","appartamento",0,0,"","","http://geest-nocker.de/ferienmuehle.geest-nocker/",501848,103209],
+["Schleicher","pensione",0,0,"","","",500152,104165],
+["Schonunger Bucht","hotel",0,0,"","","",500424,103123],
+["SWF Hotel","hotel",0,0,"","","",500116,102817],
+["Villa Drägerstein","pensione",0,0,"","","",500245,104454],
 ["Zum Schwarzen Adler","hotel",0,0,"","","https://zum-schwarzen-adler-mainberg.de",500565,102885]]

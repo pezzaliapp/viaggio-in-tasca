@@ -1,4 +1,5 @@
-[["Camping des Lancieres","campeggio",0,0,"campingdeslancieres@orange.fr","+33 3 86 74 57 50","https://www.campingdeslancieres.fr",477437,28851],
+[["Blanche de Castille","hotel",0,0,"","","",476994,29463],
+["Camping des Lancieres","campeggio",0,0,"campingdeslancieres@orange.fr","+33 3 86 74 57 50","https://www.campingdeslancieres.fr",477437,28851],
 ["Camping l'Ecluse Des Combles","campeggio",0,0,"camping.chatillonsurloire@orange.fr","+33 2 38 36 34 39","https://www.camping.chatillon-sur-loire.com/",476007,27611],
 ["Camping Municipal de Bléneau","campeggio",0,0,"","","https://www.burgundy-tourism.com/campsites/camping-municipal-de-bleneau",477050,29480],
 ["Camping municipal de la Trézée","campeggio",2,0,"campingtrezee@gmail.com","+33 2 38 29 68 58","https://www.ouzouer-sur-trezee.fr/campingaire-de-camping-car",476682,28055],
@@ -8,4 +9,10 @@
 ["Gîte \"Au Clair de Lune\" de la ferme du Buisson","appartamento",0,0,"","","https://www.gites.fr/gites_gite-au-clair-de-lune-de-la-ferme-du-buisson_briare_67911.htm",476065,27609],
 ["Gîte \"L'Orée du Bois\" de la ferme du Buisson","appartamento",0,0,"","","https://www.gites.fr/gites_gite-l-oree-du-bois-de-la-ferme-du-buisson_briare_64353.htm",476064,27610],
 ["Gîte \"La Poudre d'Escampette\" de la ferme du Buisson","appartamento",0,0,"","","https://www.gites.fr/gites_gite-la-poudre-d-escampette-de-la-ferme-du-buisson_briare_46679.htm",476063,27611],
-["Gîte La Tuilerie","appartamento",0,0,"val@espace-tuilerie.com","+33 2 38 31 90 96","https://www.espace-tuilerie.com/",476318,29036]]
+["Gîte La Tuilerie","appartamento",0,0,"val@espace-tuilerie.com","+33 2 38 31 90 96","https://www.espace-tuilerie.com/",476318,29036],
+["L'Auberge des 7 Écluses","gasthof",0,0,"","","",477438,28807],
+["La Clairerie","pensione",0,0,"","","",477489,29692],
+["Le Commerce","hotel",0,0,"","","",475231,28817],
+["Le relais de Mantelot","pensione",0,0,"","","",475916,27665],
+["Le Soleil d'Agadir","hotel",0,0,"","","",475218,28819],
+["Terre de Loire","hotel",0,0,"","","",475082,28511]]
