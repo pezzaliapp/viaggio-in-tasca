@@ -161,3 +161,6 @@ button:disabled { opacity: .6; cursor: default; }
 }
 .prezzo-vero { margin-bottom: 18px; }
 .prezzo-vero a { display: inline-block; padding: 10px 0; }
+.piede { max-width: 1080px; margin: 0 auto; padding: 8px 16px 28px; }
+.piede a { display: inline-block; padding: 12px 0; }
+@media print { .piede { display: none; } }

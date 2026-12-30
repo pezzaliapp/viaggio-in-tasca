@@ -275,8 +275,8 @@ async function alloggiVicini(l, raggio) {
   indice ??= await json('data/alloggi/indice.json').then(d => ({ ...d, file: new Set(d.file) }));
   const chiavi = A.fileVicini(l.lat, l.lon, raggio).filter(k => indice.file.has(k));
   const pezzi = await Promise.all(chiavi.map(k => mazzi.get(k) ?? json(`data/alloggi/${k}.json`).then(d => (mazzi.set(k, d), d))));
-  aggiunte ??= await json('data/aggiunte.json').then(d => d.righe).catch(() => []);
-  return A.leggi(A.unisci(A.unisci(pezzi.flat(), online.get(chiaveOnline(l)) ?? []), aggiunte), l.lat, l.lon).filter(x => x.km <= raggio);
+  aggiunte ??= await json('data/aggiunte.json').catch(() => ({ righe: [], escluse: [] }));
+  return A.leggi(A.togli(A.unisci(A.unisci(pezzi.flat(), online.get(chiaveOnline(l)) ?? []), aggiunte.righe), aggiunte.escluse), l.lat, l.lon).filter(x => x.km <= raggio);
 }
 // Ricerca online: la mappa com'è adesso, una sola domanda per meta. Se il servizio non risponde resta l'elenco salvato.
 let aggiunte = null; const online = new Map(), inCorso = new Map(), chiaveOnline = l => `${l.lat},${l.lon}`;
@@ -479,20 +479,58 @@ function vistaInfo() {
   <h2>Cifre fisse, controllate il ${dt(F.verificato, lungo)}</h2>
   <ul>${fonte(F.consumi, `Consumo dell'auto, ${num(F.consumi.benzina)} l a benzina e ${num(F.consumi.diesel)} l a gasolio`)}${fonte(F.trasferta, 'Limiti fiscali delle trasferte')}</ul>
   <h2>Mappe e meteo</h2>
-  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi, categorie e contatti: OpenStreetMap, con un elenco salvato ogni mese e una ricerca online ogni volta che apri una meta, tramite Overpass. Poche strutture mancanti sono aggiunte a mano, con la fonte nel file aggiunte.json. Le stelle ufficiali vanno da 1 a 5; circa due hotel su tre non le indicano, quindi il filtro per stelle non li trova tutti. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
+  <ul><li>Chilometri e tempi di guida: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, licenza ODbL, calcolati con <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> il ${dt(rete.stradeData, lungo)}, senza traffico</li><li>Stazioni: <a href="https://github.com/trainline-eu/stations" target="_blank" rel="noopener">trainline-eu/stations</a>, ODbL. Aeroporti: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Località: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0, e <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a> per quelle più piccole. Coste: Natural Earth</li><li>Alloggi, categorie e contatti: OpenStreetMap, con un elenco salvato ogni mese e una ricerca online ogni volta che apri una meta, tramite Overpass. Poche strutture mancanti sono aggiunte a mano, con la fonte nel file aggiunte.json. Le stelle ufficiali vanno da 1 a 5; circa tre hotel su quattro non le indicano, quindi il filtro per stelle non li trova tutti. Se gestisci una struttura e vuoi correggere o togliere il contatto, modificalo su OpenStreetMap: qui sparisce con l'aggiornamento successivo</li><li>Meteo, per partenze entro due settimane: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0</li></ul>
   <h2>Come sceglie le mete</h2>
   <p>Mostra quelle in cui le voci con un prezzo stanno nel budget, mescolando Italia, isole ed Europa, vicine e lontane, scelte in base ai tuoi interessi e a quante voci restano da verificare. Prima vengono i viaggi in auto, dal meno caro. Propone l'auto se si arriva in 6 ore senza traghetti, altrimenti l'aereo. Scarta le mete che richiedono più di 3 ore di guida, più 2 per ogni notte. Puoi scrivere tu qualsiasi località di 24 paesi europei. Le ${rete.n} mete che propone da sola, i loro interessi e le frasi di presentazione sono scelte redazionali. Le camere si contano ogni due persone, una a testa per lavoro; i bambini contano come adulti.</p>
   <h2>Costi e dati personali</h2>
-  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Ricerche, preventivi, offerte e il nome che usi nelle email restano in questo browser; le email partono dalla tua posta e l'app non le vede. Per il meteo invia a Open-Meteo le coordinate della meta, per gli alloggi le invia a Overpass; se cerchi una struttura per nome online, il nome va a OpenStreetMap. Se scrivi una località fuori dalle mete principali, ne invia le coordinate a OSRM per calcolare i percorsi; il nome va a OpenStreetMap solo se tocchi quel pulsante; gli altri siti ricevono dati solo se apri un collegamento.</p>
+  <p>L'app è gratuita: niente registrazione, pubblicità, tracciamento o commissioni. Quello che scrivi resta in questo browser. Quali dati escono, verso chi e perché è spiegato nell'<a href="#privacy">informativa privacy</a>.</p>
   <p>Un progetto <a href="https://alessandropezzali.it/">PezzaliAPP</a> di Alessandro Pezzali.</p></div>`;
+}
+
+function vistaPrivacy() {
+  const fuori = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, posta = '<a href="mailto:pezzaliapp@gmail.com?subject=Privacy%20Viaggio%20in%20Tasca">pezzaliapp@gmail.com</a>';
+  vista.innerHTML = `<div class="testo"><h1>Informativa privacy</h1>
+  <p>Aggiornata il 30 dicembre 2026, ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR).</p>
+  <h2>Titolare</h2>
+  <p>Alessandro Pezzali, email ${posta}. Scrivi a questo indirizzo per qualsiasi richiesta sui tuoi dati.</p>
+  <h2>In breve</h2>
+  <p>L'app non chiede registrazione, non usa cookie, statistiche o pubblicità e non ha un proprio archivio di utenti. Ricerche, preventivi e offerte restano nel tuo dispositivo: il titolare non li riceve e non può vederli.</p>
+  <h2>Dati salvati nel tuo dispositivo</h2>
+  <p>L'app conserva nella memoria del browser l'ultima ricerca, i percorsi calcolati, i preventivi, le offerte e il nome che scrivi per le email, più una copia delle pagine per funzionare senza rete. Servono solo a farti ritrovare il lavoro. Restano finché non li cancelli.</p>
+  <div class="tasti"><button id="svuota">Cancella i miei dati da questo dispositivo</button></div>
+  <h2>Dati che escono dal dispositivo</h2>
+  <p>Per funzionare l'app si collega a questi servizi. Ognuno riceve il tuo indirizzo IP, come ogni sito che visiti, e i dati indicati:</p>
+  <ul>
+  <li>${fuori('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub Pages')}, che ospita l'app: registra l'indirizzo IP dei visitatori per motivi di sicurezza</li>
+  <li>${fuori('https://overpass-api.de/', 'Overpass')}, oppure ${fuori('https://overpass.private.coffee/', 'overpass.private.coffee')} se il primo non risponde: coordinate della meta, per trovare gli alloggi</li>
+  <li>${fuori('https://osmfoundation.org/wiki/Privacy_Policy', 'OpenStreetMap Nominatim')}: il nome della località o della struttura, solo quando tocchi il pulsante di ricerca online</li>
+  <li>${fuori('https://project-osrm.org/', 'OSRM')}: coordinate di partenza e di arrivo, se scegli una località fuori dalle mete principali, per calcolare i chilometri</li>
+  <li>${fuori('https://open-meteo.com/en/terms', 'Open-Meteo')}: coordinate della meta e date, per il meteo dei viaggi entro due settimane</li>
+  </ul>
+  <p>L'app non usa la posizione del dispositivo. Le coordinate sono quelle delle località che scrivi tu: se indichi il tuo comune come partenza, è quello che viene inviato.</p>
+  <h2>Collegamenti ed email</h2>
+  <p>Booking, Google e gli altri siti ricevono località, date e numero di persone solo se apri il loro collegamento, e da quel momento vale la loro informativa. Le email agli alloggi partono dalla tua posta: decidi tu se inviarle, e chi le riceve tratta i tuoi dati per conto proprio.</p>
+  <h2>Perché è lecito e per quanto tempo</h2>
+  <p>I collegamenti ai servizi servono a darti la funzione che hai chiesto e a tenere sicuro il sito: la base è l'esecuzione del servizio richiesto e il legittimo interesse del titolare, articolo 6, paragrafo 1, lettere b e f. Il titolare non conserva questi dati; i tempi dei singoli servizi sono nelle loro informative. GitHub ha sede negli Stati Uniti: le garanzie per il trasferimento sono descritte nella sua. Se scrivi al titolare, la tua email è usata solo per risponderti.</p>
+  <h2>Per chi gestisce una struttura</h2>
+  <p>Nome, posizione, categoria, telefono, email e sito degli alloggi vengono da ${fuori('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}, una mappa pubblica, e in pochi casi dal sito della struttura. Servono solo a far contattare la struttura da chi cerca un alloggio, in base al legittimo interesse. Per correggerli o toglierli dall'app scrivi a ${posta} indicando nome e località: la richiesta è gratuita. Per toglierli anche dalla mappa vanno modificati su OpenStreetMap.</p>
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei tuoi dati, e opporti al loro uso, scrivendo a ${posta}. Puoi anche presentare reclamo al ${fuori('https://www.garanteprivacy.it/', 'Garante per la protezione dei dati personali')}. L'app non prende decisioni automatizzate che ti riguardano.</p></div>`;
+  $('#svuota').addEventListener('click', async e => {
+    const b = e.currentTarget; if (!b.dataset.certo) { b.dataset.certo = 1; b.textContent = 'Conferma: cancella ricerche, preventivi e offerte'; return; }
+    // il dominio è condiviso con le altre app: si toccano solo i dati di questa
+    try { Object.keys(localStorage).filter(k => k.startsWith('vit.')).forEach(k => localStorage.removeItem(k)); } catch { /* memoria non disponibile */ }
+    try { for (const n of await caches.keys()) if (n.startsWith('viaggio-in-tasca-')) await caches.delete(n); } catch { /* nessuna copia */ }
+    location.hash = ''; location.reload();
+  });
 }
 
 // ---------- navigazione
 let primo = true, scorri = {};
 function vai() {
   const h = location.hash.slice(1) || 'cerca', [n, x] = h.split('-');
-  ({ cerca: vistaCerca, salvati: vistaSalvati, info: vistaInfo, luogo: () => vistaLuogo(+x), preventivo: () => vistaPreventivo(x) }[n] ?? vistaCerca)();
-  const sez = n === 'luogo' ? 'cerca' : n === 'preventivo' ? 'salvati' : n;
+  ({ cerca: vistaCerca, salvati: vistaSalvati, info: vistaInfo, privacy: vistaPrivacy, luogo: () => vistaLuogo(+x), preventivo: () => vistaPreventivo(x) }[n] ?? vistaCerca)();
+  const sez = n === 'luogo' ? 'cerca' : n === 'preventivo' ? 'salvati' : n === 'privacy' ? 'info' : n;
   $$('[data-nav]').forEach(a => a.dataset.nav === sez ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!primo) { scrollTo(0, n === 'cerca' ? scorri.cerca ?? 0 : 0); vista.focus({ preventScroll: true }); }
   primo = false;

@@ -59,3 +59,5 @@ export function unisci(righe, nuove) {                       // stesso nome entr
   }
   return out;
 }
+// strutture che hanno chiesto di non comparire: [nome, lat*1e4, lon*1e4]
+export const togli = (righe, escluse) => !escluse?.length ? righe : righe.filter(r => !escluse.some(e => chiaro(e[0]) === chiaro(r[0]) && Math.abs(e[1] - r[7]) < 36 && Math.abs(e[2] - r[8]) < 55));

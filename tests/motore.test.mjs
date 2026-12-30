@@ -116,3 +116,8 @@ test('ricerca online: etichette lette come nei file e unite senza doppioni', () 
 test('le strutture aggiunte a mano hanno posizione e fonte', () => {
   const d = leggi('aggiunte'); for (const r of d.righe) { assert.ok(r.length === 9 && r[7] > 340000 && r[8] !== 0, r[0]); assert.match(d.fonti[r[0]]?.[0] ?? '', /^https:/); }
 });
+
+test('chi chiede di non comparire sparisce, gli omonimi altrove restano', () => {
+  const a = ['Hotel Rosa', 'hotel', 0, 0, '', '', '', 450000, 100000], b = ['Hotel Rosa', 'hotel', 0, 0, '', '', '', 460000, 100000];
+  assert.deepEqual(A.togli([a, b], [['hotel rosa', 450001, 100001]]), [b]); assert.equal(A.togli([a, b], []).length, 2);
+});

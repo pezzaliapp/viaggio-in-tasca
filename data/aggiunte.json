@@ -1,5 +1,5 @@
 {
- "nota": "Strutture o categorie mancanti in OpenStreetMap, inserite a mano con la fonte.",
+ "nota": "Strutture o categorie mancanti in OpenStreetMap, inserite a mano con la fonte. In \"escluse\" chi ha chiesto di non comparire: [nome, lat*10000, lon*10000].",
  "righe": [
   [
    "Riessersee Hotel",
@@ -18,5 +18,6 @@
    "https://www.riessersee-hotel.de/",
    "https://www.snowtrex.co.uk/germany/garmisch-partenkirchen/riessersee_hotel_resort/accommodation.html"
   ]
- }
+ },
+ "escluse": []
 }
