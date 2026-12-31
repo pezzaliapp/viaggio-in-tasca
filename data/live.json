@@ -1,22 +1,22 @@
 {
-  "aggiornato": "2026-12-30T17:04:45Z",
+  "aggiornato": "2026-12-31T15:45:57Z",
   "carburanti": {
     "benzina": 1.865,
-    "diesel": 2.122,
+    "diesel": 2.12,
     "gpl": 0.845,
-    "metano": 2.142
+    "metano": 2.141
   },
-  "carburantiData": "2026-12-29",
+  "carburantiData": "2026-12-30",
   "cambi": {
-    "CHF": 0.921,
-    "GBP": 0.83448,
-    "CZK": 24.489,
-    "HUF": 363.48,
-    "PLN": 4.4395,
-    "DKK": 7.4758,
-    "SEK": 11.2325,
-    "NOK": 10.6225,
-    "RON": 5.3497
+    "CHF": 0.9209,
+    "GBP": 0.833,
+    "CZK": 24.504,
+    "HUF": 364.45,
+    "PLN": 4.4463,
+    "DKK": 7.4757,
+    "SEK": 11.2275,
+    "NOK": 10.593,
+    "RON": 5.349
   },
-  "cambiData": "2026-12-30"
+  "cambiData": "2026-12-31"
 }
