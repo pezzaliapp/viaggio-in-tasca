@@ -1,12 +1,12 @@
 {
-  "aggiornato": "2027-01-01T16:05:31Z",
+  "aggiornato": "2027-01-02T14:49:54Z",
   "carburanti": {
-    "benzina": 1.865,
-    "diesel": 2.12,
+    "benzina": 1.864,
+    "diesel": 2.116,
     "gpl": 0.845,
-    "metano": 2.141
+    "metano": 2.135
   },
-  "carburantiData": "2026-12-30",
+  "carburantiData": "2027-01-01",
   "cambi": {
     "CHF": 0.9209,
     "GBP": 0.833,
